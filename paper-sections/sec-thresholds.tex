@@ -1,0 +1,86 @@
+\section{The thresholds}
+\label{sec:thresholds}
+
+In this section we show that the threshold $p'(n)$ defined after \cref{conj:sec} exists, that it is the only candidate for the threshold of that conjecture, and that the exponent at which the two candidate sections have the same volume approaches $p_0$ at the rate $L_s/n$.
+
+\subsection{Existence and uniqueness}
+
+\begin{remark}
+  \label{rem:sections-threshold}
+  The argument for the last claim of \Iref{thm:threshold}(ii) applies to sections as well. For $n\ge3$ let $p'(n)$ be the smallest $r>2$ such that the section of $B_p^n$ by Ball's hyperplane $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$. It exists: the set $R$ of such $r$ contains $p_0$, by Theorem~1(A) of \citet{brazitikos2026dimension}; it contains no $r\le\frac52$, because for $2<p\le\frac52$ Ball's hyperplane is not maximal, by \cref{thm:near2}(ii), as $e_1+e_2$ is not a multiple of a vector $(\pm1,\dots,\pm1)$ when $n\ge3$; and $R$ is closed, because the volume of each section, and hence the maximal volume, depends continuously on $p$. So $\frac52<p'(n)\le p_0$. By Theorem~1.1(a) of \citet{koenig2024hyperplane}, for $5\le p<p_0$ and $n\ge650/(p_0-p)$ the diagonal section of $B_p^n$ is larger than the section by $(e_1+e_2)^\perp$. For $n\ge31$ the exponent $p_1=p_0-650/n$ satisfies $p_1\ge5$, because $650/31<21.2<p_0-5$, so Ball's hyperplane is not maximal at $p_1$, and $p'(n)>p_1$. Hence $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$.
+\end{remark}
+
+The threshold $p'(n)$ is the only candidate for the threshold of \cref{conj:sec}. The following lemma shows that it suffices to compare the two candidate hyperplanes on $(2,26.3]$ to prove that this threshold is unique.
+
+\begin{lemma}[Uniqueness of the threshold]
+  \label{lem:unique}
+  Let $n\ge3$. Suppose that for some $p_*\in(2,26.3)$ the section of $B_p^n$ by $(e_1+\dots+e_n)^\perp$ has maximal volume for $2<p\le p_*$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p_*$, and for $2<p\le26.3$ these two sections have the same volume only at $p=p_*$. Then $p_*=p'(n)$, and no other number has the property required of the threshold in \cref{conj:sec}.
+\end{lemma}
+
+\begin{proof}
+  Two sections that both have maximal volume at the same exponent have the same volume. Let $t\ne p_*$ be a real number such that the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $p\in(2,t]$ and the section by $(e_1+e_2)^\perp$ for every $p>2$ with $p\ge t$. If $t<p_*$, both sections have maximal volume for every $p$ in the nonempty interval $(\max\{t,2\},p_*)$. If $t>p_*$, both have maximal volume for every $p$ in the interval $(p_*,\min\{t,26.3\})$, which is not empty because $p_*<26.3$. In both cases the two volumes agree at some $p\in(2,26.3]$ other than $p_*$, a contradiction. Moreover, the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge p_*$, so $p'(n)\le p_*$; and it does not have maximal volume at any $p\in(2,p_*)$, since there the section by $(e_1+\dots+e_n)^\perp$ has maximal volume and a different volume. So $p'(n)=p_*$.
+\end{proof}
+
+\subsection{The thresholds for large \texorpdfstring{$n$}{n}}
+\label{sec:sections-rate}
+
+The rate of the thresholds of the projections (\Iref{thm:threshold}(iii)) has a counterpart for sections, with $p_0$ in place of $\frac43$ and Ball's function in place of Haagerup's. In this subsection $p>2$ is the exponent of the ball, $\alpha=1/p$, and $\tilde Z$, $\tilde\psi$ and $\tilde N$ are as in \cref{sec:first}; by \eqref{eq:secvol} and \eqref{eq:Nsfourier}, $\tilde N(a,\alpha)$ is the normalized volume $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})$ of the section by $a^\perp$ for a unit vector $a$. Let $d_n=(e_1+\dots+e_n)/\sqrt n$ and
+\[
+  \tilde g(\alpha)=\frac1{\sqrt{2\pi}\,f_{\tilde Z}(0)}=2\Gamma(1+\alpha)\Big(\frac{\Gamma(\alpha)}{2\pi\Gamma(3\alpha)}\Big)^{1/2},\qquad\kappa_4(\alpha)=\E\tilde Z^4-3=\frac{\Gamma(5\alpha)\Gamma(\alpha)}{\Gamma(3\alpha)^2}-3,
+\]
+the limit of the normalized diagonal sections (\cref{lem:secdiag} below) and the fourth cumulant (excess kurtosis) of $\tilde Z$. Ball's section, by the hyperplane orthogonal to $e_{12}=(e_1+e_2)/\sqrt2$, has normalized volume $\tilde N(e_{12},\alpha)=2^{1/2-\alpha}$, and the equation of \citet{oleszkiewicz2003comparison} for $p_0$ is $\Delta(p_0)=0$, where
+\[
+  \Delta(p)=\tilde g(1/p)-2^{1/2-1/p}
+\]
+(squared, it is the equation $\omega(p)=0$ in the proof of \cref{thm:secthree}, since $\Gamma(\alpha)/\Gamma(3\alpha)=3\Gamma(1+\nobreak\alpha)/\Gamma(1+\nobreak3\alpha)$). So $p_0$ is the only zero of $\Delta$ in $(2,\infty)$ \citep[(4)]{brazitikos2026dimension}, \citep[Lemma~2.3]{koenig2025maximal}, and $\Delta>0$ on $(2,p_0)$, as $\omega(4)<0$. Up to the factor $2^{1/2-1/p_0}$, $\Delta'(p_0)$ is the derivative at $p_0$ of the limit of the ratio of the diagonal sections to Ball's section, which \citet[Remark~(a) after Theorem~1.1]{koenig2024hyperplane} gives as about $-1/1316$.
+
+\begin{lemma}
+  \label{lem:secdiag}
+  Let $J\subset(0,1)$ be a compact interval. There is a constant $C$ such that for all $\alpha\in J$ and $n\ge2$,
+  \[
+    \Big|n\big(\tilde N(d_n,\alpha)-\tilde g(\alpha)\big)-\frac{\tilde g(\alpha)\kappa_4(\alpha)}8\Big|\le\frac Cn.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The constants below depend only on $J$. The density of $\tilde Z$ is proportional to $e^{-(\mu\abs z)^r}$ with $r=1/\alpha>1$ (proof of \cref{lem:regs}), so $\E e^{\rho\abs{\tilde Z}}<\infty$ for every $\rho>0$, and $\tilde\psi(\cdot\,;\alpha)$ extends to an entire function, jointly continuous in $(z,\alpha)$. Hence there is $\rho\in(0,1]$ such that $\abs{\tilde\psi(z;\alpha)-1}\le\frac12$ for $\abs z\le\rho$ and $\alpha\in J$. On that disk $\ell=\log\tilde\psi$ is holomorphic with $\abs\ell\le\log2<1$, and its Taylor series at $0$ is $-z^2/2+\kappa_4z^4/24+\dots$, the cumulant expansion of $\tilde Z$, whose odd cumulants vanish and whose variance is $1$. The Cauchy estimates give $C_1,C_2$ with
+  \[
+    \Big|\ell(u)+\frac{u^2}2-\frac{\kappa_4u^4}{24}\Big|\le C_1u^6,\qquad\Big|\ell(u)+\frac{u^2}2\Big|\le C_2u^4\qquad(0\le u\le\rho/2).
+  \]
+  Let $u_*=\min\{\rho/2,(4C_2)^{-1/2}\}$. Moreover $\lambda_*=\sup\{\abs{\tilde\psi(u;\alpha)}:\alpha\in J,\ u\ge u_*\}<1$, because $\abs{\tilde\psi(u)}<1$ for $u\ne0$, as $\tilde Z$ has a density, $\tilde\psi$ is continuous in $(u,\alpha)$, and $\abs{\tilde\psi(u)}\le Cu^{-2}$ by \cref{lem:regs}.
+
+  By \eqref{eq:Nsfourier} and $\int_0^\infty e^{-t^2/2}\dd t=\sqrt{\pi/2}$,
+  \[
+    \tilde N(d_n,\alpha)-\tilde g(\alpha)=\frac1{\pi f_{\tilde Z}(0)}\int_0^\infty\Big(\tilde\psi\big(t/\sqrt n\big)^n-e^{-t^2/2}\Big)\dd t.
+  \]
+  For $0\le t\le u_*\sqrt n$ let $A_t=-t^2/2$ and $B_t=n\ell(t/\sqrt n)$, so that $\tilde\psi(t/\sqrt n)^n=e^{B_t}$. Then $B_t-A_t=\kappa_4t^4/(24n)+R_t$ with $\abs{R_t}\le C_1t^6/n^2$, and $\abs{B_t-A_t}\le C_2t^4/n\le C_2u_*^2t^2\le t^2/4$. Since $\abs{e^x-1-x}\le\frac12x^2e^{\abs x}$,
+  \[
+    \Big|n\big(e^{B_t}-e^{A_t}\big)-\frac{\kappa_4t^4}{24}e^{-t^2/2}\Big|\le\frac{C_1t^6}ne^{-t^2/2}+\frac{C_2^2t^8}{2n}e^{-t^2/4}.
+  \]
+  For $t>u_*\sqrt n$, $\abs{\tilde\psi(t/\sqrt n)}^n\le\lambda_*^{n-2}\tilde\psi(t/\sqrt n)^2$, and $\int_0^\infty\tilde\psi(t/\sqrt n)^2\dd t=\sqrt n\int_0^\infty\tilde\psi^2\le C\sqrt n$ by \cref{lem:regs}. As $\int_0^\infty t^4e^{-t^2/2}\dd t=3\sqrt{\pi/2}$, the main term contributes $\frac{\kappa_4}{8}\sqrt{\pi/2}\,/(\pi f_{\tilde Z}(0))=\tilde g\kappa_4/8$ to $n(\tilde N(d_n,\alpha)-\tilde g(\alpha))$, up to the exponentially small integral of $\frac{\kappa_4t^4}{24}e^{-t^2/2}$ over $t>u_*\sqrt n$; the other terms contribute $O(1/n)$, and the range $t>u_*\sqrt n$ contributes at most $n(C\sqrt n\lambda_*^{n-2}+\int_{u_*\sqrt n}^\infty e^{-t^2/2}\dd t)/(\pi f_{\tilde Z}(0))$, which is exponentially small. Finally $f_{\tilde Z}(0)$ is bounded below on $J$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:sections-rate}
+  Let
+  \[
+    L_s=\frac{\tilde g(\alpha_0)\abs{\kappa_4(\alpha_0)}}{8\abs{\Delta'(p_0)}},\qquad\alpha_0=\frac1{p_0}.
+  \]
+  In ball arithmetic, $\kappa_4(\alpha_0)=\numSecRateGamma\ldots<0$, $\Delta'(p_0)=\numSecRateDp\ldots<0$ and $L_s=\numSecRateL\ldots$. For every $\varepsilon\in(0,L_s)$ there is $N$ such that for all $n\ge N$:
+  \begin{enumerate}[label=(\roman*)]
+    \item at $p=p_0-(L_s+\varepsilon)/n$ the diagonal section of $B_p^n$, by $d_n^\perp$, has larger volume than Ball's section;
+    \item for every $p\in[p_0-(L_s-\varepsilon)/n,p_0]$ it has smaller volume than Ball's section.
+  \end{enumerate}
+  Consequently, the largest $p_\times(n)<p_0$ at which the two sections have the same volume satisfies $n(p_0-p_\times(n))\to L_s$; moreover $\limsup_{n\to\infty}n(p_0-p'(n))\le L_s$ for the thresholds $p'(n)$ of \cref{rem:sections-threshold}, and if \cref{conj:sec} holds for all large $n$, then $n(p_0-p'(n))\to L_s$.
+\end{proposition}
+
+\begin{proof}
+  Let $J=[\frac1{27},\frac1{26}]$, which contains $\alpha_0$, and let $0\le\tau\le2L_s$ and $p=p_0-\tau/n\in[26,27]$, which holds for large $n$. By \cref{lem:secdiag} and the smoothness of $\tilde g$, $\kappa_4$ and $\Delta$,
+  \begin{align*}
+    \tilde N(d_n,\tfrac1p)-2^{1/2-1/p}&=\Delta(p)+\frac{\tilde g(\frac1p)\kappa_4(\frac1p)}{8n}+O\Big(\frac1{n^2}\Big)=\frac{\abs{\Delta'(p_0)}\tau-\tilde g(\alpha_0)\abs{\kappa_4(\alpha_0)}/8}n+O\Big(\frac1{n^2}\Big)\\
+    &=\frac{\abs{\Delta'(p_0)}(\tau-L_s)}n+O\Big(\frac1{n^2}\Big),
+  \end{align*}
+  uniformly in $\tau$, because $\Delta(p_0)=0$, $\Delta'(p_0)<0$ and $\kappa_4(\alpha_0)<0$. This is positive for $\tau=L_s+\varepsilon$ and negative for $0\le\tau\le L_s-\varepsilon$ once $n$ is large, which proves (i) and (ii). By continuity in $p$, (i) and (ii) give a zero of the difference of the two volumes in $(p_0-(L_s+\varepsilon)/n,p_0-(L_s-\varepsilon)/n)$ and none in $[p_0-(L_s-\varepsilon)/n,p_0)$, so that $p_\times(n)$ exists and $\abs{n(p_0-p_\times(n))-L_s}<\varepsilon$ for large $n$. By (i), Ball's hyperplane is not maximal at $p_0-(L_s+\varepsilon)/n$, so $p'(n)>p_0-(L_s+\varepsilon)/n$ for large $n$. If \cref{conj:sec} holds in dimension $n$, the diagonal section is maximal, hence at least as large as Ball's, for $2<p\le p'(n)$; since $p'(n)\le p_0$, (ii) then gives $p'(n)<p_0-(L_s-\varepsilon)/n$.
+\end{proof}
+
+By \cref{thm:secthree,thm:secfour,thm:secall}, for every $n\ge3$ the two sections have the same volume at exactly one exponent in $(2,26.3]$, which is $p'(n)$; so $p_\times(n)$ exists for every $n\ge3$ and $p'(n)=p_\times(n)$, so that $n(p_0-p'(n))\to L_s$. In floating point, which is not used in any proof, the crossings $p_\times(n)$ give $n(p_0-p_\times(n))$ about $64$ for $n=3$ and $183$ for $n=100$ (\cref{sec:secthree}), increasing toward $L_s=195.0\ldots$; these approximate crossings, for eleven values of $n$ from $3$ to $100$, are listed in \file{results/explore_secn.txt}. For projections, the corresponding constant is $L=0.457\ldots$ in the variable $q$ (\Iref{thm:threshold}(iii)), where the threshold is approached from above rather than from below.

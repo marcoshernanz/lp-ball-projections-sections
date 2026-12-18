@@ -1,0 +1,202 @@
+\section{The bulk of the range}
+\label{sec:middle}
+
+In this section we prove \cref{prop:rI,prop:rII,prop:ext}, and complete the proof of \cref{prop:rad}. Each of them is reduced to finitely many inequalities between explicit quantities, which are verified by computer, in ball arithmetic and, for some sums and bounds, in double precision with bounds on the rounding errors, as described in \cref{sec:computation}. We write
+\[
+  J_q(s)=\int_0^\infty\big(1-\abs{\varphi(u)}^s\big)\frac{\dd u}{u^2}=\frac\pi2\sqrt s\,F_q(s).
+\]
+Two general facts about $\varphi$ are used throughout.
+
+\begin{lemma}
+  \label{lem:decay}
+  For real $u\ne0$, $\abs{\varphi(u)}\le D/\abs u$, where $D=4f_{\max}$ and
+  \[
+    f_{\max}=\frac{(1-2\beta)^{1-2\beta}e^{-(1-2\beta)}}{2\beta\,\Gamma(\alpha)}
+  \]
+  is the maximum of the density of $X$. More generally, for every integer $k\ge0$ and real $u\ne0$, $\abs{\varphi^{(k)}(u)}\le D_k/\abs u$, where
+  \[
+    D_k=\frac{2w_k^{w_k}e^{-w_k}}{\beta\,\Gamma(\alpha)},\qquad w_k=1+(k-2)\beta,
+  \]
+  so that $D_0=D$.
+\end{lemma}
+
+\begin{proof}
+  By the formula of \cref{lem:X}, the density $f$ of $X$ is even, vanishes at $0$, increases on $[0,x_*]$ and decreases on $[x_*,\infty)$, where $x_*^p=1-2\beta$; its value at $x_*$ is $f_{\max}$. So the total variation of $f$ on $(0,\infty)$ is $2f_{\max}$, and integrating by parts,
+  \[
+    \abs{\varphi(u)}=2\Big|\int_0^\infty\cos(ux)f(x)\dd x\Big|=\frac2{\abs u}\Big|\int_0^\infty\sin(ux)\dd f(x)\Big|\le\frac{4f_{\max}}{\abs u}.
+  \] For $k\ge1$, $\varphi^{(k)}(u)=2\int_0^\infty x^kf(x)\,c_k(ux)\dd x$, where $c_k=\pm\cos$ or $\pm\sin$ is the $k$-th derivative of $\cos$, and the function $f_k(x)=x^kf(x)=\frac{p}{2\Gamma(\alpha)}x^{k+p-2}e^{-x^p}$ vanishes at $0$ and at $\infty$, increases up to the point where $x^p=w_k=(k+p-2)/p$ and decreases beyond. So the same integration by parts, with a primitive of $x\mapsto c_k(ux)$ bounded by $1/\abs u$ and the boundary terms vanishing, gives $\abs{\varphi^{(k)}(u)}\le(2/\abs u)\cdot2\max f_k=D_k/\abs u$, since $\max f_k=\frac p{2\Gamma(\alpha)}w_k^{w_k}e^{-w_k}$ and $p=1/\beta$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:dalpha}
+  Fix $u\ge0$ and regard $\varphi(u)$ as a function of $\alpha\in(\frac12,1)$. Let $Y\sim\mathrm{Gamma}(\alpha)$, $z=uY^\beta$ and $\Xi=\log Y-\Psi(\alpha)$. Then
+  \begin{align*}
+    \partial_\alpha\varphi(u)&=-\E\big[(1-\cos z)\Xi\big]+\E\big[z\sin z\log Y\big],\\
+    \partial_\alpha^2\varphi(u)&=-\E\big[(1-\cos z)\big(\Xi^2-\Psi'(\alpha)\big)\big]+2\E\big[z\sin z\,\Xi\log Y\big]-\E\big[(z^2\cos z+z\sin z)\log^2Y\big].
+  \end{align*}
+  Consequently $\abs{\partial_\alpha^k\varphi(u)}\le\Lambda_k(u)$ for $k=1,2$, where, with $\E_r[\,\cdot\,]=\E[Y^{r\beta}\,\cdot\,]$,
+  \begin{align*}
+    \Lambda_1(u)&=\min\Big\{\frac{u^2}2\E_2\abs \Xi,2\Psi'(\alpha)^{1/2}\Big\}+\min\big\{u^2\E_2\abs{\log Y},u\E_1\abs{\log Y}\big\},\\
+    \Lambda_2(u)&=\min\big\{2u^2\E_2\log^2Y,u^2\E_2\log^2Y+u\E_1\log^2Y\big\}+2\min\big\{u^2\E_2\abs{\Xi\log Y},u\E_1\abs{\Xi\log Y}\big\}\\
+    &\quad+\min\Big\{\frac{u^2}2\E_2\abs{\Xi^2-\Psi'(\alpha)},4\Psi'(\alpha)\Big\}.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  The density $w_\alpha(y)=y^{\alpha-1}e^{-y}/\Gamma(\alpha)$ of $Y$ satisfies $\partial_\alpha w_\alpha=\Xi w_\alpha$ and $\partial_\alpha^2w_\alpha=(\Xi^2-\Psi'(\alpha))w_\alpha$, and $\partial_\alpha z=-z\log y$. Differentiating $\varphi(u)=\int_0^\infty\cos(uy^{1-\alpha})w_\alpha(y)\dd y$ under the integral sign (justified by the integrable bounds below) gives the formulas with $\cos z$ in place of $-(1-\cos z)$; the two agree because $\E \Xi=0$ and $\E \Xi^2=\Psi'(\alpha)$. The bounds follow from $0\le1-\cos z\le\min\{z^2/2,2\}$, $\abs{z\sin z}\le\min\{z^2,z\}$, $\abs{z^2\cos z+z\sin z}\le\min\{2z^2,z^2+z\}$, $\E\abs \Xi\le\Psi'(\alpha)^{1/2}$ and $\E\abs{\Xi^2-\Psi'(\alpha)}\le2\Psi'(\alpha)$.
+\end{proof}
+
+Under the tilted law $Y^{r\beta}w_\alpha(y)\dd y/m_r$, which is $\mathrm{Gamma}(\alpha+r\beta)$, $\log Y$ has mean $\Psi(\alpha+r\beta)$ and variance $\Psi'(\alpha+r\beta)$. Hence
+\[
+  \E_r\log^2Y=m_r\big(\Psi(\alpha+r\beta)^2+\Psi'(\alpha+r\beta)\big),\qquad\E_r\Xi^2=m_r\big((\Psi(\alpha+r\beta)-\Psi(\alpha))^2+\Psi'(\alpha+r\beta)\big),
+\]
+and the absolute moments in \cref{lem:dalpha} are bounded in terms of these: $\E_r\abs\Xi$, $\E_r\abs{\log Y}$ and $\E_r\abs{\Xi\log Y}$ by the Cauchy--Schwarz inequality, and $\E_2\abs{\Xi^2-\Psi'(\alpha)}\le\E_2\Xi^2+\Psi'(\alpha)m_2$. Note also that $\Lambda_k(u)\le A_ku^2$ with explicit $A_k$, and that $\Lambda_k$ is nondecreasing in $u$.
+
+\subsection{Region I}
+\label{sec:rI}
+
+By \eqref{eq:F}, \cref{prop:rI} states that $J_q(s)\ge\frac\pi2\sqrt s\,\cs(q)$ for $s\ge2$ and $1.03\le q\le1.95$. We cover $[1.03,1.95]$ by \emph{windows} $[q_-,q_+]$ with rational endpoints, none of which contains $\frac43$ in its interior, so that on each window $\cs=c_2$ or $\cs=g$ throughout. In terms of $\alpha=1/q$, a window is $[\alpha_1,\alpha_0]$ with $\alpha_0=1/q_-$, $\alpha_1=1/q_+$ and length $h=\alpha_0-\alpha_1$. The proof on a window has three ingredients: interpolation in $\alpha$, concavity in $s$, and an argument for large $s$.
+
+\emph{Interpolation in $\alpha$.} If $f\in C^2[\alpha_1,\alpha_0]$, then
+\begin{equation}
+  f(\alpha)\ge\min\{f(\alpha_0),f(\alpha_1)\}-\frac{h^2}8\sup_{[\alpha_1,\alpha_0]}\abs{f''},
+  \label{eq:interp}
+\end{equation}
+since $f$ differs from its linear interpolant by at most $\frac12(\alpha-\alpha_1)(\alpha_0-\alpha)\sup\abs{f''}$. For fixed $s\ge2$ we apply \eqref{eq:interp} to $\int_0^{u_{\max}}(1-\abs\varphi^s)u^{-2}\dd u-\frac\pi2\sqrt s\,\cs$, with $u_{\max}=30$. Since $\abs x^s$ is $C^2$ for $s\ge2$, \cref{lem:dalpha} gives
+\[
+  \abs{\partial_\alpha^2\abs{\varphi(u)}^s}\le s(s-1)\bar\varphi(u)^{s-2}\Lambda_1(u)^2+s\bar\varphi(u)^{s-1}\Lambda_2(u),
+\]
+where $\bar\varphi(u)$ is any upper bound for $\abs{\varphi(u)}$ over the window. We take $\bar\varphi=\min\{1,D/u,\bar\varphi_0\}$, where $\bar\varphi_0$ is the larger of the two endpoint values of $\abs\varphi$ plus $\frac{h^2}8\Lambda_2$ (by \eqref{eq:interp} applied to $\pm\varphi$), tabulated on cells of length $0.002$. The tail $\int_{u_{\max}}^\infty(1-\abs\varphi^s)u^{-2}\dd u$ lies between $u_{\max}^{-1}-D^s/((s+1)u_{\max}^{s+1})$ and $u_{\max}^{-1}$, by \cref{lem:decay}. The quantities $\Lambda_k$, $D$ and $\sup\abs{\cs''}$ are bounded over the whole window; $c_2$ and $g$ are explicit, and their second derivatives are enclosed by Taylor arithmetic in $\alpha$. The values $J_{q_\pm}(s)$ at the endpoints are computed with the methods of \cref{sec:computation}.
+
+\emph{Concavity in $s$.} Both $J_q(s)$ and $\sqrt s$ are concave in $s$, the former because $\partial_s^2\abs\varphi^s=\abs\varphi^s\log^2\abs\varphi\ge0$. We use the grid $s_1<s_2<\dots$ that starts at $s_1=\frac94$ and proceeds in steps of $\frac14$ up to $4$, of $\frac12$ up to $6$, of $1$ up to $10$, of $2$ up to $20$, of $4$ up to $32$ and of $8$ up to $56$, truncated at some $S=s_m$. If $J_q(s)-(\pi/2)\sqrt s\,\cs\ge\frac\pi2\cs\,(s_{i+1}-s_i)^2/(32s_i^{3/2})$ for $s\in\{s_i,s_{i+1}\}$, then $J_q\ge(\pi/2)\sqrt s\,\cs$ on $[s_i,s_{i+1}]$, because $J_q$ lies above its chord and $\sqrt s$ lies at most $(s_{i+1}-s_i)^2/(32s_i^{3/2})$ above its chord. On $[2,s_1]$ we use the tangent instead: $J_q(2)=\frac\pi2\sqrt2\,c_2\ge\frac\pi2\sqrt2\,\cs$ holds exactly, so if $J_q(s_1)$ is at least the value at $s_1$ of the tangent line $\frac\pi2\cs(\sqrt2+(s-2)/(2\sqrt2))$ of $\frac\pi2\cs\sqrt s$ at $s=2$, concavity gives the claim on $[2,s_1]$. These conditions are verified uniformly over the window with \eqref{eq:interp}.
+
+\emph{Large $s$.} One of the following two lemmas covers $s\ge S$. In \cref{lem:largeT}, $u_1=(2/m_2)^{1/2}$ corresponds to $v=\sqrt2$, the end of the range of \cref{lem:envelope}.
+
+\begin{lemma}
+  \label{lem:largeT}
+  Suppose that $g>\cs$, that is $q<\frac43$, and that $\frac\pi2\sqrt S\,(g-\cs)\ge\int_{u_1}^\infty\abs{\varphi(u)}^Su^{-2}\dd u$. Then $J_q(s)\ge\frac\pi2\sqrt s\,\cs$ for all $s\ge S$.
+\end{lemma}
+
+\begin{proof}
+  On $[0,u_1]$, $0\le\varphi(u)\le e^{-m_2u^2/2}$ by \cref{lem:envelope}, and $\int_0^\infty(1-e^{-sm_2u^2/2})u^{-2}\dd u$ equals $\sqrt{\pi sm_2/2}=\frac\pi2\sqrt s\,g$. Hence
+  \[
+    J_q(s)\ge\int_0^{u_1}\big(1-e^{-sm_2u^2/2}\big)\frac{\dd u}{u^2}+\int_{u_1}^\infty\frac{\dd u}{u^2}-\int_{u_1}^\infty\abs\varphi^s\frac{\dd u}{u^2}\ge\frac\pi2\sqrt s\,g-\int_{u_1}^\infty\abs\varphi^s\frac{\dd u}{u^2}.
+  \]
+  So $J_q(s)-\frac\pi2\sqrt s\,\cs\ge\frac\pi2\sqrt s\,(g-\cs)-\int_{u_1}^\infty\abs\varphi^su^{-2}\dd u$, and the right-hand side is nondecreasing in $s$, because $\abs\varphi\le1$, and nonnegative at $s=S$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:largeL}
+  Let $\lambda\in(0,1)$ satisfy $\lambda\ge Q_\theta(\sqrt2)$ and $\lambda\ge\sup_{v\ge\sqrt2}\abs{\psi(v)}$, and let $v_\lambda\in(0,\sqrt2]$ be defined by $Q_\theta(v_\lambda)=\lambda$. Put
+  \[
+    \mathcal L(s)=\int_0^\infty\Big(\Big(\frac E\lambda\Big)^s-\mathbf 1_{v<v_\lambda}\Big(\frac{Q_\theta}\lambda\Big)^s\Big)\frac{\dd v}{v^2}.
+  \]
+  If $J_q(S)\ge\frac\pi2\sqrt S\,\cs$ and $\mathcal L'(S)\ge0$, then $J_q(s)\ge\frac\pi2\sqrt s\,\cs$ for all $s\ge S$. Moreover, for fixed $\lambda$ and $S$, $\mathcal L'(S)$ is a nondecreasing function of $\theta$, so it suffices to verify $\mathcal L'(S)\ge0$ for a lower bound of $\theta$.
+\end{lemma}
+
+\begin{proof}
+  By \eqref{eq:F}, $J_q(s)=\sqrt{m_2}\int_0^\infty(1-\abs\psi^s)v^{-2}\dd v$, and $\frac\pi2\sqrt s\,\cs=\sqrt{m_2}\,\kappa_g\sqrt{\pi s/2}$ with $\kappa_g=\cs/g\le1$. Since $\int_0^\infty(1-E^s)v^{-2}\dd v=\sqrt{\pi s/2}$,
+  \[
+    \Delta(s):=\frac{J_q(s)}{\sqrt{m_2}}-\kappa_g\sqrt{\frac{\pi s}2}=\int_0^\infty\big(E^s-\abs\psi^s\big)\frac{\dd v}{v^2}+(1-\kappa_g)\sqrt{\frac{\pi s}2}.
+  \]
+  We show that $\lambda^{-s}\Delta(s)$ is nondecreasing on $[S,\infty)$; since $\Delta(S)\ge0$, this proves the claim. The second term contributes $\lambda^{-s}(1-\kappa_g)\sqrt{\pi s/2}$, which is nondecreasing. The first contributes $\Delta_1(s)=\int_0^\infty((E/\lambda)^s-x^s)v^{-2}\dd v$ with $x=\abs\psi/\lambda$, and
+  \[
+    \Delta_1'(s)=\int_0^\infty\Big(\Big(\frac E\lambda\Big)^s\log\frac E\lambda-x^s\log x\Big)\frac{\dd v}{v^2}.
+  \]
+  On $[v_\lambda,\infty)$ we have $x\le1$: on $[v_\lambda,\sqrt2]$ because $0\le\psi\le Q_\theta\le Q_\theta(v_\lambda)=\lambda$ by \cref{lem:envelope}, and on $[\sqrt2,\infty)$ by assumption; so $-x^s\log x\ge0$ there. On $[0,v_\lambda)$ we have $0\le x\le Q_\theta/\lambda$ and $Q_\theta/\lambda\ge1$, and since $t\mapsto t^s\log t$ is nonpositive on $[0,1]$ and increasing on $[1,\infty)$, $x^s\log x\le(Q_\theta/\lambda)^s\log(Q_\theta/\lambda)$. Therefore $\Delta_1'(s)\ge\mathcal L'(s)$. Finally, $\mathcal L$ is convex:
+  \[
+    \mathcal L''(s)=\int_0^\infty\Big(\Big(\frac E\lambda\Big)^s\log^2\frac E\lambda-\mathbf 1_{v<v_\lambda}\Big(\frac{Q_\theta}\lambda\Big)^s\log^2\frac{Q_\theta}\lambda\Big)\frac{\dd v}{v^2}\ge0,
+  \]
+  because $E\ge Q_\theta\ge\lambda$ on $[0,v_\lambda]$. Hence $\Delta_1'(s)\ge\mathcal L'(s)\ge\mathcal L'(S)\ge0$ for $s\ge S$.
+
+  For the monotonicity in $\theta$: $\log Q_\theta(v)=\theta^{-1}\log(1-\theta v^2/2)$ is nonincreasing in $\theta$, so increasing $\theta$ lowers $Q_\theta$ pointwise and decreases $v_\lambda$. Let $\theta<\theta'$ and $f(t)=t^S\log t$. The value of $\mathcal L'(S)$ for $\theta'$ minus its value for $\theta$ is $\int_0^\infty\big(\mathbf 1_{v<v_\lambda(\theta)}f(Q_\theta/\lambda)-\mathbf 1_{v<v_\lambda(\theta')}f(Q_{\theta'}/\lambda)\big)v^{-2}\dd v$. Its integrand is nonnegative, because $Q_\theta\ge Q_{\theta'}\ge\lambda$ on $[0,v_\lambda(\theta')]$, $Q_\theta\ge\lambda$ on $[0,v_\lambda(\theta)]$, and $f$ is nonnegative and increasing on $[1,\infty)$; and it is $O(v^2)$ as $v\to0$, since $Q_\theta-Q_{\theta'}=O(v^4)$. So the difference is nonnegative.
+\end{proof}
+
+On a window we take for $\theta$ a lower bound $\theta_-$ over the window (it is positive, by \cref{lem:envelope}); since $Q_\theta(\sqrt2)=(1-\theta)^{1/\theta}$ is decreasing in $\theta$, $\lambda\ge(1-\theta_-)^{1/\theta_-}$ ensures the first condition for every $q$ in the window, and the second is checked with the tables of $\bar\varphi$ for $u\ge(2/m_2)^{1/2}$ and \cref{lem:decay} beyond them. The derivative $\mathcal L'(S)$ is computed by rigorous integration over $[10^{-3},v_\lambda]$ (the integrand is nonnegative on $[0,v_\lambda]$, so the part over $[0,10^{-3}]$ is dropped), and over $[v_\lambda,12]$, plus the bound $\frac12\lambda^{-S}e^{-72S}/(12S)$ for the absolute value of the integral over $[12,\infty)$.
+
+\begin{proof}[Proof of \cref{prop:rI}]
+  We use \numRIwin{} windows: of width $0.01$ on $[1.03,1.09]$ and $0.02$ elsewhere, with $\frac43$ as an extra cut point. On each, the tangent and chord conditions hold on the grid up to $S$, and the large-$s$ argument is \cref{lem:largeT} for $q\le1.25$ and \cref{lem:largeL} for $q\ge1.25$, with $S\le4.5$ throughout and $S=\frac94$ for $q\ge1.35$. The smallest margin in the tangent and chord conditions is \numRIworst, on the window \numRIworstwin.
+\end{proof}
+
+\subsection{Region II}
+\label{sec:rII}
+
+Here $a_1>2^{-1/2}$, so Haagerup's bound is not available for $j=1$, and we use \cref{lem:H} instead. To deal with the dependence on $q$ we use \cref{cor:transfer}: on a \emph{Barthe--Naor box} $[q_-,q_+]$ with rational endpoints it suffices to prove
+\begin{equation}
+  \E\abs{S_{q_-}(a)}\ge\tau,\qquad\tau\ge\frac{T(q_+)}{\Gamma(1/q_-)},
+  \label{eq:tau}
+\end{equation}
+at the single exponent $q_-$. We take for $\tau$ an upper bound for $T(q_+)/\Gamma(1/q_-)$, computed from the formula of \cref{lem:constants}(iv); then $\tau-\cs(q_-)$ is of the order of the width of the box. Let $a$ be a unit vector with $a_1>2^{-1/2}$, and $a_2<a^*$ where $a^*=0.64$ if $q_+\le1.37$ and $a^*=1$ otherwise (no restriction).
+
+\emph{Large $a_1$.} If $a_1\ge A_0:=\tau/m_1(q_-)$, then $\E\abs S\ge a_1m_1\ge\tau$ by \cref{lem:H}.
+
+\emph{The $\mathcal H$ bound.} Otherwise, since $a_j\le\min\{a_2,\sigma\}$ for $j\ge2$ and the weights $a_j^2/\sigma^2$ in \cref{lem:H} sum to one, \eqref{eq:tau} follows from
+\begin{equation}
+  \mathcal H_{q_-}(a,b)\ge\tau\qquad\text{for }2^{-1/2}<a\le A_0,\quad0<b\le\min\{a^*,\sqrt{1-a^2}\}.
+  \label{eq:Hcells}
+\end{equation}
+We verify \eqref{eq:Hcells} on rectangles $[a_-,a_+]\times[b_-,b_+]$, starting from a grid of mesh $0.01\times0.04$ and bisecting adaptively. Let $\sigma^2=1-a^2$, $\sigma_-^2=1-a_+^2$ and $\chi(u)=u^{-2}\log\abs{\varphi(u)}\le0$, so that $\abs{\varphi(bt)}^{(1-a^2)/b^2}=\exp\big((1-a^2)t^2\chi(bt)\big)\le\exp(\sigma_-^2t^2\chi(bt))$. The integral defining $\mathcal H_{q_-}$ is split into three parts.
+\begin{itemize}
+  \item On $[0,t_0]$, $t_0=0.02$: by $\cos x\le1-x^2/2+x^4/24$, $\varphi(at)\le1-m_2a^2t^2/2+m_4a^4t^4/24$, and by \cref{lem:envelope}, $\chi\le-m_2/2$ on $[0,\sqrt{2/m_2}]$. With $w=m_2\sigma^2t^2/2$ and $e^{-w}\le1-w+w^2/2$, this gives
+  \[
+    1-\abs{\varphi(at)}\abs{\varphi(bt)}^{\sigma^2/b^2}\ge\frac{m_2t^2}2-\Big(\frac{m_4a^4}{24}+m_2^2\Big(\frac{a^2\sigma^2}4+\frac{\sigma^4}8\Big)\Big)t^4.
+  \]
+  \item On $[t_0,60/a_+]$ we use $t$-cells $[t,t']$ of length between $5\cdot10^{-4}$ and $4\cdot10^{-3}$. Let $A\le1$ bound $\abs\varphi$ on $[a_-t,a_+t']$, and let $K\le0$ and $K_A\le0$ bound $\chi$ on $[b_-t,b_+t']$ and on $[a_-t,a_+t']$. For $x\in[t,t']$ the numerator of the integrand is at least $1-A\exp(-cx^2)$, $c=-\sigma_-^2K\ge0$, and, since $\abs{\varphi(ax)}=\exp(a^2x^2\chi(ax))$, also at least $1-\exp(-c'x^2)$, $c'=-(a_-^2K_A+\sigma_-^2K)\ge0$. Both bounds are nondecreasing in $x$, while both bounds divided by $x^2$ are nonincreasing, so the integral over the cell is at least the largest of $(1-Ae^{-ct^2})(\frac1t-\frac1{t'})$, $(1-Ae^{-ct'^2})(t'-t)/t'^2$ and $(1-e^{-c't'^2})(t'-t)/t'^2$ (the first one is used only when it is positive). The bounds are read from tables of upper bounds for $\abs\varphi$ and $\chi$ on the cells $[i\delta,(i+1)\delta]$, $\delta=5\cdot10^{-4}$, $u\le60$. In the table of $\abs\varphi$ we also use $\abs{\varphi(u)}\le D/u$ (\cref{lem:decay}). For $\chi$ on a cell $[u_-,u_+]$ we take the smallest of the following upper bounds that apply: $\log(\sup\abs\varphi)/u_+^2$; $-m_2/2$ if $u_+\le\sqrt{2/m_2}$, by \cref{lem:envelope}; if $\varphi$ has no zero on the cell, the mean value form $\chi(m)+(u-m)\chi'(\xi)$, $m$ the midpoint, with $\chi'=(\varphi'/\varphi)/u^2-2\log\abs\varphi/u^3$ enclosed over the cell; and, if $u_+<\sqrt{2/m_2}$ and $\mu_2-\mu_4u_+^2>0$ with $\mu_2=m_2/2$ and $\mu_4=m_4/24$, the bound $-\mu_2+\mu_4u_+^2-u_-^2(\mu_2-\mu_4u_+^2)^2/2$. The last one holds because $0<\varphi(u)\le1-y$ with $y=\mu_2u^2-\mu_4u^4\in[0,1)$, by \cref{lem:envelope} and $\cos z\le1-\frac{z^2}2+\frac{z^4}{24}$, and $\log(1-y)\le-y-\frac{y^2}2$, so that $\chi(u)\le-\mu_2+\mu_4u^2-u^2(\mu_2-\mu_4u^2)^2/2$.
+  \item On $[60/a_+,\infty)$, $1-\abs{\varphi(at)}\ge1-D/(at)$ by \cref{lem:decay}.
+\end{itemize}
+
+\emph{The Rademacher case.} The same method applies at $q_-=1$, where $\varphi=\cos$, $m_1=m_2=m_4=1$, $\chi\le-\frac12$ on $[0,\sqrt2]$ because $\log\cos u\le-u^2/2$ for $\abs u<\frac\pi2$, and the integrand is simply dropped beyond $t=600/a_+$, where it is nonnegative (at $q=1$ the tables extend to $u\le600$; of the bounds for $\chi$ above only the first two are used, and the bound $D/u$ is not). With $q_+=1.03$ and $a^*=0.64$, and with the range of $a$ started at $a_{\mathrm{lo}}=0.70710678118654746<2^{-1/2}$ (\cref{lem:H} does not need $a_1>2^{-1/2}$), this proves that $\E\abs{\sum_ja_j\varepsilon_j}\ge T(1.03)$ whenever $a_1>a_{\mathrm{lo}}$ and $a_2<0.64$, which contains the part of \cref{prop:rad} not covered by \cref{lem:rad1}. The run uses \numRadCells{} rectangles, with smallest margin \numRadWorst.
+
+\begin{proof}[Proof of \cref{prop:rII}]
+  We cover $[1.03,1.95]$ by \numRIIbox{} Barthe--Naor boxes, of widths between $0.0025$ and $0.01$, with $\frac43$ and $1.37$ among the cut points. On each, \eqref{eq:Hcells} holds, with \numRIIcells{} rectangles in total. We require a margin $\mathcal H_{q_-}-\tau\ge10^{-6}$ on every rectangle, far above the accumulated rounding errors of the floating-point sums (see \cref{sec:computation}); rectangles are subdivided only until this holds, so the smallest margin of an accepted rectangle, \numRIIworst, reflects this requirement rather than the problem. By \cref{cor:transfer}, \eqref{eq:tau} gives $\E\abs{S_q(a)}\ge\cs(q)$ for all $q$ in the box.
+\end{proof}
+
+At $a=b=2^{-1/2}$, the limit point of the range in \eqref{eq:Hcells} that corresponds to $(e_1+e_2)/\sqrt2$, one has $\mathcal H_{q_-}(a,b)=F_{q_-}(2)=c_2(q_-)$, which is below $\tau$ for $q_-\le\frac43$ and only slightly above it for $q_-$ slightly above $\frac43$. This is why the boxes below $1.37$ exclude $a_2\ge0.64$; this zone is the subject of the next subsection.
+
+\subsection{The extremal zone}
+\label{sec:ext}
+
+In this subsection $1.01\le q\le1.37$, $n\ge3$, $a_2\ge0.64$, and the induction hypothesis holds at $q$ for $n$. Write
+\[
+  a_1=r\cos\vartheta,\qquad a_2=r\sin\vartheta,\qquad r^2=1-\rho^2,
+\]
+so that $\vartheta\in[\arcsin0.64,\frac\pi4]$ and $\rho^2\le1-0.64^2/\sin^2\vartheta$. Let $U=a_1X_1+a_2X_2=rV$ with $V=\cos\vartheta X_1+\sin\vartheta X_2$, and $W=\sum_{j\ge3}a_jX_j$, $R_W=\abs W$. By \cref{lem:two},
+\[
+  \E\abs S=r\,m_1\norm{(\cos\vartheta,\sin\vartheta)}_p+r\,\E k_V(R_W/r),\qquad k_V(y)=\E(y-\abs V)_+=\int_0^y\PP(\abs V<t)\dd t,
+\]
+since $k_U(z)=rk_V(z/r)$. We write $m_1\norm{(\cos\vartheta,\sin\vartheta)}_p=c_2\nu$ with
+\[
+  \nu=\nu(\vartheta)=\sqrt2\cos\vartheta\Big(\frac{1+\tan^p\vartheta}2\Big)^{1/p}\ge1,
+\]
+which is decreasing on $[0,\frac\pi4]$ because $\frac{\dd}{\dd\vartheta}(\cos^p\vartheta+\sin^p\vartheta)=p\sin\vartheta\cos\vartheta(\sin^{p-2}\vartheta-\cos^{p-2}\vartheta)\le0$ there.
+
+\emph{Moments of $R_W$.} The vector $(a_j)_{j\ge3}$ has norm $\rho$ and $n-2$ coordinates, so the induction hypothesis gives $\E R_W\ge\rho\cs$. Also $\E R_W^2=\rho^2m_2$, and $\E R_W^4=\rho^4\big(3m_2^2+(m_4-3m_2^2)\sum_{j\ge3}a_j^4/\rho^4\big)\le3\rho^4m_2^2$, since $m_4<3m_2^2$ by \cref{lem:envelope}.
+
+\emph{Certificates.} Suppose that a polynomial
+\[
+  P(y)=\gamma_0+\gamma_1y+\gamma_2y^2-\gamma_4y^4,\qquad \gamma_1,\gamma_4\ge0,
+\]
+satisfies $P\le k_V$ on $[0,\infty)$. Then $\E k_V(R_W/r)\ge \gamma_0+\gamma_1\E R_W/r+\gamma_2\E R_W^2/r^2-\gamma_4\E R_W^4/r^4$, and with $\kappa=\cs/c_2\le1$ the moment bounds give
+\begin{equation}
+  \E\abs S-\cs\ge c_2(r\nu-\kappa)+r\gamma_0+\gamma_1\rho\cs+\gamma_2\frac{\rho^2m_2}r-3\gamma_4\frac{\rho^4m_2^2}{r^3}.
+  \label{eq:cert}
+\end{equation}
+If $\gamma_0=\gamma_1=0$, the right-hand side equals $c_2(\nu-\kappa)+\rho^2B$ with $B=-c_2\nu/(1+r)+\gamma_2m_2/r-3\gamma_4\rho^2m_2^2/r^3$, using $r-1=-\rho^2/(1+r)$. In this form the interval evaluation can use $\nu-\kappa\ge0$ (as $\nu\ge1\ge\kappa$), and its overestimation is of order $\rho^2$, which helps for small $\rho$. This includes the trivial certificate $P=0$. In general we search for $P$ numerically and then certify $P\le k_V$ rigorously; only the certification matters for the proof.
+
+\emph{Lower bounds for $k_V$.} With $R_i=\abs{X_i}$, which have density $f_R(x)=p\,x^{p-2}e^{-x^p}/\Gamma(\alpha)$ on $(0,\infty)$, the variable $\abs V$ equals $\abs{\cos\vartheta R_1-\sin\vartheta R_2}$ or $\cos\vartheta R_1+\sin\vartheta R_2$ with probability $\frac12$ each, so
+\[
+  \PP(\abs V<t)=\tfrac12\PP(\abs{D_-}<t)+\tfrac12\PP(D_+<t),\qquad D_\pm=\cos\vartheta R_1\pm\sin\vartheta R_2.
+\]
+The densities of $D_\pm$ at $y$ are
+\[
+  \frac1{\sin\vartheta}\int_0^\infty f_R(x)\,f_R\Big(\pm\frac{y-x\cos\vartheta}{\sin\vartheta}\Big)\dd x,
+\]
+with $f_R=0$ on $(-\infty,0]$. We bound them from below on cells of $y$ by lower Riemann sums in $x$, using lower bounds of $f_R$ on cells of $x$ and the fact that $f_R$ is unimodal on $(0,\infty)$, so that its minimum over an interval is attained at an endpoint. Integrating twice gives a piecewise quadratic lower bound for $k_V$ on a grid of $[0,2.5]$, and beyond it $k_V$ grows at least linearly with the slope at $2.5$. The inequality $P\le k_V$ is then checked piece by piece with a second-order centered form in interval arithmetic. Beyond $2.5$ the pieces are $[2.5\cdot2^i,2.5\cdot2^{i+1}]$, $i=0,1,\dots$, and they end at a point from which the difference of the linear lower bound for $k_V$, of slope $\varsigma$, and $P$ is nondecreasing: its derivative at $y$ is at least $4\gamma_4y^3-2\max\{\gamma_2,0\}\,y-\max\{\gamma_1-\varsigma,0\}$, a function that vanishes identically if $\gamma_4=0$, $\gamma_2\le0$ and $\gamma_1\le\varsigma$, and that is increasing from any point where it is positive; a certificate for which neither happens within $40$ pieces is rejected. On the first pieces the inequality follows directly from the density bound when $\gamma_0\le0$, $\gamma_1=0$ and $\gamma_2$ is at most half the density of $\abs V$ there.
+
+All of this is done uniformly over a box of exponents $[q_-,q_+]$ (by interval arithmetic in $q$, without monotonicity), a box $[\vartheta_-,\vartheta_+]$ of angles and a box $[\rho_-,\rho_+]$. In \eqref{eq:cert}, $\nu$ is bounded below by $\nu(\min\{\vartheta_+,\frac\pi4\})$ and above by $\nu(\vartheta_-)$, and the range of $\rho$ on a box of angles is $[0,\rho_{\max}]$ with $\rho_{\max}^2\ge1-0.64^2/\sin^2\vartheta_+$, the largest admissible value.
+
+\begin{proof}[Proof of \cref{prop:ext}]
+  We cover $[1.01,1.37]$ by \numExtQ{} boxes of exponents, of width $0.005$ or, where this is smaller, ${(q-1)^2/2}$, and $[\arcsin0.64,\frac\pi4]$ by $16$ boxes of angles (for \numExtRetryWord{} box of exponents, $16$ boxes of angles do not suffice and $64$ are used). For each pair, $[0,\rho_{\max}]$ is split into $4$ intervals, bisected adaptively (at most $6$ times) until \eqref{eq:cert} is certified; \numExtBoxes{} boxes are used in total. Hence $\E\abs S\ge\cs(q)$ in the extremal zone.
+\end{proof}
+
+The small boxes near $q=1$ are needed because the law of $R_i$ concentrates at $1$ on the scale $\beta$ as $q\to1$, so that the density of $\abs V$, which drives the certificates, varies on that scale; near $q=1.01$ the zone is also covered by \cref{prop:z}, and the two overlap. The program reads the ends of each box of exponents exactly and certifies a slightly larger box, whose ends are these numbers rounded outward to double precision; so the boxes cover $[1.01,1.37]$ with no gap.

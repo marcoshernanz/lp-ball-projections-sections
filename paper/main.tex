@@ -1,0 +1,82 @@
+% Build: latexmk (settings in .latexmkrc; the PDF is build/main.pdf). Appearance is in preamble.tex.
+% Figures: code/figures/make_figures.py writes figures/*.pdf.
+% Numbers: code/paper_numbers.py writes numbers.tex from the logs in results/rig.
+\documentclass[11pt, a4paper]{article}
+\input{preamble}
+\input{numbers}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+% The environments share the counter of theorem; give each its own name for \cref.
+\crefname{conjecture}{Conjecture}{Conjectures}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newcommand{\cs}{c_{\ast}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sech}{\operatorname{sech}}
+
+\title{Minimal projections and maximal sections of \texorpdfstring{$\ell_{\!p}$}{l\_p} balls}
+\runningtitle{Projections and sections of $\ell_{\!p}$ balls}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Preprint}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We determine, in every dimension $n\ge3$, a hyperplane projection of least volume of the unit ball $B_q^n$ of $\ell_{\!q}^n$ for every $1<q<2$, and a hyperplane section of largest volume of $B_p^n$ for every $2<p<\infty$. This proves two conjectures of Eskenazis, Nayar and Tkocz: in each dimension there is a unique threshold at which the extremal hyperplane switches between $(e_1+e_2)^\perp$ and the hyperplane orthogonal to the main diagonal. With earlier results of Barthe and Naor, Meyer and Pajor, and Koldobsky, a hyperplane of extremal volume is now known in each of the eight cases (projections or sections, minimum or maximum, exponent below or above $2$) in every dimension. The thresholds satisfy $q_0(n)=4/3+L/n+o(1/n)$ and $p'(n)=p_0-L_s/n+o(1/n)$, where $p_0\approx26.265$ is the dimension-free threshold of Brazitikos and Eskenazis and $L\approx0.457$ and $L_s\approx195.0$ are explicit, and we locate them in low dimensions, for instance $q_0(3)=1.59919298\ldots$ and $p'(3)=4.99821559\ldots$. Hence the diagonal hyperplane gives a minimal projection in every dimension exactly for $q_0(3)\le q<2$, and a maximal section in every dimension exactly for $2<p\le p'(3)$. We also prove the sharp $L_1$--$L_2$ Khinchin inequality for the variables $\varepsilon Y^{1-1/q}$, $Y\sim\mathrm{Gamma}(1/q)$, whose dimension-free threshold is exactly $4/3$; it gives the minimal projections for $q\le4/3$ in all dimensions at once, and was obtained independently in recent preprints of Eriksson. We show that for $1.9\le q<2$ and $2<p\le5/2$ the diagonal hyperplanes are the only extremal ones in every dimension. The proofs combine the Fourier-analytic method of Haagerup and Ball with an induction on the dimension and the monotonicity theorem of Barthe and Naor. They are computer-assisted: explicit inequalities are verified on covers of compact parameter sets, mostly in interval arithmetic and partly in floating-point arithmetic with bounds on the rounding errors.
+\end{abstract}
+
+{\small\noindent\textit{2020 Mathematics Subject Classification.} 52A40 (primary); 52A20, 52A38, 60E15, 65G30 (secondary).\par\noindent\textit{Keywords.} Hyperplane projections, hyperplane sections, $\ell_{\!p}$ balls, Khinchin inequality, computer-assisted proof, interval arithmetic.\par}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sec-intro}
+\input{sec-prelim}
+\input{sec-proof}
+\input{sec-one}
+\input{sec-middle}
+\input{sec-two}
+\input{sec-first}
+\input{sec-uniform}
+\input{sec-sections}
+\input{sec-threshold}
+\input{sec-three}
+\input{sec-four}
+\input{sec-five}
+\input{sec-large}
+\input{sec-mid}
+\input{sec-secthree}
+\input{sec-secfour}
+\input{sec-secn}
+\input{sec-computation}
+
+\appendix
+
+\input{app-profile}
+
+\bibliography{references}
+
+\end{document}

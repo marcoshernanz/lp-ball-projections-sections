@@ -1,0 +1,177 @@
+\section{Exponents close to two}
+\label{sec:two}
+
+In this section we prove \cref{prop:ng}. We write $\alpha=\frac1q\in(\frac12,\alpha_1]$ with $\alpha_1=\frac{20}{39}=\frac1{1.95}$, and
+\[
+  \eta=\alpha-\tfrac12\in(0,\eta_0],\qquad\eta_0=\tfrac1{78}.
+\]
+When the dependence on $\alpha$ matters we write $\psi(v;\alpha)$ for the characteristic function of the normalized variable $Z=X/\sqrt{m_2}$; at $\alpha=\frac12$ it is $E(v)=e^{-v^2/2}$. By \eqref{eq:F}, \cref{prop:ng} is the statement that for every $s\ge1$,
+\begin{equation}
+  \int_0^\infty\big(1-\abs{\psi(v)}^s\big)\frac{\dd v}{v^2}\ge\sqrt{\frac{\pi s}2},
+  \label{eq:ng}
+\end{equation}
+with equality for every $s$ when $\psi=E$. All margins in \eqref{eq:ng} are of order $\eta$, so the proof has to be perturbative. The idea is to compare $\abs\psi^s$ with $Q_\theta^s$, where $Q_\theta$ is the envelope of \cref{lem:envelope}, whose contribution can be computed exactly and exceeds the right-hand side of \eqref{eq:ng} by an amount of order $\theta\approx4\eta$; the price is the part of $\abs{\psi}$ that exceeds $Q_\theta$, which comes mostly from the negative values of $\psi$ and is also of order $\eta$, but with a smaller constant.
+
+\subsection{The gain}
+
+\begin{lemma}
+  \label{lem:gain}
+  For $0<\theta<1$ and $s>0$,
+  \[
+    \int_0^\infty\big(1-Q_\theta(v)^s\big)\frac{\dd v}{v^2}=\sqrt{\frac{\pi\theta}2}\,\frac{\Gamma(\frac s\theta+1)}{\Gamma(\frac s\theta+\frac12)}\ge\sqrt{\frac{\pi s}2}\Big(1+\frac\theta{8s}-\frac{\theta^2}{128s^2}\Big).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $k=s/\theta$ and $V=\sqrt{2/\theta}$, so that $Q_\theta^s=(1-\theta v^2/2)^k$ on $[0,V]$ and $0$ beyond. Integrating by parts,
+  \[
+    \int_0^\infty\big(1-Q_\theta^s\big)\frac{\dd v}{v^2}=\int_0^V k\theta v\Big(1-\frac{\theta v^2}2\Big)^{k-1}\frac{\dd v}v=k\theta V\int_0^1(1-w^2)^{k-1}\dd w=\frac{k\theta V}2\,\frac{\Gamma(\frac12)\Gamma(k)}{\Gamma(k+\frac12)},
+  \]
+  which is the stated expression. By Kershaw's inequality $\Gamma(k+1)/\Gamma(k+\frac12)\ge(k+\frac14)^{1/2}$ \citep{kershaw1983extensions}, the ratio of the left-hand side to $\sqrt{\pi s/2}$ is at least $(1+\theta/(4s))^{1/2}\ge1+\theta/(8s)-\theta^2/(128s^2)$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:theta}
+  As a function of $\alpha$, $\theta(\frac12)=0$ and $3.7121\le\theta'(\alpha)\le4.0001$ on $[\frac12,\alpha_1]$. Consequently $3.7121\,\eta\le\theta\le4.0001\,\eta\le\theta_0:=0.05129$.
+\end{lemma}
+
+\begin{proof}
+  At $\alpha=\frac12$, $m_4=\Gamma(\frac52)/\Gamma(\frac12)=\frac34$ and $m_2=\Gamma(\frac32)/\Gamma(\frac12)=\frac12$, so $m_4/(3m_2^2)=1$. The bounds on $\theta'$ are obtained by splitting $[\frac12,\alpha_1]$ into $64$ intervals, on each of which $\theta'$ is enclosed by its value at the midpoint plus the half-width times a bound for $\abs{\theta''}$, all from $\log(m_4/m_2^2)=\log\Gamma(4-3\alpha)+\log\Gamma(\alpha)-2\log\Gamma(2-\alpha)$ in interval arithmetic with Taylor arithmetic in $\alpha$.
+\end{proof}
+
+Write $\psi_\pm=\max\{\pm\psi,0\}$, so that $\abs\psi^s=\psi_+^s+\psi_-^s$, and $\Delta_s=(\abs\psi^s-Q_\theta^s)_+$. By \cref{lem:gain,lem:theta}, and since $\theta\mapsto\theta/(8s)-\theta^2/(128s^2)$ is increasing on $[0,8s]$, \eqref{eq:ng} follows from
+\begin{equation}
+  \int_0^\infty\Delta_s(v)\frac{\dd v}{v^2}\le\eta\sqrt{\frac\pi2}\Big(\frac{3.7121}{8\sqrt s}-\frac{\eta_0\cdot3.7121^2}{128s^{3/2}}\Big).
+  \label{eq:ngsuff}
+\end{equation}
+
+\subsection{Expansion around the Gaussian}
+
+For fixed $v$, $\psi(v;\alpha)$ is a smooth function of $\alpha\in[\frac12,\frac23)$ (see \cref{lem:contour} below), so by Taylor's theorem
+\begin{equation}
+  \abs{\psi(v;\alpha)-E(v)-\eta\psi_1(v)}\le\frac{\eta^2}2K(v),\qquad\psi_1(v)=\partial_\alpha\psi(v;\alpha)\big|_{\alpha=\frac12},
+  \label{eq:taylor}
+\end{equation}
+where $K(v)\ge\sup_{\frac12\le\alpha'\le\alpha_1}\abs{\partial_\alpha^2\psi(v;\alpha')}$. The first-order term is explicit.
+
+\begin{lemma}
+  \label{lem:psi1}
+  With $x=v^2/2$,
+  \begin{gather*}
+    \psi_1(v)=-\Big[\Sigma(x)+2x\Big(e^{-x}+\Sigma(x)-\sqrt{\frac\pi x}\,\mathrm{erf}\sqrt x\Big)\Big],\\
+    \Sigma(x)=e^{-x}\sum_{k\ge1}\frac{x^k}{k\,(\frac12)_k}=\int_0^x\sqrt{\frac\pi t}\,e^{t-x}\,\mathrm{erf}\sqrt t\dd t,
+  \end{gather*}
+  where $(\frac12)_k$ is the rising factorial. Moreover $\psi_1(v)\sim-2\sqrt{2\pi}/v$ as $v\to\infty$.
+\end{lemma}
+
+The proof is in \cref{app:profile}. The function $-\psi_1$ is plotted in \cref{fig:profile}: it rises from $0.94$ at $v=\sqrt2$ to a maximum of about $2.18$ near $v=2.58$ and then decays like $2\sqrt{2\pi}/v\approx5.01/v$. Its tail is the first-order trace of the power-law decay of $\psi$: the density of $\abs Z$ behaves like $x^{p-2}$ at the origin, so the leading term of $\psi(v)$ for large $v$ is a negative multiple of $v^{1-p}$, and $1-p=-1-4\eta+O(\eta^2)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{profile}
+  \caption{The first-order profile $-\psi_1(v)$ of \cref{lem:psi1}, and the bounds $K(v)$ for $\abs{\partial_\alpha^2\psi}$ and $P(v)$ for $\psi_-/\eta$ certified on the cells of the proof of \cref{prop:ng}, on $\sqrt2\le v\le50$ (logarithmic horizontal axis).}
+  \label{fig:profile}
+\end{figure}
+
+For the second derivative we need bounds that hold uniformly in $\alpha$, and for large $v$ we need bounds that decay in $v$; the crude estimate $\abs{\partial_\alpha^2\psi}\le\E\abs{\partial_\alpha^2\cos(vZ)}$ grows like $v^2$. Both are obtained from a rotated contour. The density of $\abs Z$ is $A x^{p-2}e^{-Bx^p}$ with
+\[
+  A=\frac{m_2^{(p-1)/2}}{(1-\alpha)\Gamma(\alpha)},\qquad B=m_2^{p/2},
+\]
+by \cref{lem:X}. Fix $0<\omega<\frac\pi2$; we take $\omega=\pi/6$ in this section, $\pi/8$ in \cref{sec:three-ball}, and $\pi/8$ or $\pi/10$ in \cref{sec:four-ball,sec:five-ball}.
+
+\begin{lemma}
+  \label{lem:contour}
+  For $\frac12\le\alpha<1$ with $p\omega<\frac\pi2$, and $v\ge0$,
+  \[
+    \psi(v;\alpha)=\mathrm{Re}\int_0^\infty\mathcal F(t)\dd t,\qquad\mathcal F(t)=\mathcal F(t;v,\alpha)=e^{i\omega}\exp\big(ive^{i\omega}t\big)\,A\,(te^{i\omega})^{p-2}\exp\big(-B(te^{i\omega})^p\big),
+  \]
+  with principal branches. The integrand is real analytic in $\alpha$, and $\partial_\alpha^k\psi=\mathrm{Re}\int_0^\infty\partial_\alpha^k\mathcal F\dd t$ for every $k$.
+\end{lemma}
+
+\begin{proof}
+  We have $\psi(v)=\mathrm{Re}\int_0^\infty e^{ivx}Ax^{p-2}e^{-Bx^p}\dd x$. The function $z\mapsto e^{ivz}Az^{p-2}e^{-Bz^p}$ is analytic in the open sector $0<\arg z<\omega$ and continuous up to its boundary away from $0$. On the arc $\abs z=R$, $0\le\arg z\le\omega$, it is bounded by $AR^{p-2}\exp(-BR^p\cos(p\omega))$, because $\abs{e^{ivz}}\le1$ and $p\omega<\frac\pi2$. The integrals over the arcs tend to $0$ as $R\to\infty$ and as $R\to0$ (since $p>1$), and Cauchy's theorem moves the path to the ray $\arg z=\omega$. Differentiation under the integral sign is justified by the bounds of \cref{lem:tails}, which are locally uniform in $\alpha$.
+\end{proof}
+
+The derivatives $\partial_\alpha^k\mathcal F/k!$ are the Taylor coefficients in $\epsilon$ of $\mathcal F(t;v,\alpha+\epsilon)$, which we compute by power-series arithmetic in $\epsilon$ on $\log\mathcal F=i\omega+ive^{i\omega}t+\log A+(p-2)\log z-\exp(\log B+p\log z)$, where $z=te^{i\omega}$ and $\log z=\log t+i\omega$. The integral over $[t_0,T]=[10^{-10},14]$ is computed with the rigorous integrator of \citet{johansson2018numerical}, and the two tails are bounded as follows.
+
+\begin{lemma}
+  \label{lem:tails}
+  Let $J\subset[\frac12,1)$ be a compact interval with $p\omega<\frac\pi2$ on $J$, let $k\ge0$, and let $0<t_0<1$ and $T\ge3$ with $\log(1/t_0)\ge\max\{1,\frac k2\}$. For a function $f$ of $\alpha$ write $f_j$ for the Taylor coefficients of $f(\alpha+\epsilon)$ in $\epsilon$, and, in the bounds below, $\abs{f_j}$ for an upper bound of their absolute values over $\alpha\in J$; we use $f=p,\log A,\log B$ and $j\ge1$. Let $p_M=\sup_Jp$, $A_M=\sup_JA$, $B_M=\sup_JB$, $B_m=\inf_JB$, $\ell_0=\log(1/t_0)$, and for a sequence $(\mu_j)_{j\ge1}$ of nonnegative numbers let $[\mu]_k$ be the $k$-th Taylor coefficient of $\exp(\sum_{j\ge1}\mu_j\epsilon^j)$. Then for $\alpha\in J$ and $v\ge0$,
+  \[
+    \int_0^{t_0}\frac{\abs{\partial_\alpha^k\mathcal F}}{k!}\dd t\le A_M[\hat c]_k\,\Gamma(k+1,\ell_0),\qquad
+    \int_T^\infty\frac{\abs{\partial_\alpha^k\mathcal F}}{k!}\dd t\le A_M[G]_k\,e^{-vT\sin\omega}\,\frac{\Gamma(\frac{M_k+1}2,bT^2)}{2b^{(M_k+1)/2}},
+  \]
+  where $M_k=p_M-2+k(p_M+1)$, $b=B_m\cos(p_M\omega)$, $\Gamma(\cdot,\cdot)$ is the upper incomplete Gamma function, and
+  \begin{gather*}
+    \hat c_j=\frac{\abs{(\log A)_j}+\abs{p_j}\omega+\delta_j}{\ell_0}+\abs{p_j},\qquad\delta_j=B_Mt_0^2\ell_0^j[\hat d]_j,\qquad \hat d_j=\frac{\abs{(\log B)_j}+\abs{p_j}\omega}{\ell_0}+\abs{p_j},\\
+    G_j=\abs{(\log A)_j}+\abs{p_j}+B_M[\hat e]_j,
+  \end{gather*}
+  with $\hat e_j=\abs{(\log B)_j}+\abs{p_j}$.
+\end{lemma}
+
+\begin{proof}
+  Write $\mathcal F(t;v,\alpha+\epsilon)=\mathcal F(t;v,\alpha)\exp(\sum_{j\ge1}\gamma_j\epsilon^j)$, where $\gamma_j$ are the Taylor coefficients of $\log\mathcal F$. The coefficients of the exponential are polynomials with nonnegative coefficients in the $\gamma_j$, so
+  \[
+    \frac{\abs{\partial_\alpha^k\mathcal F}}{k!}\le\abs{\mathcal F}\,[\abs\gamma]_k,
+  \]
+  and $[\cdot]_k$ is nondecreasing in each argument. Here $\abs{\mathcal F}=At^{p-2}e^{-vt\sin\omega}e^{-Bt^p\cos(p\omega)}$, and $\gamma_j=(\log A)_j+p_j\log z-(Bz^p)_j$ with $\abs{\log z}\le\abs{\log t}+\omega$, where, by the same majorant argument, $\abs{(Bz^p)_j}\le Bt^p[\abs{(\log B)_i}+\abs{p_i}\abs{\log z}]_j$. For $t\le t_0$ and $\ell=\log(1/t)\ge\ell_0$, we use $t^{p-2}\le1$, $t^p\le t^2$, and that $t^2\ell^j$ is increasing in $t$ on $(0,t_0]$, to get $\abs{\gamma_j}\le\ell \hat c_j$ and $[\abs\gamma]_k\le\ell^k[\hat c]_k$; then $\int_0^{t_0}\ell^k\dd t=\Gamma(k+1,\ell_0)$. For $t\ge T\ge3$ we use $\log t+\omega\le t$, $t^{p-2}\le t^{p_M-2}$ and $t^p\ge t^2$ to get $\abs{\gamma_j}\le t^{p_M+j}G_j$, hence $[\abs\gamma]_k\le t^{k(p_M+1)}[G]_k$, and the remaining integral is $\int_T^\infty t^{M_k}e^{-bt^2}\dd t$.
+\end{proof}
+
+For large $v$ only the first derivative is needed, and a simpler majorant gives the decay.
+
+\begin{lemma}
+  \label{lem:far}
+  For $v\ge50$ and $\frac12\le\alpha\le\alpha_1$, with $\lambda=v\sin\omega=v/2$,
+  \[
+    \abs{\partial_\alpha\psi(v;\alpha)}\le\Lambda_1(v)=\frac{U_0+U_1\log\lambda}\lambda+\frac{W_0+W_1\log\lambda}{\lambda^3},
+  \]
+  with $U_0=14.62$, $U_1=3.93$, $W_0=22.17$, $W_1=4.88$. The function $\Lambda_1$ is decreasing on $[50,\infty)$ and $\Lambda_1(50)\le1.094$.
+\end{lemma}
+
+\begin{proof}
+  As in \cref{lem:tails}, $\abs{\partial_\alpha\mathcal F}\le At^{p-2}e^{-\lambda t}\big(\abs{(\log A)_1}+\abs{p_1}(\abs{\log t}+\omega)+Bt^p(\abs{(\log B)_1}+\abs{p_1}(\abs{\log t}+\omega))\big)$. For $a\ge0$ and $\lambda\ge1$, $\int_0^\infty t^ae^{-\lambda t}\dd t=\Gamma(a+1)\lambda^{-a-1}$ and $\int_0^\infty t^a\abs{\log t}e^{-\lambda t}\dd t\le\lambda^{-a-1}(\mathcal J(a)+\Gamma(a+1)\log\lambda)$, where $\mathcal J(a)=\int_0^\infty w^ae^{-w}\abs{\log w}\dd w\le1+\Gamma(a+2)$. The exponents are $a=p-2\in[0,p_M-2]$, where $p_M=\frac1{1-\alpha_1}=\frac{39}{19}<3$, so that $\Gamma(a+1)\le1$, and $a=2p-2\in[2,2p_M-2]$, and $\lambda^{-a-1}$ is at most $\lambda^{-1}$, respectively $\lambda^{-3}$. The constants are upper bounds, over $\alpha\in[\frac12,\alpha_1]$, of the resulting coefficients; $U_0\ge U_1$ and $W_0\ge W_1$ give the monotonicity.
+\end{proof}
+
+\subsection{Proof of the bound near \texorpdfstring{$q=2$}{q = 2}}
+
+Fix $\alpha\in(\frac12,\alpha_1]$ and $s\ge1$, and recall $x=v^2/2$. We bound $\Delta_s$ on three ranges.
+
+\emph{The range $0\le v\le\sqrt2$.} By \cref{lem:envelope}, $0\le\psi\le Q_\theta$, so $\Delta_s=0$.
+
+\emph{The range $\sqrt2\le v\le50$.} We cover it by $367$ intervals (cells) and, on each cell, enclose $\psi_1(v)$ (from \cref{lem:contour} at $\alpha=\frac12$, which agrees with \cref{lem:psi1}) and a bound $K(v)$ for \eqref{eq:taylor}. For the latter we split $[\frac12,\alpha_1]$ into $8$ intervals $[\alpha'-h,\alpha'+h]$ and use $\abs{\partial_\alpha^2\psi(v;\alpha)}\le\abs{\partial_\alpha^2\psi(v;\alpha')}+h\sup\abs{\partial_\alpha^3\psi(v;\cdot)}$, the supremum taken over the interval. We claim that on $[\sqrt2,50]$
+\begin{equation}
+  \psi\le Q_\theta\qquad\text{and}\qquad\psi_-\le\eta P,\quad P=\Big(-\psi_1-\frac{E}{\eta_0}+\frac{\eta_0K}2\Big)_+.
+  \label{eq:midclaims}
+\end{equation}
+The second claim follows from \eqref{eq:taylor}: $-\psi\le\eta(-\psi_1-E/\eta+\eta K/2)$ and $\eta\le\eta_0$. For the first, note that for $0\le\theta x<1$,
+\[
+  E-Q_\theta=E\Big(1-\exp\Big(-\frac{-\log(1-\theta x)-\theta x}{\theta}\Big)\Big)\le E\,\frac{\theta x^2}{2(1-\theta x)},
+\]
+because $-\log(1-y)-y\le y^2/(2(1-y))$. If $\theta x\le\frac12$, this, $\theta\le\theta_0$ and \eqref{eq:taylor} give
+\begin{align*}
+  \frac{Q_\theta-\psi}\eta&\ge-\psi_1-4.0001\,E\,\frac{x^2}{2(1-\theta_0x)}-\frac{\eta_0K}2&&\text{if }\theta_0x\le\tfrac12,\\
+  \frac{Q_\theta-\psi}\eta&\ge-\psi_1-4.0001\,Ex^2-\frac{\eta_0K}2&&\text{if }\theta x\le\tfrac12.
+\end{align*}
+If $\theta x>\frac12$, then $\eta>1/(2\cdot4.0001\,x)$ by \cref{lem:theta}, so $E/\eta<8.0002\,xE$ and
+\[
+  \psi\le\eta(\psi_1+E/\eta+\eta K/2)\le\eta(\psi_1+8.0002\,xE+\eta_0K/2),
+\]
+which is negative when $-\psi_1-\eta_0K/2-8.0002\,xE>0$, and then $\psi<0\le Q_\theta$. These sufficient conditions are verified on every cell (cells with $\theta_0x>\frac12$ are checked for both); the smallest certified margin is $0.0047$, near the left end of the range. Given \eqref{eq:midclaims}, $\Delta_s\le\psi_-^s\le(\eta P)^s\le\eta(\eta_0P_{\max})^{s-1}P$, where $P_{\max}\le1.622$ is the largest value of $P$ on the cells. Summing over the cells,
+\[
+  \int_{\sqrt2}^{50}\Delta_s\frac{\dd v}{v^2}\le\eta\,\varrho^{s-1}I_P,\qquad I_P=\int_{\sqrt2}^{50}P\frac{\dd v}{v^2}\le0.33796,\qquad \varrho=\eta_0P_{\max}\le0.0208.
+\]
+
+\emph{The range $v\ge50$.} By \cref{lem:far}, $\abs{\psi-E}\le\eta\Lambda_1$. Moreover $E-Q_\theta\le4.0001\,\eta\max\{x^2,2x\}E$: if $\theta x\le\frac12$ this follows from the display above, and if $\theta x>\frac12$ from $E-Q_\theta\le E<8.0002\,\eta xE$. If $\psi\ge0$, then $\abs\psi-Q_\theta\le(\psi-E)+(E-Q_\theta)$; if $\psi<0$, then $\abs\psi\le\abs{\psi-E}$. In both cases, by the mean value theorem,
+\[
+  \Delta_s\le s\,b_\infty^{s-1}\eta\big(\Lambda_1+4.0001\max\{x^2,2x\}E\big),\qquad b_\infty=E(50)+\eta_0\Lambda_1(50)\le0.0141,
+\]
+where $b_\infty$ bounds $\max\{\abs\psi,Q_\theta\}$ on $[50,\infty)$. Integrating the explicit right-hand side,
+\[
+  \int_{50}^\infty\Delta_s\frac{\dd v}{v^2}\le\eta\,s\,b_\infty^{s-1}I_{\mathrm{far}},\qquad I_{\mathrm{far}}\le0.01171.
+\]
+
+\emph{Conclusion.} Multiplying \eqref{eq:ngsuff} by $\sqrt s/\eta$, it suffices that
+\[
+  \sqrt{\frac\pi2}\Big(\frac{3.7121}8-\frac{\eta_0\cdot3.7121^2}{128s}\Big)\ge\sqrt s\,\varrho^{s-1}I_P+s^{3/2}b_\infty^{s-1}I_{\mathrm{far}}\qquad\text{for all }s\ge1.
+\]
+The left-hand side is increasing in $s$. The right-hand side is decreasing, because the derivatives in $s$ of $\log(\sqrt s\,\varrho^{s-1})$ and $\log(s^{3/2}b_\infty^{s-1})$ are $1/(2s)+\log\varrho<0$ and $3/(2s)+\log b_\infty<0$, as $\varrho<e^{-1/2}$ and $b_\infty<e^{-3/2}$. At $s=1$ the left-hand side is at least $0.5798$ and the right-hand side at most $0.3497$. \qed

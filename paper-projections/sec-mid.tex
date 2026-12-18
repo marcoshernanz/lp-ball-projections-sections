@@ -1,0 +1,157 @@
+\section{Dimensions six to twenty-five}
+\label{sec:mid}
+
+In this section we prove \cref{thm:mid}. Throughout, $6\le n\le25$, and we use the notation of \cref{sec:large}: $F=F_q$, $\ell_n(s)=F(n)+F'(n)(s-n)$, $\Phi(x)=\E\abs{\sum_j\sqrt{x_j}X_j}$ for $x\in\Delta_n$, $P_x(u)=\prod_j\varphi(\sqrt{x_j}\,u)$, $x_d=(\frac1n,\dots,\frac1n)$, $\Delta_n^\varepsilon=\{x\in\Delta_n:\abs{nx_j-1}\le\varepsilon\text{ for all }j\}$, and $\Phi(x_d)=F(n)+\delta_n$. Let
+\[
+  d=d_n,\qquad\mathcal D_n(q)=N_q(d_n)-2^{1/2-1/q},\qquad T_n(q)=\min\big\{2^{1/2-1/q},N_q(d_n)\big\}.
+\]
+
+\begin{proposition}
+  \label{prop:mid-min}
+  For every $q\in[\frac{683}{512},1.9]$ and every unit vector $a\in\R^n$, $N_q(a)\ge T_n(q)$.
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:mid-cross}
+  Let $q_n^\flat$ and $q_n^\sharp=q_n^\flat+\frac1{1000}$ be as in \cref{tab:q0}. Then $\mathcal D_n>0$ on $[1.3341,q_n^\flat]$, $\mathcal D_n<0$ on $[q_n^\sharp,1.6]$, and $\mathcal D_n$ is strictly decreasing on $[q_n^\flat,q_n^\sharp]$. Moreover $\mathcal D_n$ is positive at the left end and negative at the right end of the interval given for $q_0(n)$ in \cref{tab:q0}.
+\end{proposition}
+
+\begin{table}[b]
+  \centering
+  \caption{The thresholds $q_0(n)$ for $6\le n\le25$, from \cref{prop:mid-cross}: $q_0(n)$ lies in the interval of the third column (its endpoints are the exponents at which the sign of $\mathcal D_n$ is certified), and $\mathcal D_n$ is strictly decreasing on $[q_n^\flat,q_n^\flat+\frac1{1000}]$. The last column compares with \cref{thm:threshold}(iii), $n(q_0(n)-\frac43)\to L=0.4572\ldots$}
+  \label{tab:q0}
+  \input{q0table}
+\end{table}
+
+\begin{proof}[Proof of \cref{thm:mid}]
+  As in the proof of \cref{thm:large}. Since $683/512<4/3+1/1250\le4/3+1/(50n)$, the projection onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le\frac{683}{512}$ by \cref{thm:threshold}(i), and $1.3341\le4/3+1/(50n)$, so the proof of \cref{thm:threshold}(i) gives $\mathcal D_n>0$ on $[\frac43,1.3341]$; by \cref{thm:threshold}(ii), $\mathcal D_n<0$ on $[1.6,2)$. With \cref{prop:mid-cross}, $\mathcal D_n$ has exactly one zero $q_*$ in $[\frac43,2)$, it lies in the interval of \cref{tab:q0}, and $\mathcal D_n>0$ on $[\frac43,q_*)$, $\mathcal D_n<0$ on $(q_*,2)$. For $\frac{683}{512}\le q\le\nobreak1.9$, \cref{prop:mid-min} and \eqref{eq:bn} show that the minimal normalized volume is $T_n(q)$, attained by $(e_1+e_2)^\perp$ for $q\le q_*$ and by $d^\perp$ for $q\ge q_*$; for $1.9\le q<2$ the projection onto $d^\perp$ is minimal by \cref{thm:near2}(ii). So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and since $q_*>1.3341>\frac43$, \cref{lem:unique} shows that $q_*$ is the only threshold and that $q_*$ is the number $q_0(n)$ defined after \cref{conj:ent}.
+\end{proof}
+
+We prove \cref{prop:mid-min} on the \emph{windows} $Q=[\frac k{512},\frac{k+1}{512}]$, $683\le k\le972$ (the last one cut at $1.9$), halved where needed. For a window $Q=[q_-,q_+]$ let $N^+$ be an upper bound for $N_{q_+}(d_n)$, computed as in the proof of \cref{thm:threshold}(ii). Since $T_n$ is nondecreasing by \cref{lem:bn}, the bound $N_q(a)\ge\min\{2^{1/2-1/q},N^+\}$ for all $q\in Q$ implies $N_q(a)\ge T_n(q)$ on $Q$. A unit vector is treated according to the size of its largest coordinate:
+\begin{itemize}
+  \item if $\max_j\abs{a_j}\le A$, for a threshold $A=A(n,Q)\in[0.50,0.70]$, by Haagerup's bound and the shape of $F$ (\cref{sec:mid-flat});
+  \item if $\max_j\abs{a_j}>A$, as in \cref{sec:large-far}, with \cref{lem:H} in the fixed-dimension form of \cref{lem:H-fixed} where the dimension-free form is not enough (\cref{sec:mid-far}).
+\end{itemize}
+For odd $n$, Haagerup's bound misses the value at $d$ by $\delta_n$, and the first step needs, in addition, the second-order expansion at $d$ of \cref{sec:large} or the direct comparison with $d$ of \cref{sec:mid-lcc}. This succeeds in all cases except $n=7$ and some of the exponents in \numMidOddRange, an interval that contains $q_0(7)$; there we use the direct comparison near the diagonal and the bound of \cref{lem:H} outside (end of \cref{sec:mid-lcc}).
+
+\subsection{Haagerup's bound in fixed dimension}
+\label{sec:mid-flat}
+
+\begin{lemma}
+  \label{lem:mid-tangent}
+  Let $1<q<2$, $n\ge3$, $0<A<1$, and let $a\in\R^n$ be a unit vector with $\max_j\abs{a_j}\le A$; let $x=(a_1^2,\dots,a_n^2)$, $k$ the number of its nonzero coordinates and $s_j=1/x_j$ for $x_j>0$.
+  \begin{enumerate}[label=(\roman*)]
+    \item If $F'(n)<0$ and $F\ge\ell_n$ on $[A^{-2},\infty)$, then
+    \[
+      \Phi(x)\ge F(n)+\abs{F'(n)}(n-k)+\mathcal G(x)+\frac4\pi\int_0^\infty P_x(u)_-\frac{\dd u}{u^2},\qquad\mathcal G(x)=\sum_{x_j>0}x_j(F-\ell_n)(s_j)\ge0.
+    \]
+    In particular, if $n$ is even, then $\Phi(x)\ge\Phi(x_d)$.
+    \item If $\sigma<0$, $\tau\ge0$ and $F(s)\ge F(n)+\sigma(s-n)-\tau$ for $s\ge A^{-2}$, then $\Phi(x)\ge F(n)-\tau$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  By \cref{lem:refined} and $\sum_{x_j>0}x_js_j=k\le n$; (i) is \eqref{eq:large-key}, and for (ii), $\sum_{x_j>0}x_j(F(n)+\sigma(s_j-n)-\tau)=F(n)+\abs\sigma(n-k)-\tau$.
+\end{proof}
+
+On a window $Q$ we verify the hypotheses of (i) (\emph{mode A}; for odd $n$ see below) or of (ii) with $F(n)-\tau\ge c_2$ (\emph{mode B}, which gives $N_q(a)\ge2^{1/2-1/q}$ and is used below $q_0(n)$), for all $q\in Q$ at once, with $A(n,Q)$ from the list $0.50,0.52,0.54,0.55,0.56,\dots,0.64,0.66,0.68,0.70$: mode B, if it succeeds, with the largest value for which it succeeds, and otherwise mode A with the largest value for which that succeeds. (Mode B gives $N_q(d_n)\ge2^{1/2-1/q}$, as $1/\sqrt n<A$, so it can succeed only on windows below $q_0(n)$.) In terms of
+\[
+  G(s)=\frac\pi2\sqrt s\,F(s)=\int_0^\infty\big(1-\abs\varphi^s\big)\frac{\dd u}{u^2},\qquad I_k(s)=\int_0^\infty\abs\varphi^s\log^k\abs\varphi\,\frac{\dd u}{u^2},
+\]
+we have $G'=-I_1$, $G''=-I_2$, $I_k'=I_{k+1}$, and
+\begin{gather*}
+  \widehat{\mathcal Q}(s)=\frac\pi2s^{5/2}F''(s)=\frac34G(s)+sI_1(s)-s^2I_2(s),\\
+  \widehat{\mathcal Q}'=\frac14I_1-sI_2-s^2I_3,\qquad\widehat{\mathcal Q}''=-\frac34I_2-3sI_3-s^2I_4;
+\end{gather*}
+$I_k$ has the sign $(-1)^k$ and $\abs{I_k}$ is nonincreasing in $s$. All these integrals are computed at the two ends of $Q$ and interpolated in $\alpha$ with \eqref{eq:interp}, with the bounds for $\partial_\alpha^2$ of \cref{sec:rI} (for $y^s\abs{\log y}^k$ in place of $y^s$), on $[0,30]$; beyond, $\abs\varphi\le D/u$ (\cref{lem:decay}) and $y^s\abs{\log y}^k\le(k/e)^ky^{s-1}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Convexity.} On cells $[s_a,s_a+\frac14]$ covering $[\max\{3,n-3\},36]$ we bound $\widehat{\mathcal Q}$ from below by the larger of the two Taylor bounds from the ends of the cell, $\widehat{\mathcal Q}(s_a)+\widehat{\mathcal Q}'(s_a)h-\frac12Q_2h^2$ and the analogous one from $s_a+\frac14$, where $Q_2=\frac34\abs{I_2(s_a)}+3s_b\abs{I_3(s_a)}+s_b^2\abs{I_4(s_a)}\ge\abs{\widehat{\mathcal Q}''}$ on the cell; both are concave in $h$, so their minima over each of $32$ subintervals are attained at the ends. This gives lower bounds $f_i$ for $F''$ on the cells.
+  \item \emph{Mode A.} On the largest union $[s^\flat,s^\sharp]$ of consecutive cells around $n$ with $f_i>0$, $F\ge\ell_n$ by convexity (we require that it contain $[n-\eta,n+\eta]$, with $\eta=1$ for $n\le8$, $\eta=2$ for $9\le n\le16$ and $\eta=3$ for $n\ge17$). For $n\ge20$ we also use that $F-\ell_n\ge\frac{c_L}2(s-n)^2/(n^2s)\ge0$ on $[20,\infty)$, where $c_L$ is a lower bound for the constant $c(q)$ of \cref{prop:large-F}(a): the proof of \cref{lem:large-tangent}(ii) needs only $s^3F''\ge c$ on $[s_1,\infty)$, $s_1=20$, and $n,s\ge s_1$. The secants $S_\pm$ through $n,n\pm1$ satisfy $S_--\ell_n\ge\kappa_-(n-s)$ for $s\le n$ and $S_+-\ell_n\ge\kappa_+(s-n)$ for $s\ge n$, with $\kappa_\pm$ half the minimum of $f_i$ on $[n,n\pm1]$. On a grid of $s$ outside $[s^\flat,s^\sharp]$, up to $s=60$, we bound $F-S_\pm$ from below at the grid points and in between with the concavity of $G$, as in the proof of \cref{prop:large-F}(b). Beyond $s=60$, $F\ge g$, because $F$ is convex on $[20,\infty)$ by \cref{prop:large-F}(a), bounded, and tends to $g$ (as in \cref{sec:five}), and $\ell_n(s)\le F(n)+\sigma_R(s-n)$ with $\sigma_R=F(n+1)-F(n)<0$, so that $F-\ell_n\ge g-F(n)+\abs{\sigma_R}(s-n)$, which is nondecreasing.
+  \item \emph{Mode B.} The same with $L_0(s)=F(n)+\sigma_C(s-n)$, $\sigma_C=\frac12(F(n+1)-F(n-1))<0$, in place of $\ell_n$ and the secants, and without convexity; $\tau$ is the largest deficit of $F-L_0$ on $[A^{-2},\infty)$.
+\end{enumerate}
+
+\emph{Odd dimensions.} For odd $n$, (i) gives $\Phi(x)\ge F(n)$ but we need $\Phi(x)\ge F(n)+\delta_n$. We argue as in the proof of \cref{prop:large-min}, with the following conditions, in which $\varepsilon_{\mathrm{in}}\le\varepsilon_{\mathrm{out}}<1$, $c_\varepsilon=n^2\frac n{1+\varepsilon}\min\{F''(s):\frac n{1+\varepsilon}\le s\le\frac n{1-\varepsilon}\}$ (so that $\mathcal G(x)\ge\frac{c_\varepsilon}2\abs{x-x_d}^2$ on $\Delta_n^\varepsilon$), and $H_n(\varepsilon)$ is as in \cref{prop:large-odd}:
+\begin{enumerate}[label=(P\arabic*)]
+  \item $\abs{\sigma_R}>\delta_n$ (vectors with $k<n$; $\abs{F'(n)}\ge\abs{\sigma_R}$ by convexity);
+  \item $(F-\ell_n)(s)/s>\delta_n$ for $s\ge A^{-2}$ outside $[\frac n{1+\varepsilon_{\mathrm{box}}},\frac n{1-\varepsilon_{\mathrm{box}}}]$ (for $n\ge20$ and $s\ge20$ by the bound $(F-\ell_n)(s)/s\ge c_L\varepsilon_{\mathrm{box}}^2/(2n^2)$, which follows from the bound above, as $(s-n)^2/s^2\ge\varepsilon_{\mathrm{box}}^2$ there) (then $\mathcal G(x)>\delta_n$ if $x\notin\Delta_n^{\varepsilon_{\mathrm{box}}}$), where $\varepsilon_{\mathrm{box}}$ is the larger of $\varepsilon_{\mathrm{out}}$ and the radius $\varepsilon(n,Q)$ of the direct comparison of \cref{sec:mid-lcc};
+  \item $H_n(\varepsilon_{\mathrm{in}})<c_{\varepsilon_{\mathrm{in}}}$ (Taylor's theorem on $\Delta_n^{\varepsilon_{\mathrm{in}}}$, as in \cref{prop:large-min});
+  \item for the shells $\varepsilon_{i-1}<\max_j\abs{nx_j-1}\le\varepsilon_i$ between $\varepsilon_{\mathrm{in}}$ and $\varepsilon_{\mathrm{out}}$, in steps of $0.01$: $c_{\varepsilon_i}>H_i$ and $(c_{\varepsilon_i}-H_i)\,\varepsilon_{i-1}^2/(2n(n-1))>E_i$, where $\delta_n-\frac4\pi\int_0^\infty P_x(u)_-u^{-2}\dd u\le E_i+\frac12H_i\abs{x-x_d}^2$ on $\Delta_n^{\varepsilon_i}$.
+\end{enumerate}
+In (P2), beyond the grid, that is for $s>60$, we use the last bound of (b): with $T=g-F(n)+\abs{\sigma_R}(60-n)$, we have $(F-\ell_n)(s)/s\ge(T+\abs{\sigma_R}(s-60))/s$, which is a weighted mean of $T/60$ and $\abs{\sigma_R}$, so $(F-\ell_n)(s)/s\ge\min\{T/60,\abs{\sigma_R}\}$. On each cell of the grid of (b) we use the larger of two lower bounds for $F-\ell_n$: the one from (b), which holds on every cell, with $S_-$ to the left of $n$ and $S_+$ to the right, and Taylor's bound $\frac m2(s-n)^2$, where $m$ is the least $f_i$ between $n$ and the cell, when these $f_i$ are positive. In (P4) we use that a vector of the shell has $\abs{x-x_d}^2>\varepsilon_{i-1}^2/(n(n-1))$: if $\abs{w_k}\ge\varepsilon_{i-1}/n$, then $\sum_{j\ne k}w_j^2\ge w_k^2/(n-1)$ because $\sum_jw_j=0$. The bound $E_i$, $H_i$ comes from
+\[
+  P_x(\sqrt n\,t)_-\ge\prod_j\abs{\varphi(\sqrt{nx_j}\,t)}\ge\abs{\varphi(t)}^n\big(1-\tfrac12K_t\abs w^2\big)
+\]
+on the cells of $t$ where $\varphi<0$ on all of $V_t=[\sqrt{1-\varepsilon_i}\,t,\sqrt{1+\varepsilon_i}\,t]$, with $K_t$ as in \cref{lem:lcc}(ii) below, and from dropping the other cells. Then $\Phi(x)\ge\Phi(x_d)$ on $\Delta_n^{\varepsilon_{\mathrm{out}}}$ by (P3) and (P4), on $\Delta_n^{\varepsilon(n,Q)}$ by \cref{sec:mid-lcc}, outside $\Delta_n^{\varepsilon_{\mathrm{box}}}$ by (P2) and, for $k<n$, by (P1); when $\varepsilon(n,Q)\ge\varepsilon_{\mathrm{out}}$, (P3) and (P4) are not needed. These conditions, with the bounds for $\delta_n$ and $H_n$ of \cref{sec:large-comp} (with $u_0=\sqrt{2/m_2}$, below which $\varphi>0$ by \cref{lem:envelope}, and with bounds for $\abs{\psi_1}$ and $\abs{\psi_2}$ on $V_t$ from the tables of \cref{sec:mid-lcc} in place of $b_1$ and $b_2$; and, on the cells where $\varphi<0$ on $V_t$, the sharper bound for $H_n$ that follows from the lower bound of \cref{lem:lcc}(ii) for the second derivative), succeed for every odd $n$ and every window except those in \numMidOddRange{} for $n=7$.
+
+\subsection{A direct comparison near the diagonal}
+\label{sec:mid-lcc}
+
+In the smallest odd dimensions the comparison through $F$ alone loses too much: the gain $\mathcal G(x)$ is of the order of $\delta_n$ only when $\abs{x-x_d}$ is not small, and there Taylor's theorem with $H_n$ is too crude. Instead we compare $P_x$ with $P_{x_d}$ pointwise. With $u=\sqrt n\,t$,
+\begin{equation}
+  \Phi(x)-\Phi(x_d)=\frac2{\pi\sqrt n}\int_0^\infty\big(\varphi(t)^n-\pi_x(t)\big)\frac{\dd t}{t^2},\qquad\pi_x(t)=\prod_j\varphi(\sqrt{nx_j}\,t),
+  \label{eq:lcc}
+\end{equation}
+and for $x\in\Delta_n^\varepsilon$ all the arguments $\sqrt{nx_j}\,t$ lie in $V_t$. For $t>0$ let $h_t(x)=\log\abs{\varphi(\sqrt{nx}\,t)}$ where $\varphi(\sqrt{nx}\,t)\ne0$. With $v=\sqrt{nx}\,t$, $\psi_1=v\varphi'/2$ and $\psi_2=(v^2\varphi''-v\varphi')/4$ at $v$,
+\[
+  -h_t''(x)=n^2t^4K(v),\qquad K(v)=\frac{\psi_1(v)^2-\psi_2(v)\varphi(v)}{v^4\varphi(v)^2},
+\]
+as $\partial_x\varphi(\sqrt{nx}\,t)=\psi_1/x$ and $\partial_x^2\varphi(\sqrt{nx}\,t)=\psi_2/x^2$.
+
+\begin{lemma}
+  \label{lem:lcc}
+  Let $n\ge3$, $0<\varepsilon<1$, $x\in\Delta_n^\varepsilon$, $w=x-x_d$, $r=\abs w^2$ and $t>0$.
+  \begin{enumerate}[label=(\roman*)]
+    \item If $\varphi>0$ on $V_t$ and $K\ge\kappa$ on $V_t$, then $\varphi(t)^n-\pi_x(t)\ge\varphi(t)^n\big(1-e^{-n^2t^4\kappa r/2}\big)$.
+    \item Let $n$ be odd, $\varphi<0$ on $V_t$, and for $0<\abs y\le\varepsilon/n$ let
+    \[
+      g_t(y)=\frac2{y^2}\int_0^{\abs y}(\abs y-s)\,k_t(s\operatorname{sgn}y)\dd s,\qquad k_t(s)=n^2t^4K\big(t\sqrt{1+ns}\big).
+    \]
+    If $g_t\le\gamma$ for all such $y$, then $\varphi(t)^n-\pi_x(t)\ge-\abs{\varphi(t)}^n\big(1-e^{-\gamma r/2}\big)$. One may take $\gamma=n^2t^4\sup_{V_t}K$, and $K_t=\big(\frac n{1-\varepsilon}\big)^2(b_1^2+b_2M)/\theta^2\ge n^2t^4\sup_{V_t}K$, where $M$, $b_1$ and $b_2$ bound $\abs\varphi$, $\abs{\psi_1}$ and $\abs{\psi_2}$ on $V_t$ and $\theta=\inf_{V_t}\abs\varphi$.
+    \item In general, $\abs{\varphi(t)^n-\pi_x(t)}\le\frac r2\big(\frac n{1-\varepsilon}\big)^2\big(b_2M^{n-1}+(n-1)b_1^2M^{n-2}\big)$, with $M$, $b_1$, $b_2$ as in (ii).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  In (i) and (ii), $\varphi$ has no zero on $V_t$, so $h_t$ is smooth on $[\frac{1-\varepsilon}n,\frac{1+\varepsilon}n]$, and since $\sum_jw_j=0$,
+  \[
+    \sum_jh_t(x_j)-nh_t(\tfrac1n)=\sum_j\Delta_t(w_j),\qquad\Delta_t(y)=h_t(\tfrac1n+y)-h_t(\tfrac1n)-h_t'(\tfrac1n)y=-\frac{y^2}2g_t(y),
+  \]
+  by Taylor's formula with integral remainder. In (i), $g_t\ge n^2t^4\kappa$, so $\pi_x(t)=\varphi(t)^ne^{\sum_j\Delta_t(w_j)}\le\varphi(t)^ne^{-n^2t^4\kappa r/2}$. In (ii), all the factors of $\pi_x(t)$ and of $\varphi(t)^n$ are negative and $n$ is odd, so $\varphi(t)^n-\pi_x(t)=\abs{\pi_x(t)}-\abs{\varphi(t)}^n$, and $\abs{\pi_x(t)}=\abs{\varphi(t)}^ne^{\sum_j\Delta_t(w_j)}\ge\abs{\varphi(t)}^ne^{-\gamma r/2}$. The weights $2(\abs y-s)/y^2$ have total mass $1$, so $g_t\le n^2t^4\sup_{V_t}K$, and $K\le(b_1^2+b_2M)/(v^4\theta^2)$ with $v^4\ge(1-\varepsilon)^2t^4$. For (iii), let $f(\vartheta)=\pi_{x_d+\vartheta w}(t)$. Then $f'(0)=\varphi(t)^{n-1}\frac{\psi_1(t)}{1/n}\sum_jw_j=0$, and
+  \[
+    f''(\vartheta)=\sum_j\frac{\psi_2(v_j)}{z_j^2}w_j^2\prod_{i\ne j}\varphi(v_i)+\sum_{j\ne k}\frac{\psi_1(v_j)\psi_1(v_k)}{z_jz_k}w_jw_k\prod_{i\ne j,k}\varphi(v_i)
+  \]
+  at $z=x_d+\vartheta w\in\Delta_n^\varepsilon$, $v_j=\sqrt{nz_j}\,t\in V_t$; with $z_j\ge(1-\varepsilon)/n$ and $\sum_{j\ne k}\abs{w_jw_k}\le(n-1)r$, $\abs{f''}$ is at most twice the bound claimed, and $\abs{f(1)-f(0)}\le\frac12\sup\abs{f''}$.
+\end{proof}
+
+Part (ii) with the secant form $g_t$ is the point of the lemma: $K$ blows up at the ends of the lobe $\{\varphi<0\}$, so $\sup_{V_t}K$ is very large when $V_t$ nearly reaches a zero of $\varphi$, while the weighted average $g_t$ puts little weight on the far end of $V_t$. For the other cells of $t$, where $V_t$ contains a zero of $\varphi$ or meets the range beyond the first negative lobe, we use an explicit bound. Let $[A_1,B_1]$ be an interval that contains the first zero of $\varphi$, with $\varphi>0$ on $(0,A_1)$ and $\varphi<0$ on $(B_1,A_2)$, and classify the coordinates by the position of $v_j=\sqrt{nx_j}\,t$: \emph{before} ($v_j<A_1$), \emph{at the zero} ($A_1\le v_j\le B_1$), \emph{in the lobe} ($B_1<v_j<A_2$) or \emph{far} ($v_j\ge A_2$). Then $\pi_x(t)\le0$ if there are no coordinates at the zero or far and the number of coordinates in the lobe is odd; otherwise $\pi_x(t)\le\exp(\sum_j\log\abs{\varphi(v_j)})$, which we bound from above class by class: by the supremum of $\abs\varphi$ over the range of the class, or, for the coordinates before the zero (in the lobe), when $K\ge0$ on that range, by Jensen's inequality for the concave function $h_t$, by $\abs\varphi$ at the argument of their mean. This is made explicit by an enumeration, for $t$ in a cell $[t_a,t_b]$. For each class $c$ let $X_c$ be the interval of those $x\in[\frac{1-\varepsilon}n,\frac{1+\varepsilon}n]$ for which $\sqrt{nx}\,\tau$ lies in the range of the class for some $\tau\in[t_a,t_b]$, so that every coordinate of class $c$ has $x_j\in X_c$. We go through all numbers $n_{\mathrm b},n_{\mathrm z},n_{\mathrm l},n_{\mathrm f}\ge0$ of coordinates before the zero, at the zero, in the lobe and far, with sum $n$ (and with no coordinates in a class whose $X_c$ is empty), and, when $n_{\mathrm b}\ge1$ (when $n_{\mathrm l}\ge1$), through $24$ equal subintervals of $X_c$ for that class, one of which contains the mean $\bar x_{\mathrm b}$ ($\bar x_{\mathrm l}$) of its coordinates. Every $x\in\Delta_n^\varepsilon$ falls under one of these cases. A case is discarded if it has $\pi_x(t)\le0$ by the rule above, or if it is incompatible with $\sum_jx_j=1$, that is, if $1$ lies outside the interval of the values of $n_{\mathrm b}\bar x_{\mathrm b}+n_{\mathrm l}\bar x_{\mathrm l}+\sum x_j$ (the sum over the coordinates at the zero and far) that the subintervals and the intervals $X_c$ allow. In a case that is kept, $\log\abs{\pi_x(t)}$ is at most $n_{\mathrm z}$ times the supremum of $\log\abs\varphi$ over the range at the zero, plus $n_{\mathrm f}$ times its supremum over the far range, plus, for the class before the zero and for the class in the lobe, the number of its coordinates times the supremum of $\log\abs{\varphi(\sqrt{n\bar x}\,\tau)}$ over $\bar x$ in the subinterval and $\tau\in[t_a,t_b]$; for a class with at least two coordinates on whose range $K\ge0$ has not been verified, this last supremum is replaced by that of $\log\abs\varphi$ over the whole range of the class (a class with one coordinate needs no concavity). The exponential of the largest of these bounds over the cases that are kept is an upper bound for $\pi_x(t)$, and with $\varphi(t)^n\ge\inf\varphi^n$ this gives a lower bound for $\varphi(t)^n-\pi_x(t)$ that does not depend on $r$.
+
+\emph{The shells.} For a shell $\varepsilon'<\max_j\abs{nx_j-1}\le\varepsilon$ we have $r\in(\varepsilon'^2/(n(n-1)),\varepsilon^2/n]$. We cover $t\ge0$ by cells of length $0.002$: for $t$ below a threshold $t_{\mathrm s}$ with $t_{\mathrm s}\sqrt{1-\varepsilon}\approx0.2$ we use $K(v)\ge\frac14(m_2-\frac16v^2m_4)^2-\frac1{12}m_4\ge0$ on $V_t$, so that $\pi_x(t)\le\varphi(t)^n$ by (i). This bound holds where $m_2-\frac16v^2m_4\ge0$ and $\varphi>0$: then $\psi_1^2=\frac{v^2}4(\E X\sin vX)^2\ge\frac{v^4}4(m_2-\frac16v^2m_4)^2$ by $z\sin z\ge z^2-\frac16z^4$, and $-4\psi_2=\E f(vX)\ge-\frac13v^4m_4$ for $f(z)=z^2\cos z-z\sin z=-z\int_0^zs\sin s\dd s\ge-\frac13z^4$, so that, with $\varkappa_1=\frac14(m_2-\frac16v^2m_4)^2$, $\varkappa_2=\frac1{12}m_4$ and $0<\varphi\le1$, $\mathcal N=\psi_1^2-\psi_2\varphi\ge v^4(\varkappa_1-\varkappa_2)$, and $K=\mathcal N/(v^4\varphi^2)\ge\varkappa_1-\varkappa_2$ when $\varkappa_1\ge\varkappa_2$ (we check $1-\frac12m_2v^2>0$, hence $\varphi>0$, and $\varkappa_1>\varkappa_2$ at the largest $v$ of these cells; $\varkappa_1-\varkappa_2$ is decreasing in $v$ while $m_2-\frac16v^2m_4\ge0$); on the cells where $V_t$ is in $(0,A_1)$ or in $(B_1,A_2)$ we use (i) or (ii), and on all the other cells the explicit bound; beyond the tables, $\abs{\varphi(t)^n-\pi_x(t)}\le2\big(D/(\sqrt{1-\varepsilon}\,t)\big)^n$ by \cref{lem:decay}, as all the arguments lie in $V_t$, gives a tail term (in the core below, (iii) with $\abs\varphi\le D/v$). The resulting lower bound for the integral in \eqref{eq:lcc} is a sum of constants and of terms $c(1-e^{-\lambda r/2})$; on $64$ pieces of the range of $r$ (geometric in $r$) we evaluate each term at the end of the piece where it is smallest. The shells start at $\varepsilon'=\varepsilon_{\mathrm{in}}$ of (P3), or, if (P3) fails, at a \emph{core} $\Delta_n^{\varepsilon_0}$, $\varepsilon_0\le0.1$, on which every term is bounded by a multiple of $r$: $1-e^{-\lambda r/2}\ge\frac{\lambda r}2\cdot\frac{1-e^{-\lambda r_0/2}}{\lambda r_0/2}$ for $r\le r_0=\varepsilon_0^2/n$ and $\lambda\ge0$, and $1-e^{-\lambda r/2}\ge\frac{\lambda r}2\cdot\frac{e^{-\lambda r_0/2}-1}{-\lambda r_0/2}$ for $\lambda<0$ (as $(e^y-1)/y$ is increasing), $1-e^{-\lambda r/2}\le\frac{\lambda r}2$, and (iii) on the cells with a zero and in the tail, so that $\Phi(x)\ge\Phi(x_d)$ on $\Delta_n^{\varepsilon_0}$ if the coefficient of $r$ is positive. The shells advance by $\min\{0.05,\varepsilon/4\}$ (by $0.01$ when that fails) up to the largest $\varepsilon=\varepsilon(n,Q)$ that succeeds. On the window the tables of $\varphi$, of its sign, of $\psi_1$, $\psi_2$ and of lower and upper bounds for $K$ (in the mean value form $\mathcal N(m)+(v-m)\mathcal N'$ for $\mathcal N=\psi_1^2-\psi_2\varphi$, which needs $\varphi'''$) hold for all $q\in Q$; they come from Taylor models of $\varphi$ in $u$ and $\alpha$ as in \cref{sec:phi}.
+
+\emph{The outer zones.} Let $\varepsilon=\varepsilon(n,Q)$, $\hat a$ the largest multiple of $\frac1{100}$ with $\hat a^2\le(1+\varepsilon)/n$, and $\check a$ the smallest with $\check a^2\ge(1-\varepsilon)/n$. A unit vector with $\check a<\abs{a_j}\le\hat a$ for all $j$ has $x\in\Delta_n^\varepsilon$; the others have $a_1>\hat a$ (in decreasing order) or some $\abs{a_k}\le\check a$ and all $\abs{a_j}\le\hat a$. The first ones are treated as in \cref{sec:mid-far}, with $\hat a$ in place of $A$. For the second ones we distinguish the small coordinate in \cref{lem:H}: its proof does not use that $a_1$ is the largest coordinate, so for every $k$ with $a_k<1$,
+\[
+  \E\abs S\ge\sum_{j\ne k}\frac{a_j^2}{1-a_k^2}\mathcal H_q(a_k,a_j),
+\]
+and, as in \cref{lem:H-fixed}, $\E\abs S\ge\tau$ if $\mathcal H_q(a,b)\ge\tau+\mu(1-(1-a^2)/((n-1)b^2))$ for $a=\abs{a_k}$ and all $b\in(0,\hat a]$. We certify this for all $a\in[0,\check a]$, on strips of $a$ of length $\frac1{100}$ with the first $\mu$ from a fixed list of values in $[0,0.02]$ (tried from the value of the previous strip on) that works on the strip ($\mu$ may depend on $a_k$).
+
+\subsection{The far zone}
+\label{sec:mid-far}
+
+For $\max_j\abs{a_j}>A$ we proceed as in \cref{sec:large-far}, with $N^+$ as above: the zone $a_2\ge a_*$ with the certificates \eqref{eq:cert}, and the zone $a_2<a_*$ with \cref{lem:H}, first in the dimension-free form, for all $n$ of the window at once, and otherwise for each $n$ separately, with its own $N^+$, in the form of \cref{lem:H-fixed}, with $\mu$ chosen on strips of $a_1$ of length $\frac1{100}$ as above. Where a computation serves all $n$ of the window at once (the certificates, and the dimension-free form of \cref{lem:H}), $N^+$ is the largest of the upper bounds for $N_{q_+}(d_n)$ over these $n$, so that the target $\min\{2^{1/2-1/q_+},N^+\}$ is at least $T_n(q_+)$ for each of them. For these dimensions the margins are small near $q_0(n)$, and the sharper bounds for $\mathcal H_q$ described in \cref{sec:rII} matter. With $\kappa(v)=\log\abs{\varphi(v)}/v^2$, the numerator of the integrand is $1-\exp\big(t^2(a^2\kappa(at)+\sigma^2\kappa(bt))\big)$. On a cell $[t_a,t_b]$ of $t$ we use, besides the bound from the left end, the bound $(1-e^{-\beta t_b^2})/t_b^2$ for the integrand, where $-\beta$ bounds $a^2\kappa(at)+\sigma^2\kappa(bt)$ from above on the cell; it is valid because $(1-e^{-\beta t^2})/t^2$ is nonincreasing in $t$, and it avoids the relative loss of order $(t_b-t_a)/t_a$ of the left-end bound. For $\kappa$, which is the function $\chi$ of \cref{sec:rII}, we use the bounds described there: for small $v$, $\kappa(v)\le-\frac{m_2}2+\frac{v^2m_4}{24}-\frac{v^2}2\big(\frac{m_2}2-\frac{v^2m_4}{24}\big)^2$ (for $v<\sqrt{2/m_2}$ and $v^2m_4\le12m_2$), which follows from $\cos z\le1-\frac{z^2}2+\frac{z^4}{24}$ and $\log(1-y)\le-y-\frac{y^2}2$, and elsewhere the mean value form $\kappa(m)+(v-m)\kappa'$ on cells, with $\kappa'=(\varphi'/\varphi)/v^2-2\log\abs\varphi/v^3$, instead of $\log\sup\abs\varphi$ over the cell divided by the square of its largest $v$.
+
+\subsection{The crossing}
+\label{sec:mid-cross}
+
+\begin{proof}[Proof of \cref{prop:mid-cross}]
+  As in the proof of \cref{prop:five-cross}, with $n$ coordinates. The signs of $\mathcal D_n$ on $[1.3341,q_n^\flat]$ and $[q_n^\sharp,1.6]$ are certified by chains of intervals on which $N_{q'}(d_n)>2^{1/2-1/q''}$ or $N_{q''}(d_n)<2^{1/2-1/q'}$, with $N_q(d_n)$ enclosed at single exponents by the Fourier formula of the proof of \cref{thm:threshold}(ii); this takes \numMidChainMin{} to \numMidChainMax{} intervals per dimension. The monotonicity on $[q_n^\flat,q_n^\sharp]$ is proved as in \cref{sec:three-cross}, with $I_0=\int_0^\infty(1-\psi^n)w^{-2}\dd w$ and $I_0'(\alpha)=-n\int_0^\infty\psi^{n-1}\partial_\alpha\psi\,w^{-2}\dd w$; the quadrature error grows like $n^4h^4$, so we divide the cells by $2$ for $n>8$ and by $4$ for $n>14$, and we use the contour ray $\arg z=\pi/12$ when $p>3.46$. The resulting enclosures of $\partial_\alpha\mathcal D_n$ lie in $[\numMidSlopeMin,\numMidSlopeMax]$. The signs at the ends of the intervals of \cref{tab:q0} come from the same enclosures of $N_q(d_n)$.
+\end{proof}
+
+\subsection{The computations}
+\label{sec:mid-comp}
+
+\emph{Haagerup's bound.} The program \texttt{rT} treats a window and all $6\le n\le25$ at once; a window on which some $n$ gets neither mode is halved, down to the length $2^{-12}$, for those $n$. In total \numMidRecs{} pairs of a window and a dimension are treated, \numMidModeA{} in mode A and \numMidModeB{} in mode B, with $A(n,Q)\ge\numMidAmin$; \numMidOpen{} pairs, all with $n=7$ and $q$ in \numMidOddRange, are left to the end of \cref{sec:mid-lcc}.
+
+\emph{The far zone.} \numMidFarWin{} windows and halves of windows; $a_*\le\numMidAstarMax$; the dimension-free form of \cref{lem:H} suffices on \numMidFarAll{} of them, and the fixed-dimension form is needed for \numMidFarPerN{} pairs.
+
+\emph{The odd gaps.} The \numMidOddWin{} windows $[\frac k{512},\frac{k+1}{512}]$ that contain an open pair are treated again for $n=7$ with \cref{lem:lcc} and the outer zones (\texttt{sweep\_odd.py}), halved where needed (\numMidOddLeaves{} intervals in the end); $\varepsilon(n,Q)\ge\numMidLccMin$, and the core of \cref{lem:lcc} replaces (P3) on \numMidLccCore{} of them.
+
+

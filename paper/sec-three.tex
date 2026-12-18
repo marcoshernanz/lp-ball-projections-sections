@@ -1,0 +1,203 @@
+\section{Dimension three}
+\label{sec:three}
+
+In this section we prove \cref{thm:three}. Throughout, $n=3$,
+\[
+  \begin{gathered}
+    d=\frac{(1,1,1)}{\sqrt3},\qquad e_{12}=\frac{e_1+e_2}{\sqrt2},\\
+    \mathcal D(q)=N_q(d)-2^{1/2-1/q},\qquad T_3(q)=\min\big\{2^{1/2-1/q},N_q(d)\big\}.
+  \end{gathered}
+\]
+By \cref{lem:constants}(i), $N_q(e_{12})=2^{1/2-1/q}$, so $\mathcal D(q)$ is the difference of the normalized volumes of the projections onto $d^\perp$ and $e_{12}^\perp$, and $T_3(q)$ is the smaller of the two. Both normalized volumes are nondecreasing in $q$ (\cref{lem:bn}), and hence so is $T_3$. The proof has two parts.
+
+\begin{proposition}
+  \label{prop:three-min}
+  For every $q\in[1.34,1.9]$ and every unit vector $a\in\R^3$, $N_q(a)\ge T_3(q)$.
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:three-cross}
+  The function $\mathcal D$ is positive on $[1,1.599192]$, negative on $[1.599193,2)$, and strictly decreasing on $[1.599192,1.599193]$. Moreover, $\mathcal D(1.599192985)>0>\mathcal D(1.59919299)$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:three}]
+  By \cref{prop:three-cross}, $\mathcal D$ has exactly one zero $q_*$ in $(1,2)$, with $\mathcal D>0$ on $[1,q_*)$ and $\mathcal D<0$ on $(q_*,2)$; moreover, $1.599192985<q_*<1.59919299$. By \cref{thm:threshold}(i), the projection onto $e_{12}^\perp$ has minimal volume for $1\le q\le4/3+1/150=1.34$. By \cref{thm:near2}(ii), the projection onto $d^\perp$ has minimal volume for $1.9\le q<2$, and for $q=2$ all projections have the same volume. For $1.34\le q\le1.9$, \cref{prop:three-min} and \eqref{eq:bn} show that the minimal normalized volume is $T_3(q)$, the smaller of the normalized volumes of the projections onto $e_{12}^\perp$ and $d^\perp$. Hence, for every $q\in[1,2]$, the projection onto $e_{12}^\perp$ has minimal volume if $q\le q_*$, and the projection onto $d^\perp$ if $q\ge q_*$, by the sign of $\mathcal D$. No other number has this property, since the two volumes differ for $q\in(1,2)\setminus\{q_*\}$. So \cref{conj:ent} holds for $n=3$ with $q_0(3)=q_*$, which is also the number $q_0(3)$ defined after \cref{conj:ent}.
+\end{proof}
+
+The two cases $q\le1.34$ and $q\ge1.9$ are thus covered by the general results, and the work is in the range $[1.34,1.9]$, which contains $q_0(3)$. Near $q_0(3)$ both $e_{12}$ and $d$ are strict local minima of $N_q$ on the sphere, with almost equal values, so \cref{prop:three-min} has two equality cases at $q=q_0(3)$ and no margin to spare at either of them. We treat neighborhoods of $e_{12}$ and $d$ by two local arguments (\cref{sec:three-ext,sec:three-ball}), and cover the rest of the sphere by caps on which $N_q$ is bounded below by a linear function (\cref{sec:three-caps}). The coordinates of $a$ can be permuted and their signs changed without changing $N_q(a)$, so it suffices to consider the spherical triangle
+\[
+  F=\big\{a\in S^2:a_1\ge a_2\ge a_3\ge0\big\},
+\]
+whose vertices are $e_1$, $e_{12}$ and $d$ (\cref{fig:three}).
+
+\subsection{The zone near \texorpdfstring{$e_{12}$}{e12}}
+\label{sec:three-ext}
+
+Let $Q=[q_-,q_+]\subset(1,2)$, let $N^+\ge N_{q_+}(d)$, let $\kappa=\min\{1,N^+/2^{1/2-1/q_-}\}$, and let $a_*\ge0.62$. In this subsection we show how to certify
+\begin{equation}
+  \E\abs{S_q(a)}\ge\kappa\,c_2(q)\qquad\text{for all }q\in Q\text{ and }a\in F\text{ with }a_2\ge a_*.
+  \label{eq:ext3}
+\end{equation}
+This implies $N_q(a)\ge T_3(q)$ on the same set: by \cref{lem:constants}(i), $N_q(a)\ge\kappa2^{1/2-1/q}$, and $\kappa2^{1/2-1/q}$ is at least $2^{1/2-1/q}$ if $\kappa=1$, and at least $N^+2^{1/q_--1/q}\ge N^+\ge N_q(d)$ otherwise, by \cref{lem:bn}.
+
+We proceed as in \cref{sec:ext}, with $W=a_3X_3$ in place of the induction hypothesis. Write
+\[
+  a=(r\cos\vartheta,r\sin\vartheta,\rho),\qquad r=\sqrt{1-\rho^2},\qquad\vartheta\in\big[\arcsin a_*,\tfrac\pi4\big],
+\]
+so that $\rho=a_3$. With $V$, $\nu$ and $k_V$ as in \cref{sec:ext}, \cref{lem:two} gives
+\[
+  \E\abs S=c_2\,r\nu+r\,\E k_V(\tau R),\qquad \tau=\frac\rho r,\quad R=\abs{X_3}.
+\]
+The law of $R$ is explicit: its density is $f_R(x)=p\,x^{p-2}e^{-x^p}/\Gamma(\alpha)$ on $(0,\infty)$, by \cref{lem:X}. Let $0\le k_{\mathrm{lo}}\le k_V$ be the piecewise quadratic lower bound of \cref{sec:ext}, extended beyond its grid by the linear lower bound given there. Since $k_V\ge0$ is nondecreasing, for a finite grid $0=x_0<x_1<\dots<x_m$ and $0\le\tau'\le\tau$,
+\[
+  \E k_V(\tau R)\ge\E k_V(\tau'R)\ge\sum_{i<m}k_{\mathrm{lo}}(\tau'x_i)\,(x_{i+1}-x_i)\min_{[x_i,x_{i+1}]}f_R=:\mathcal P(\tau');
+\]
+the minimum of $f_R$ on each cell is attained at an endpoint, since $f_R$ is unimodal. The difference of the two sides of \eqref{eq:ext3} is bounded below in two ways. On a box of $(\vartheta,\rho)$ we use
+\[
+  \E\abs S-\kappa c_2\ge c_2\,(r_-\nu_--\kappa)+r_-\mathcal P(\tau_-),
+\]
+where $r_-$, $\tau_-$ and $\nu_-$ are the smallest values of $r$, $\tau$ and $\nu$ on the box. For small $\rho$ we use instead the identity
+\[
+  \E\abs S-\kappa c_2=c_2\,(\nu-1)\,r+c_2\,(1-\kappa)+\rho^2B,\qquad B=-\frac{c_2}{1+r}+\frac{\E k_V(\tau R)}{r\tau^2},
+\]
+which follows from $r-1=-\rho^2/(1+r)$. Since $\nu\ge1\ge\kappa$, it suffices that $B\ge0$. If $\PP(\abs V<t)\ge\mu t$ for $0\le t\le Y$, then $k_V(y)\ge\mu y^2/2$ for $y\le Y$, and
+\[
+  \frac{\E k_V(\tau R)}{\tau^2}\ge\frac\mu2\E\big[R^2;\,\tau R\le Y\big]\ge\frac\mu2\Big(m_2-\E R^{12}\,\Big(\frac\tau Y\Big)^{10}\Big),\qquad\E R^{12}=\frac{\Gamma(\alpha+12\beta)}{\Gamma(\alpha)},
+\]
+by \cref{lem:X}; this lower bound does not degenerate as $\rho\to0$. For $0\le\rho\le\rho_0$ it gives, with $r_0=\sqrt{1-\rho_0^2}$, $\tau_0=\rho_0/r_0$ and $1/r\ge1$,
+\[
+  B\ge B_-=-\frac{c_2}{1+r_0}+\frac\mu2\Big(m_2-\E R^{12}\Big(\frac{\tau_0}Y\Big)^{10}\Big)
+\]
+(if the bracket is negative, $B\ge-c_2/(1+r_0)>B_-$ already, as $k_V\ge0$). If $B_-<0$, we use instead $\E\abs S-\kappa c_2\ge c_2(\nu-1)(1-\rho_0^2)+c_2(1-\kappa)+\rho_0^2B_-$. All quantities are computed in interval arithmetic with $q$ ranging over $Q$, as in \cref{sec:ext}.
+
+\emph{Computation.} We cover $[1.34,1.9]$ by the \numThreeExtQ{} intervals $Q=[\frac k{512},\frac{k+1}{512}]$, $686\le k\le972$, take for $N^+$ the upper end of an enclosure of $N_{q_+}(d)$ (computed as in \cref{sec:three-cross}), and for each $Q$ the smallest $a_*$ in the list $0.62,0.64,0.66,0.67,0.68,\dots$ for which \eqref{eq:ext3} is certified. The range of $\vartheta$ is split into $32$ intervals; on each, $\rho$ ranges over $[0,\rho_{\max}]$, where $\rho_{\max}=(1-a_*^2/\sin^2\vartheta_+)^{1/2}$ and $\vartheta_+$ is the upper end of the interval (for larger $\rho$, $a_2=r\sin\vartheta<a_*$). We use $B_-$ on $[0,\rho_0]$, with $\rho_0=0.01$ and $Y=0.05$, and beyond $\rho_0$ the cells $[\rho,1.005\rho]$, each bisected up to eight times where needed; \numThreeExtBoxes{} boxes are examined in total. The grid $x_i$ has step $0.0005$ on $[0,3]$, and $k_{\mathrm{lo}}$ is computed with step $0.001$ on $[0,2.5]$. The value $a_*=0.62$ suffices up to $q=\numThreeAstarLow$, and the largest value needed is $a_*=\numThreeAstarMax$.
+
+\subsection{The neighborhood of the diagonal}
+\label{sec:three-ball}
+
+We now show that $d$ is a local minimum of $N_q$, with an explicit neighborhood, uniformly in $q$. We work with the normalized variable $Z=X/\sqrt{m_2}$ and its characteristic function $\psi$:
+\[
+  M(a)=\E\Big|\sum_ka_kZ_k\Big|=\frac{N_q(a)}{\Gamma(\alpha)\sqrt{m_2}}=\frac2\pi\int_0^\infty\Big(1-\prod_{k=1}^3\psi(a_kt)\Big)\frac{\dd t}{t^2}.
+\]
+Let
+\begin{gather*}
+  I_0=\int_0^\infty\big(1-\psi^3\big)\frac{\dd w}{w^2},\qquad I_1=\int_0^\infty\big(\psi''\psi^2-\psi'^2\psi\big)\dd w,\\
+  I_3=\int_0^\infty w\big(\psi'''\psi^2-3\psi''\psi'\psi+2\psi'^3\big)\dd w,
+\end{gather*}
+where $\psi$ and its derivatives are evaluated at $w$, and let
+\[
+  \lambda=-\frac{2\sqrt3}\pi I_1-\frac2{\pi\sqrt3}I_0,\qquad K_3=-\frac6\pi I_3.
+\]
+
+\begin{lemma}
+  \label{lem:dball}
+  Let $0<s_0<\arctan(1/\sqrt2)$, so that the unit vectors $a$ with $\angle(a,d)\le s_0$ have positive coordinates, and let $C_4$ be such that $\abs{\mathrm D^4M(a)[v,v,v,v]}\le C_4$ for all such $a$ and all unit vectors $v$. Then for every unit vector $a$ with $s=\angle(a,d)\le s_0$,
+  \[
+    M(a)-M(d)\ge s^2\,G(s_0),\qquad G(s_0)=\frac\lambda2-\frac{\abs{K_3}\,s_0}{6\sqrt6}-\frac{(C_4-\E\abs Z/\sqrt3)_+\,s_0^2}{24}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Write $a=a(s)=\cos s\,d+\sin s\,u$ with $u\perp d$ a unit vector, and let $f(s)=M(a(s))$. The function $M$ is a norm, so it is convex and $1$-homogeneous, and it is smooth on the vectors with nonzero coordinates, by differentiation under the integral sign, which is justified by the decay bounds for $\psi^{(j)}$ below. Since $a''=-a$, Euler's relations $\mathrm DM(a)[a]=M(a)$ and $\mathrm D^kM(a)[a,\cdot]=(2-k)\,\mathrm D^{k-1}M(a)$ give
+  \begin{gather*}
+    f''=\mathrm D^2M(a)[a',a']-M(a),\qquad f'''=\mathrm D^3M(a)[a',a',a']-f',\\
+    f''''=\mathrm D^4M(a)[a',a',a',a']+2\,\mathrm D^2M(a)[a',a']+M(a),
+  \end{gather*}
+  where $f'=\mathrm DM(a)[a']$. At $s=0$, $a'=u$. The derivatives of $M$ at $d$ are invariant under permutations of the coordinates, so $\mathrm DM(d)$ is a multiple of $d$ and $f'(0)=0$. Differentiating under the integral sign, $\partial_i\partial_jM(d)$ equals $-\frac2\pi\int_0^\infty\psi''\psi^2(t/\sqrt3)\dd t$ if $i=j$ and $-\frac2\pi\int_0^\infty\psi'^2\psi(t/\sqrt3)\dd t$ if $i\ne j$; since $\sum_iu_i=0$ and $\sum_iu_i^2=1$, $\mathrm D^2M(d)[u,u]$ is the difference of these two numbers, and with $t=\sqrt3w$ and $M(d)=\frac2{\pi\sqrt3}I_0$ we get $f''(0)=\lambda$. In the same way, $f'''(0)=\mathrm D^3M(d)[u,u,u]$; the third derivatives of $M$ at $d$ are $-\frac2\pi\int t\,\psi'''\psi^2$, $-\frac2\pi\int t\,\psi''\psi'\psi$ and $-\frac2\pi\int t\,\psi'^3$ (at $t/\sqrt3$) when the three indices take one, two and three distinct values, and $\sum_{i\ne k}u_i^2u_k=-\sum_iu_i^3$, $\sum_{i,j,k\text{ distinct}}u_iu_ju_k=2\sum_iu_i^3$ give $f'''(0)=K_3\sum_iu_i^3$. Under the constraints $\sum_iu_i=0$, $\sum_iu_i^2=1$, the maximum of $\abs{\sum_iu_i^3}$ is $1/\sqrt6$, attained at the permutations of $\pm(2,-1,-1)/\sqrt6$. Finally, $\mathrm D^2M\ge0$ by convexity, and $M(a)\ge\max_k\abs{a_k}\,\E\abs Z\ge\E\abs Z/\sqrt3$ by Jensen's inequality, so $f''''\ge-C_4+\E\abs Z/\sqrt3$ on $[0,s_0]$, as $a(s)$ and the unit vector $a'(s)$ satisfy the assumption on $C_4$. Taylor's formula gives
+  \[
+    f(s)-f(0)\ge\frac\lambda2s^2-\frac{\abs{K_3}}{6\sqrt6}s^3-\frac{(C_4-\E\abs Z/\sqrt3)_+}{24}s^4\ge s^2G(s_0).\qedhere
+  \]
+\end{proof}
+
+The constant $C_4$ is bounded as follows. For a multi-index $\beta\in\N^3$ with $\abs\beta=4$, $\partial^\beta M(a)=-\frac2\pi\int_0^\infty t^2\prod_k\psi^{(\beta_k)}(a_kt)\dd t$, and $\sum_\beta\frac{4!}{\beta!}\abs{v^\beta}=(\sum_k\abs{v_k})^4\le9$ for unit $v$. If $\angle(a,d)\le s_0$, then $a=\cos s\,d+\sin s\,u$ as above with $s\le s_0$, and since the two smallest coordinates of $u$ are at least $-\sqrt{2/3}$ and $-1/\sqrt6$, while the largest coordinate of $a$ is at least $1/\sqrt3$, the coordinates of $a$ in increasing order are at least
+\[
+  \bar a_1=\frac{\cos s_0}{\sqrt3}-\sqrt{\frac23}\sin s_0,\qquad\bar a_2=\frac{\cos s_0}{\sqrt3}-\frac{\sin s_0}{\sqrt6},\qquad\bar a_3=\frac1{\sqrt3}.
+\]
+So if $\bar P_j\ge\abs{\psi^{(j)}}$ are nonincreasing functions on $[0,\infty)$, then
+\[
+  \abs{\mathrm D^4M(a)[v,v,v,v]}\le\frac{18}\pi\max_\beta\int_0^\infty t^2\prod_{k=1}^3\bar P_{\beta_k}(\bar a_kt)\dd t,
+\]
+the maximum over all $\beta$ with $\abs\beta=4$ (which takes care of the unknown order of the coordinates of $a$), and any upper bound for the right-hand side can serve as $C_4$.
+
+\emph{Computation.} By \cref{lem:dball}, $N_q(a)\ge N_q(d)\ge T_3(q)$ whenever $\angle(a,d)\le s_0$ and $G(s_0)>0$. We cover the range $\alpha\in[\frac{269}{512},\frac{331}{512}]$, that is $q\in[\frac{512}{331},\frac{512}{269}]\supset[1.5469,1.9033]$, by \numThreeBallQ{} intervals of length $\frac1{512}$, and on each of them we enclose $\lambda$ and $K_3$ for all $\alpha$ in the interval, and bound $C_4$ for $s_0\in\{0.22,0.21,\dots,0.08\}$; we take the largest $s_0$ with $G(s_0)>0$. The integrals $I_0$, $I_1$, $I_3$ are computed on cells $[w_i-h,w_i+h]$ covering $[0,40]$, with $h=\frac1{128}$, $\frac1{64}$ and $\frac1{16}$ on $[0,4]$, $[4,12]$ and $[12,40]$, by
+\[
+  \int_{w_i-h}^{w_i+h}\Phi=2h\,\Phi(w_i)+\frac{h^3}3\Phi''(w_i)+E,\qquad\abs E\le\frac{h^5}{60}\sup\abs{\Phi''''},
+\]
+for each integrand $\Phi$. The values $\psi^{(j)}(w_i)$, $j\le5$, are represented by second-order Taylor models in $\alpha$: the coefficients of orders $0$ and $1$ at the center of the interval, and an enclosure of the coefficient of order $2$ valid on the whole interval. They are computed from the moment series of \cref{lem:X} for $w_i\le\frac32$, and from \cref{lem:contour} with $\omega=\frac\pi8$ beyond (for $p$ close to $3$, $\cos(p\pi/6)$ is small, and the remainder terms of the expansion in $\alpha$ evaluated over the interval are too large with $\omega=\frac\pi6$). For the error terms, the tails beyond $40$ and the majorants $\bar P_j$ we use the bounds
+\[
+  \abs{\psi^{(j)}(w)}\le\min\big\{\E\abs Z^j,\,A\,\Gamma(p-1+j)\,(w\sin\omega)^{-(p-1+j)}\big\},
+\]
+the second of which follows from \cref{lem:contour} with $\abs{\exp(-B(te^{i\omega})^p)}\le1$; on each cell, $\bar P_j$ is the bound $\abs{\psi^{(j)}(w_i)}+h\abs{\psi^{(j+1)}(w_i)}+\frac{h^2}2\sup\abs{\psi^{(j+2)}}$, made nonincreasing by running maxima from the right. On $[0,\frac18]$ the integrand of $I_0$ is a nondecreasing function of $1-\psi$, which lies between $w^2/2-\E Z^4\,w^4/24$ and $w^2/2-\E Z^4\,w^4/24+\E Z^6\,w^6/720$. The integral in the bound for $C_4$ is bounded by an upper Riemann sum on fewer than $14\,000$ cells of length $\frac1{128}$, plus a tail bound: on the cell $[t_m,t_m+\frac1{128}]$, each factor $\bar P_{\beta_k}(\bar a_kt)$ is replaced by $\bar P_{\beta_k}(\bar a_kt_m)$, which is at least as large because $\bar P_j$ is nonincreasing, and the factor $t^2$ is integrated exactly. This sum is computed in ball arithmetic, like everything else in this subsection. The radii obtained are $s_0\in[\numThreeSzeroMin,\numThreeSzeroMax]$, the smaller ones near the ends of the range; for instance $s_0=\numThreeSzeroCross$ near $q_0(3)$. In floating point, which is not used in any proof, $\lambda$ changes sign between $q=1.45$ and $q=1.46$; wherever $\lambda<0$ the point $d$ is a local maximum of $N_q$ on the sphere, since $f''(0)=\lambda$ for every $u$.
+
+\subsection{Caps}
+\label{sec:three-caps}
+
+\begin{lemma}
+  \label{lem:cap}
+  Let $1<q<2$ and $n\ge2$, let $c\in S^{n-1}$, and let $y\in\R^n$ have the coordinates
+  \[
+    y_j=\Gamma(\alpha)\,\E\big[X_j\,\mathrm{sign}\langle c,X\rangle\big]=-\frac2\pi\Gamma(\alpha)\int_0^\infty\varphi'(c_jt)\prod_{k\ne j}\varphi(c_kt)\frac{\dd t}t.
+  \]
+  Then $N_q(a)\ge\langle y,a\rangle$ for every $a\in\R^n$, with equality for $a=c$. Consequently, if $0\le\rho\le\frac\pi2$ and $\angle(a,c)\le\rho$ for a unit vector $a$, then
+  \[
+    N_q(a)\ge\cos\rho\,\langle y,c\rangle-\sin\rho\,\abs{y-\langle y,c\rangle c}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The first claim follows from $\abs{\langle a,X\rangle}\ge\langle a,X\rangle\,\mathrm{sign}\langle c,X\rangle$, with equality for $a=c$. The integral formula is the derivative of \eqref{eq:fourier} in $a_j$ at $a=c$, which is $\Gamma(\alpha)\E[X_j\,\mathrm{sign}\langle c,X\rangle]$ because $\langle c,X\rangle$ has a density. The differentiation under the integral sign is justified as follows: for $a$ in a neighborhood of $c$ the differentiated integrand $\varphi'(a_jt)\prod_{k\ne j}\varphi(a_kt)/t$ is bounded by $m_2\abs{a_j}$, and for $t\ge1$ by a constant multiple of $t^{-2}$, by $\abs{\varphi'(a_jt)}\le D_1/\abs{a_jt}$ if $c_j\ne0$, and otherwise by $\abs{\varphi'}\le m_1$ and $\abs{\varphi(a_kt)}\le D/\abs{a_kt}$ for some $k\ne j$ with $c_k\ne0$ (\cref{lem:decay}). For the second claim write $a=\cos\theta\,c+\sin\theta\,e$ with $e\perp c$ a unit vector and $0\le\theta\le\rho$, and let $\phi\in[0,\pi]$ be the angle between $c$ and $y$. Then
+  \[
+    \langle y,a\rangle\ge\cos\theta\,\langle y,c\rangle-\sin\theta\,\abs{y-\langle y,c\rangle c}=\abs y\cos(\theta+\phi).
+  \]
+  Since $\langle y,c\rangle=N_q(c)>0$, we have $\phi<\frac\pi2$, so $\theta+\phi\le\rho+\phi<\pi$, and the right-hand side is nonincreasing in $\theta$ on $[0,\rho]$.
+\end{proof}
+
+The bound of \cref{lem:cap} is exact at $a=c$ and loses $O(\rho)$ in general, or $O(\rho^2)$ where $y$ is nearly parallel to $c$, as near critical points of $N_q$. Combined with \cref{lem:bn}, it gives $N_q\ge T_3(q)$ on a cap and for all $q\in[q_-,q_+]$ as soon as the right-hand side at the exponent $q_-$ is at least an upper bound for $T_3(q_+)$, as in \cref{cor:transfer}. The program \texttt{n3p} computes the integrals for $y$ and $N_q(d)$ at a rational exponent with the rigorous integrator and the Taylor tables of $\varphi$ and $\varphi'$ of \cref{sec:phi} (here on $[0,200]$). Near $0$ the integrands are bounded directly, and beyond the end of the tables we use $\abs{\varphi^{(k)}(u)}\le2c_p\Gamma(p-1+k)(u\sin\omega_p)^{-(p-1+k)}$, where $c_p=p/(2\Gamma(\alpha))$ and $\omega_p=5\pi/(12p)$, obtained like the bound above by rotating the path of integration of $\varphi^{(k)}(u)=\mathrm{Re}\,2i^k\int_0^\infty x^ke^{iux}c_px^{p-2}e^{-x^p}\dd x$ to the ray $\arg x=\omega_p$.
+
+\begin{proof}[Proof of \cref{prop:three-min}]
+  Let $Q=[q_-,q_+]$ be one of the intervals of \cref{sec:three-ext}, with its $a_*$, and let $s_0$ be the smallest radius obtained in \cref{sec:three-ball} on the $\alpha$-intervals that meet $[1/q_+,1/q_-]$ (if they cover it; otherwise $s_0=0$). Let $T^+$ be the smaller of the upper ends of the enclosures of $2^{1/2-1/q_+}$ and $N_{q_+}(d)$. We subdivide $F$ recursively: a spherical triangle is discarded if its three vertices satisfy $a_2\ge a_*$, or if they are within angle $s_0$ of $d$ (with a margin of $10^{-12}$; both sets are geodesically convex, so the triangle lies in the same set); otherwise it is enclosed in the cap centered at the normalized sum $c$ of its vertices, with radius $\rho$ the largest angle from $c$ to a vertex (plus $10^{-12}$), and it is accepted if the bound of \cref{lem:cap} at $q_-$ is at least $T^+$; otherwise it is split into four by the midpoints of its sides, up to depth $11$. The margins of $10^{-12}$ absorb the rounding errors in the vertices, which are computed in floating point; \texttt{n3p} normalizes $c$ in ball arithmetic. Where the cover fails, $Q$ is halved, up to twice.
+
+  For $q\in Q$ and $a\in F$: if $a_2\ge a_*$, then $N_q(a)\ge T_3(q)$ by \cref{sec:three-ext}; if $\angle(a,d)\le s_0$, then $N_q(a)\ge N_q(d)\ge T_3(q)$ by \cref{lem:dball}; otherwise $a$ lies in an accepted cap, and $N_q(a)\ge N_{q_-}(a)\ge T^+\ge T_3(q_+)\ge T_3(q)$ by \cref{lem:bn,lem:cap}. In total \numThreeCaps{} caps are used, at most \numThreeCapsMax{} for one interval or half of an interval, and \numThreeCapSplit{} intervals are halved; the smallest margin of an accepted cap is \numThreeCapWorst{}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{three}
+  \caption{The cover of the triangle $F$ in the proof of \cref{prop:three-min} for two intervals of exponents, in the gnomonic projection to the plane $x_1+x_2+x_3=1$, in which the sides of spherical triangles are straight. Green: the triangles in the zone $a_2\ge a_*$ of \cref{sec:three-ext}, whose boundary is the green curve. Orange: the triangles in the neighborhood $\angle(a,d)\le s_0$ of \cref{sec:three-ball}, which is not used for the first interval. Blue: the caps of \cref{sec:three-caps}, shaded by the margin of the bound of \cref{lem:cap} over $T^+$. The second interval contains $q_0(3)$.}
+  \label{fig:three}
+\end{figure}
+
+\subsection{The crossing}
+\label{sec:three-cross}
+
+\begin{proof}[Proof of \cref{prop:three-cross}]
+  For $1\le q\le1.34$, \cref{lem:bn} gives $N_q(d)\ge N_1(d)=\E\abs{\varepsilon_1+\varepsilon_2+\nobreak\varepsilon_3}/\sqrt3=\sqrt3/2>0.866$, while $2^{1/2-1/q}\le2^{1/2-1/1.34}<0.844$. For $1.6\le q<2$, $\mathcal D(q)<0$ by \cref{thm:threshold}(ii). On $[1.34,1.6]$ we argue as in the proof of \cref{thm:threshold}(ii): by \cref{lem:bn}, $\mathcal D>0$ on $[q',q'']$ if $N_{q'}(d)>2^{1/2-1/q''}$, and $\mathcal D<0$ on $[q',q'']$ if $N_{q''}(d)<2^{1/2-1/q'}$. We cover $[1.34,1.599192]$ by \numThreeChainPos{} intervals of the first kind and $[1.599193,1.6]$ by \numThreeChainNeg{} of the second kind, with decimal endpoints and lengths adapted to the margin, enclosing $N_q(d)$ with \texttt{n3p}. The same enclosures give $\mathcal D(1.599192985)\in[{\numThreeHposLo},{\numThreeHposHi}]$ and $\mathcal D(1.59919299)\in[{\numThreeHnegLo},{\numThreeHnegHi}]$.
+
+  It remains to show that $\mathcal D$ is strictly decreasing on $[1.599192,1.599193]$, that is, strictly increasing as a function of $\alpha=1/q$ on $J=[1/1.599193,1/1.599192]$. With the notation of \cref{sec:three-ball}, $N_q(d)=\Gamma(\alpha)\sqrt{m_2}\,M(d)$ and $M(d)=\frac2{\pi\sqrt3}I_0$, so
+  \[
+    \frac{\dd\mathcal D}{\dd\alpha}=\big(\Gamma(\alpha)\sqrt{m_2}\big)'M(d)+\Gamma(\alpha)\sqrt{m_2}\,\frac2{\pi\sqrt3}I_0'+2^{1/2-\alpha}\log2,
+  \]
+  where $I_0'=-3\int_0^\infty\psi^2\,\partial_\alpha\psi\,\frac{\dd w}{w^2}$; the differentiation under the integral sign is justified by the bounds below, which are uniform on $J$. We compute $I_0'$ for all $\alpha\in J$ with the quadrature of \cref{sec:three-ball} on $[\frac18,40]$ (cells of half-length $1/64$, $1/32$ and $1/8$), where $\partial_\alpha\psi^{(j)}$ is enclosed by the derivative of the Taylor models. On $[0,\frac18]$ we use the moment series $\partial_\alpha\psi/w^2=\sum_{k\ge2}c_k'w^{2k-2}$, where $c_k$ are the coefficients of $\psi$ (the first two do not depend on $\alpha$), together with $(1-w^2/2)^2\le\psi^2\le1$. The error terms and the tail beyond $40$ need bounds for $\abs{\partial_\alpha\psi^{(j)}}$, $j\le4$, uniform on $J$. As in the proof of \cref{lem:tails}, $\abs{\partial_\alpha\mathcal F}\le\abs{\mathcal F}\,\abs{\gamma_1}$ with
+  \[
+    \begin{gathered}
+      \abs{\gamma_1}\le c_0+\abs{p_1}\abs{\log t}+Bt^p\big(c_1+\abs{p_1}\abs{\log t}\big),\\
+      c_0=\abs{(\log A)_1}+\abs{p_1}\omega,\qquad c_1=\abs{(\log B)_1}+\abs{p_1}\omega,
+    \end{gathered}
+  \]
+  and the $j$-th derivative in $v$ multiplies $\mathcal F$ by $(ie^{i\omega}t)^j$. Dropping the factor $e^{-vt\sin\omega}$ of $\abs{\mathcal F}$ gives a bound independent of $v$, and dropping $\exp(-Bt^p\cos(p\omega))$ instead gives, with $\varrho=v\sin\omega$,
+  \begin{gather*}
+    \abs{\partial_\alpha\psi^{(j)}(v)}\le A\big(\varsigma_{p-2+j}(c_0)+B\,\varsigma_{2p-2+j}(c_1)\big),\\
+    \varsigma_m(c)=\frac{c\,\Gamma(m+1)+\abs{p_1}\big(1+\Gamma(m+2)+\Gamma(m+1)\log\varrho\big)}{\varrho^{m+1}},
+  \end{gather*}
+  for $\varrho\ge1$. Indeed, substituting $s=\varrho t$,
+  \[
+    \int_0^\infty t^me^{-\varrho t}\abs{\log t}\dd t\le\varrho^{-m-1}\Big(\Gamma(m+1)\log\varrho+\int_0^\infty s^m\abs{\log s}e^{-s}\dd s\Big),
+  \]
+  and the last integral is at most $1+\Gamma(m+2)$ for $m\ge0$, by $s^me^{-s}\le1$ on $(0,1)$ and $\log s\le s$ beyond. For $\varrho\ge e$ each $\varsigma_m(c)$ decreases in $\varrho$, because $m+1\ge1$, so the value of this bound at $v$ is a bound for all larger arguments; it decays like $v^{1-p-j}\log v$, as in \cref{lem:far}. We use the smaller of the two bounds, the second one only for $v\sin\omega\ge e$. The result is $I_0'\in[\numThreeIpLo,\numThreeIpHi]$ and
+  \[
+    \frac{\dd\mathcal D}{\dd\alpha}\in[\numThreeHpLo,\numThreeHpHi]\qquad\text{on }J,
+  \]
+  so $\mathcal D$ is strictly increasing in $\alpha$ there.
+\end{proof}
+
+The derivative of $\mathcal D$ is small compared with the terms that compose it: $(\Gamma(\alpha)\sqrt{m_2})'M(d)\approx-0.625$ and $2^{1/2-\alpha}\log2\approx0.635$ almost cancel, so that $\mathrm d\mathcal D/\mathrm d\alpha$ comes mostly from the term with $I_0'$. In terms of $q$, $\mathcal D$ has slope about $-0.049$ at $q_0(3)$, while $2^{1/2-1/q}$ has slope about $0.25$. An interval $[q_-,q_+]$ of the first chain is accepted only if $\mathcal D(q_-)$ exceeds the increase of $2^{1/2-1/q}$ over the interval, so near $q_0(3)$ its length is at most about a fifth of $q_0(3)-q_-$; for the second chain the same argument gives about a quarter of $q_--q_0(3)$. This is why the intervals of the chains become short near $q_0(3)$. Similarly, for the intervals of exponents near $q_0(3)$ both $e_{12}$ and $d$ nearly minimize $N_q$, and the caps have to reach close to both (\cref{fig:three}).

@@ -1,0 +1,196 @@
+\section{Introduction}
+\label{sec:introduction}
+
+For $q\in[1,\infty]$ and $n\in\N$ let $B_q^n=\{x\in\R^n:\norm{x}_q\le1\}$ be the closed unit ball of $\ell_q^n$. This paper is about the following question, the dual of the classical question on hyperplane sections, in the form stated by \citet[Question~2]{eskenazis2024resilience}.
+
+\medskip
+\noindent\textbf{Question.} For which unit vectors $a\in\R^n$ is the volume of the orthogonal projection $\Proj_{a^\perp}B_q^n$ of $B_q^n$ onto the hyperplane $a^\perp$ minimal or maximal?
+\medskip
+
+For $q=\infty$, Cauchy's projection formula gives $\vol(\Proj_{a^\perp}B_\infty^n)=\norm{a}_1\vol(B_\infty^{n-1})$, so the extremal directions are $e_1$ and $(e_1+\dots+e_n)/\sqrt n$. For $q=1$, Cauchy's formula turns the volume of $\Proj_{a^\perp}B_1^n$ into a multiple of $\E\abs{\sum_j a_j\varepsilon_j}$, where $\varepsilon_1,\varepsilon_2,\dots$ are independent random signs, so the minimal projection is the extremal case of the sharp $L_1$--$L_2$ Khinchin inequality of \citet{szarek1976best} (see \citet{tang2026szarek} for a recent elementary proof): it is the projection onto $(e_1+e_2)^\perp$. For $1<q<\infty$ the question was taken up by \citet{barthe2002hyperplane}. They proved that the coordinate projections are minimal for $q\ge2$ and maximal for $1\le q\le2$, that for $q\ge2$ the projection onto the hyperplane orthogonal to the main diagonal is maximal, and, crucially for us, the probabilistic formula
+\begin{equation}
+  \frac{\vol\big(\Proj_{a^\perp}B_q^n\big)}{\vol\big(B_q^{n-1}\big)}=\Gamma\Big(\frac1q\Big)\,\E\Big|\sum_{j=1}^n a_jX_j\Big|,
+  \label{eq:bn}
+\end{equation}
+valid for every unit vector $a$ and every $1<q<\infty$, where $X_1,X_2,\dots$ are independent copies of a symmetric random variable $X=X^{(q)}$ with density proportional to $\abs{x}^{p-2}e^{-\abs{x}^p}$ and $p=q/(q-1)$ is the conjugate exponent (see \citep[Proposition~2]{barthe2002hyperplane}; we use the normalization of \citep[Proposition~7]{eskenazis2024resilience}). Before the present work and the recent preprints discussed after \cref{thm:main}, the minimal projections for $1<q<2$ were unknown apart from exponents very close to $1$ (see below). Barthe and Naor also observed that Szarek's extremal cannot persist on all of $(1,2)$: for $q\in(4/3,2)$ and $n$ large, the projection onto the hyperplane orthogonal to $(e_1+\dots+e_n)/\sqrt n$ is smaller than the one onto $(e_1+e_2)^\perp$. \citet{eskenazis2024resilience} proved that Szarek's extremal does persist for $q$ close to $1$, namely for $1\le q\le1+10^{-12}$, uniformly in the dimension, and formulated the following conjecture.
+
+\begin{conjecture}[{\citet[Conjecture~4]{eskenazis2024resilience}}]
+  \label{conj:ent}
+  For every $n\ge3$ there is a unique $q_0(n)$ such that
+  \[
+    \min_{a\in S^{n-1}}\vol\big(\Proj_{a^\perp}B_q^n\big)=
+    \begin{cases}
+      \vol\big(\Proj_{(e_1+\dots+e_n)^\perp}B_q^n\big), & q_0(n)<q\le2,\\[2pt]
+      \vol\big(\Proj_{(e_1+e_2)^\perp}B_q^n\big), & 1\le q\le q_0(n).
+    \end{cases}
+  \]
+  Moreover, $\lim_{n\to\infty}q_0(n)=\frac43$.
+\end{conjecture}
+
+For $n\ge2$ let $q_0(n)$ be the largest $r\in[1,2]$ such that the projection onto $(e_1+e_2)^\perp$ has minimal volume for every $q\in[1,r]$. It exists because both the minimal volume of the projections and the volume of the projection onto $(e_1+e_2)^\perp$ depend continuously on $q$, so that the set of such $r$ is a closed interval containing $1$. If some number has the property required of $q_0(n)$ in \cref{conj:ent}, then so does this one, since the projection onto $(e_1+\dots+e_n)^\perp$ is then minimal on $(q_0(n),2]$; so if the conjecture holds in dimension $n$, its threshold is this number.
+
+\citet{koenig2024hyperplane} gave quantitative information on the dimensions in which the diagonal projection is the smaller of the two. Stability versions of the known extremal projections were recently obtained by \citet{jakimiuk2026stability}, and extended to $L_p$-projection bodies by \citet{jakimiuk2026simplex}. Our main result proves the conjecture.
+
+\begin{theorem}
+  \label{thm:conj}
+  \Cref{conj:ent} holds in every dimension $n\ge3$. More precisely, for every $n\ge3$ there is a number $q_0(n)\in(\frac43,1.6)$ such that the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(n)$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_0(n)\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_0(n)$. Moreover, $q_0(n)>\frac43+\frac1{50n}$ for every $n\ge3$, and $n(q_0(n)-\frac43)\to L=0.4572\ldots$ as $n\to\infty$.
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{thresholds}
+  \caption{The thresholds of \cref{thm:conj} for $3\le n\le25$, in the form $n(q_0(n)-\frac43)$, against their limit $L$ (\cref{thm:threshold}(iii)). The values are those of \cref{thm:three,thm:four,thm:five} and \cref{tab:q0}.}
+  \label{fig:thresholds}
+\end{figure}
+
+The proof has three parts. A dimension-free theorem (\cref{thm:main}(A)) settles every $q\le\frac43$ in all dimensions at once. Results that hold in every dimension, on the thresholds and near the exponent $2$ (\cref{thm:threshold,thm:near2}), leave only the range $\frac43+\frac1{50n}\le q\le1.9$, which contains $q_0(n)$. That range is treated in each dimension separately (\cref{thm:three,thm:four,thm:five,thm:mid,thm:large}); these theorems also give the strict inequality $q_0(n)>\frac43+\frac1{50n}$, and, with \cref{lem:unique}, the uniqueness of the threshold. For $n\le25$ we locate $q_0(n)$ to within $10^{-8}$ (\cref{thm:three,thm:four,thm:five} and \cref{tab:q0}); \cref{fig:thresholds} shows that $n(q_0(n)-\frac43)$ approaches $L$ slowly (it is still $0.475$ at $n=25$), and that up to $n=11$ the odd dimensions lie above their even neighbors.
+
+The twin question for sections asks for the maximal hyperplane sections of $B_p^n$, $p>2$ (when we discuss sections, $p$ is the exponent of the ball, not the conjugate exponent of $q$). There, Ball's hyperplane $(e_1+e_2)^\perp$ is maximal for $p\ge10^{15}$ \citep{eskenazis2024resilience}, and \citet{brazitikos2026dimension} recently found the sharp dimension-free threshold: for $p\ge p_0\approx26.265$ Ball's hyperplane is maximal in every dimension, while for $2<p<p_0$ the normalized volume of every section is at most the limit of the normalized volumes of the diagonal sections. The maximality of Ball's hyperplane for $p\ge p_0$ in every dimension is also contained in two recent preprints of Eriksson, for $p\ge100$ and for $p_0\le p\le100$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. \Citet[Conjecture~2]{eskenazis2024resilience} conjectured that in each dimension $n\ge3$ the maximal section switches once from the diagonal hyperplane to Ball's, at a threshold that tends to $p_0$ as $n\to\infty$. The companion paper \citep{hernanz2026sections} proves this conjecture; it builds on the present paper.
+
+Our second main result, the first step toward \cref{thm:conj}, is the analog for projections of the theorem of \citet{brazitikos2026dimension}.
+
+\begin{theorem}
+  \label{thm:main}
+  Fix $n\ge2$.
+  \begin{enumerate}[label=(\Alph*)]
+    \item If $1\le q\le\frac43$, then for every unit vector $a\in\R^n$,
+    \begin{equation}
+      \vol\big(\Proj_{a^\perp}B_q^n\big)\ge\vol\Big(\Proj_{(e_1+e_2)^\perp}B_q^n\Big).
+      \label{eq:thmA}
+    \end{equation}
+    \item If $\frac43<q<2$, then for every unit vector $a\in\R^n$,
+    \begin{equation}
+      \frac{\vol\big(\Proj_{a^\perp}B_q^n\big)}{\vol\big(B_q^{n-1}\big)}\ge\lim_{k\to\infty}\frac{\vol\Big(\Proj_{(e_1+\dots+e_k)^\perp}B_q^k\Big)}{\vol\big(B_q^{k-1}\big)}=\sqrt{\frac{2(q-1)}{q\sin(\pi/q)}}.
+      \label{eq:thmB}
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+Part (A) is the case $1\le q\le\frac43$ of \cref{conj:ent} for all $n$ at once. Part (B) identifies the minimizers for $\frac43<q<2$ in the asymptotic sense of \citet{brazitikos2026dimension}: after normalization, no projection is smaller than the diagonal ones in the limit of large dimension. Together, (A) and (B) determine
+\[
+  \inf_{n\ge2}\ \min_{a\in S^{n-1}}\frac{\vol(\Proj_{a^\perp}B_q^n)}{\vol(B_q^{n-1})}
+\]
+for every $q\in[1,2]$, and show that the dimension-free threshold between the two regimes is exactly $\frac43$. Unlike the threshold $p_0$ for sections, $\frac43$ is explicit: it is the unique $q\in(1,2)$ at which the two right-hand sides of \eqref{eq:thmA} and \eqref{eq:thmB}, normalized, coincide, which comes down to the identity $\Gamma(3/4)\Gamma(5/4)=\pi\sqrt2/4$. \par The statement of \cref{thm:main} is also contained, with a computer-assisted proof, in a preprint of \citet{eriksson2026exact}, first posted on 13 December 2026, and part~(A) in two earlier preprints of the same author, posted on 9 and 10 December 2026, for $1\le q\le1.01$ and for $1.01\le q\le\frac43$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. The present work was carried out independently of these preprints. All three preprints state in addition that equality holds in~(A) only for $a=(\pm e_i\pm e_j)/\sqrt2$, and \citet{eriksson2026exact} states that the inequality in~(B) is strict. They do not determine the minimal projections for $\frac43<q<2$ in any fixed dimension $n\ge3$, that is, the rest of \cref{conj:ent} and the thresholds $q_0(n)$; the minimizers in that range are the subject of \citep[Open Problem~7.1]{eriksson2026threshold}.
+
+Part (A) also bears on the last assertion of \cref{conj:ent}: it gives $q_0(n)\ge\frac43$ for every $n$. The method also gives the first-order behavior of $q_0(n)$.
+
+\begin{theorem}
+  \label{thm:threshold}
+  The numbers $q_0(n)$ have the following properties.
+  \begin{enumerate}[label=(\roman*)]
+    \item $q_0(n)\ge4/3+1/(50n)$ for every $n\ge3$.
+    \item For every $n\ge3$ and every $q\in[1.6,2)$, the projection onto the hyperplane orthogonal to $e_1+\dots+e_n$ has smaller volume than the projection onto $(e_1+e_2)^\perp$. In particular $q_0(n)<1.6$. Moreover, for every $n\ge23$ the same holds for every $q\in(4/3+32/(15n-216),\,2)$, so $q_0(n)\le4/3+32/(15n-216)$.
+    \item $\displaystyle\lim_{n\to\infty}n\Big(q_0(n)-\frac43\Big)=L$, where
+    \[
+      L=\frac{2\theta_*}{9\big(\frac\pi2+\log2-2\big)}=0.4572\ldots,\qquad\theta_*=1-\frac{2\Gamma(\frac34)^4}{\pi^2}.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+So the thresholds tend to $\frac43$, as conjectured, at the rate $L/n$, and they lie strictly above $\frac43$: in every fixed dimension, $(e_1+e_2)^\perp$ remains minimal a little beyond the dimension-free threshold. The last claim of (ii) is a consequence of an estimate of \citet{koenig2024hyperplane}, which also gives the first claim for $n\ge100$ and $q\le1.95$; for the remaining dimensions we compare the two projections in ball arithmetic, and for $q\ge1.95$ the claim follows from \cref{thm:near2}(ii) below. The constant $1.6$ is close to optimal: for $n=3$ the two projections have the same volume at $q=1.59919298\ldots$ (\cref{thm:three} below). The constant $L$ is the ratio of two first-order quantities at $q=\frac43$: the rate at which the values of $\E\abs{\sum_ja_jX_j}$ at the diagonal vectors $(e_1+\dots+e_n)/\sqrt n$ approach $g$, which is governed by the fourth cumulant of $X$, and the derivative of $c_2-g$ (see \eqref{eq:constants} below), which \citet[Remark after Theorem~1.2]{koenig2024hyperplane} computed in the form of the derivative of $g/c_2$. The lower bounds in (i) and (iii) rest on two facts: near $(e_1+e_2)/\sqrt2$ the extremal persists beyond $\frac43$ uniformly in the dimension, and the envelope of \cref{lem:envelope} is exact to fourth order (\cref{sec:threshold}).
+
+\paragraph{Near the Euclidean ball.} All hyperplane projections of $B_2^n$ have the same volume, so for exponents close to $2$ their comparison is decided, to first order, by the derivative of the normalized volume at $2$. We find it in closed form (\cref{sec:first}). We then go beyond first order, and determine the minimal projections for all $q\in[1.9,2)$, in every dimension at once.
+
+\begin{theorem}
+  \label{thm:near2}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item For every $n$ and every unit vector $a\in\R^n$, as $r\to2$,
+    \[
+      \frac{\vol\big(\Proj_{a^\perp}B_r^n\big)}{\vol\big(B_r^{n-1}\big)}=1+\frac{r-2}4\,H(a)+o(r-2),
+    \]
+    where $H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2)$, with $0\log0=0$.
+    \item For every $n\ge3$ and every $q\in[1.9,2)$, the projections of $B_q^n$ of minimal volume are exactly the projections onto the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+  \end{enumerate}
+\end{theorem}
+
+The function $h(x)=-(1-x)\log(1-x)$ is strictly concave on $[0,1]$ and vanishes at $0$ and $1$, so among unit vectors $H(a)=\sum_jh(a_j^2)$ vanishes exactly at $\pm e_j$ and is largest exactly at the vectors $(\pm1,\dots,\pm1)/\sqrt n$, where it equals $-(n-1)\log(1-\frac1n)$. By (i), the ratio of the normalized volumes at $(e_1+\dots+e_n)/\sqrt n$ and at $(e_1+e_2)/\sqrt2$ has the derivative $\frac14\big(-(n-1)\log(1-\frac1n)-\log2\big)$ at the exponent $2$, which tends to $\frac14(1-\log2)$ as $n\to\infty$; this agrees with the derivative at $2$ of the limit of that ratio, which \citet[Remark after Theorem~1.2]{koenig2024hyperplane} computed. Thus (i) predicts the extremal hyperplanes near the exponent $2$: the coordinate hyperplanes give the largest projection and the diagonal ones the smallest below $2$, and the other way around above $2$. Of these four statements (coordinate or diagonal hyperplanes, exponents below or above $2$), three are known for all exponents on the relevant side of $2$ and in every dimension: all but the minimality of the diagonal projections for $q<2$ are due to \citet{barthe2002hyperplane}. The remaining one is the part near $2$ of \cref{conj:ent}, and part (ii) proves it on a range of exponents independent of the dimension. With \cref{thm:main}(A), the minimal projections of $B_q^n$ are thus determined by arguments that do not depend on the dimension for every $q\in[1,\frac43]\cup[1.9,2)$; the range $\frac43<q<1.9$, which contains the thresholds $q_0(n)$, is treated in each dimension separately (\cref{thm:three,thm:four,thm:five,thm:mid,thm:large} below). The same expansion holds for the hyperplane sections of $B_p^n$, and the maximal sections are determined for $2<p\le\frac52$ in every dimension at once, and then for every $p>2$, in the companion paper \citep{hernanz2026sections}. Since $H((e_1+e_2)/\sqrt2)=\log2$ is smaller than $-(n-1)\log(1-\frac1n)$ for $n\ge3$, with a gap of at least $\log\frac98$, part (i) also explains why $(e_1+e_2)^\perp$ is not minimal near $q=2$; that it is not minimal for any $q\in[1.6,2)$, in any dimension, is \cref{thm:threshold}(ii).
+
+For (ii) we use Haagerup's bound $\E\abs{\sum_ja_jX_j}\ge\sum_ja_j^2F_q(a_j^{-2})$ for unit vectors $a$ (with $F_q$ as in \eqref{eq:F} below), which is an equality at the diagonal vectors when $n$ is even, and two properties of $F_q$ that we prove for all $q\in[1.9,2)$ at once: $F_q$ is convex on $[2,\infty)$, with an explicit lower bound for $s^3F_q''(s)$, and on $[1,2]$ it lies above its tangent line at $s=3$. Convexity fails near $s=1$, which is why the tangent line is needed there. For odd $n$, Haagerup's bound misses the value at the diagonal by an amount of order $(C(2-q))^n$, and we compensate for it by an expansion to third order at the diagonal (\cref{sec:uniform}).
+
+\paragraph{Fixed dimensions.} The following theorems prove \cref{conj:ent} for all exponents in each dimension $n\ge3$; together with \cref{thm:threshold} and \cref{lem:unique}, they give \cref{thm:conj}. For $n=3,4,5$ they show that the volumes of the two candidate projections differ for every $q\in(1,2)$ other than $q_0(n)$, and for $n\ge6$ for every $q\in[\frac43,2)$ other than $q_0(n)$; the latter suffices for the uniqueness of the threshold (\cref{lem:unique}).
+
+\begin{theorem}
+  \label{thm:three}
+  \Cref{conj:ent} holds for $n=3$, and $q_0(3)=1.59919298\ldots$; that is, the projection of $B_q^3$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(3)$, the projection onto $(e_1+e_2+e_3)^\perp$ has minimal volume for $q_0(3)\le q\le2$, and for $1<q<2$ these two projections have the same volume only at $q=q_0(3)$.
+\end{theorem}
+
+\begin{theorem}
+  \label{thm:four}
+  \Cref{conj:ent} holds for $n=4$, and $q_0(4)=1.46349139\ldots$; that is, the projection of $B_q^4$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(4)$, the projection onto $(e_1+e_2+e_3+e_4)^\perp$ has minimal volume for $q_0(4)\le q\le2$, and for $1<q<2$ these two projections have the same volume only at $q=q_0(4)$.
+\end{theorem}
+
+\begin{theorem}
+  \label{thm:five}
+  \Cref{conj:ent} holds for $n=5$, and $q_0(5)=1.45504114\ldots$; that is, the projection of $B_q^5$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(5)$, the projection onto $(e_1+\dots+e_5)^\perp$ has minimal volume for $q_0(5)\le q\le2$, and for $1<q<2$ these two projections have the same volume only at $q=q_0(5)$.
+\end{theorem}
+
+\begin{theorem}
+  \label{thm:large}
+  \Cref{conj:ent} holds for every $n\ge26$. That is, for every $n\ge26$ there is a number $q_0(n)$ with $4/3+1/(50n)<q_0(n)\le4/3+32/(15n-216)$ such that the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(n)$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_0(n)\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_0(n)$.
+\end{theorem}
+
+\begin{theorem}
+  \label{thm:mid}
+  \Cref{conj:ent} holds for every $n$ with $6\le n\le25$, with $q_0(n)$ in the intervals of \cref{tab:q0}. That is, the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_0(n)$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_0(n)\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_0(n)$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:conj}, given \cref{thm:threshold,thm:three,thm:four,thm:five,thm:large,thm:mid}]
+  Let $n\ge3$. One of \cref{thm:three,thm:four,thm:five} (for $n=3,4,5$), \cref{thm:mid} (for $6\le n\le25$) and \cref{thm:large} (for $n\ge26$) gives a number in $(\frac43,2)$ such that the projection onto $(e_1+e_2)^\perp$ has minimal volume up to it, the diagonal projection has minimal volume from it on, and for $\frac43\le q<2$ the two projections have the same volume only there. By \cref{lem:unique} this number is $q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}; so the conjecture holds in dimension $n$. The bound $q_0(n)<1.6$ is \cref{thm:threshold}(ii). The strict inequality $q_0(n)>\frac43+\frac1{50n}$ is part of \cref{thm:large} for $n\ge26$, and for $n\le25$ it follows from the values of $q_0(n)$ in \cref{thm:three,thm:four,thm:five} and \cref{tab:q0}, all of which exceed $1.35$. The limit is \cref{thm:threshold}(iii).
+\end{proof}
+
+Before this work, the minimal projections of $B_q^n$ had not been determined for every $q$ in any dimension $n\ge3$. By \cref{thm:threshold}(i) and \cref{thm:near2}(ii), what remains in dimension $n$ is the range $\frac43+\frac1{50n}\le q\le1.9$, which contains $q_0(n)$. For $n=3,4,5$ (\cref{sec:three,sec:four,sec:five}) we cover the sphere by three kinds of regions: a neighborhood of $(e_1+e_2)/\sqrt2$, treated like the extremal zone in the proof of \cref{thm:main} but with the exact law of the remaining coordinates in place of an induction hypothesis; a neighborhood of the diagonal, on which an expansion to fourth order shows that the diagonal is minimal; and the rest, where gradients of the volume give linear lower bounds on caps for $n=3$ and on spherical simplices for $n=4,5$ (for $n=5$ and $q$ above about $1.6$, Haagerup's bound and a bound for vectors with a large coordinate take their place). For $n\ge6$ (\cref{sec:large,sec:mid}) the route is closer to that of \cref{thm:near2}(ii): Haagerup's bound and the shape of the function $F_q$ of \eqref{eq:F} handle the vectors with all coordinates small; for odd $n$, the error of Haagerup's bound at the diagonal is compensated by a second-order expansion at the diagonal or, in the smallest odd dimensions, by a direct comparison of characteristic functions near it; and the vectors with a large coordinate are treated as in the proof of \cref{thm:main}. In every dimension, the uniqueness of the crossing follows from a bound for the derivative in $q$ of the difference of the two candidate volumes, uniform in $n$ for $n\ge26$. The values $q_0(3)\approx1.599$, $q_0(4)\approx1.463$ and $q_0(5)\approx1.455$ may be compared with the asymptotics $q_0(n)=\frac43+\frac Ln+o(\frac1n)$, $L\approx0.457$, given by \cref{thm:threshold}(iii).
+
+\paragraph{A dimension-free statement.} The range of exponents in which the diagonal projection is minimal is the smallest in dimension three, where $q_0(n)$ is largest, which gives the following dimension-free statement.
+
+\begin{corollary}
+  \label{cor:dimfree}
+  Let $1\le q<2$. The projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\le\frac43$, and the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\ge q_0(3)=1.59919298\ldots$
+\end{corollary}
+
+\begin{proof}
+  The first claim for $q\le\frac43$ is \cref{thm:main}(A); for $\frac43<q<2$ we have $q_0(n)<q$ for large $n$ by \cref{thm:threshold}(iii), and then the diagonal projection is smaller by \cref{thm:conj}. For the second claim, $q_0(n)<q_0(3)$ for every $n\ge4$: by \cref{thm:four,thm:five} and \cref{tab:q0} for $n\le25$, and by \cref{thm:threshold}(ii) for $n\ge26$, as $\frac43+\frac{32}{15\cdot26-216}<1.52$. So for $q\ge q_0(3)$ the diagonal projection is minimal in every dimension by \cref{thm:conj}; for $1<q<q_0(3)$ it is larger than the projection onto $(e_1+e_2)^\perp$ in dimension three by \cref{thm:three}, and so it is for $q=1$, where the normalized volumes are $\E\abs{\varepsilon_1+\varepsilon_2+\varepsilon_3}/\sqrt3=\sqrt3/2$ and $\E\abs{\varepsilon_1+\varepsilon_2}/\sqrt2=1/\sqrt2$.
+\end{proof}
+
+Of the two dimension-free thresholds, $\frac43$ is attained only as $n\to\infty$, and $q_0(3)$ in dimension three.
+
+\paragraph{Sections.} The companion paper \citep{hernanz2026sections} proves Conjecture~2 of \citet{eskenazis2024resilience} in every dimension $n\ge3$: there is a unique threshold $p'(n)$ such that the section of $B_p^n$ by the diagonal hyperplane has maximal volume for $2<p\le p'(n)$ and the section by $(e_1+e_2)^\perp$ for $p\ge p'(n)$, and $p'(n)\to p_0$ as $n\to\infty$. Near the exponent $2$, and for $n\ge5$, it follows the route of \cref{sec:uniform}, with Ball's bound for sections in place of Haagerup's, and it uses several lemmas of the present paper. With \cref{thm:conj} and the results of \citet{barthe2002hyperplane}, \citet{meyer1988sections} and \citet{koldobsky1998application} (see the survey of \citet{nayar2023extremal}), this completes the answer to the question of extremal hyperplanes for $B_p^n$, $1<p<\infty$, $p\ne2$, in every dimension $n\ge3$: in each of the eight cases (projections or sections, minimal or maximal volume, $p<2$ or $p>2$) a hyperplane of extremal volume is now known.
+
+\paragraph{A sharp Khinchin inequality.} By \eqref{eq:bn}, \cref{thm:main} is a statement about sums of independent random variables. Write $\alpha=1/q$ and $\beta=1-\alpha=1/p$. A symmetric random variable with density proportional to $\abs{x}^{p-2}e^{-\abs x^p}$ can be written as $X=\varepsilon Y^\beta$, where $\varepsilon$ is a random sign and $Y$ is an independent $\mathrm{Gamma}(\alpha)$ variable (\cref{sec:prelim}). As $q$ runs from $1$ to $2$, $X$ runs from a Rademacher sign to a centered Gaussian of variance $\frac12$. Let
+\begin{equation}
+  c_2(q)=\frac{\E\abs{X_1+X_2}}{\sqrt2}=\frac{2^{1/2-1/q}}{\Gamma(\frac1q)},\qquad
+  g(q)=\sqrt{\frac2\pi}\,\big(\E X^2\big)^{1/2},\qquad
+  \cs(q)=\min\{c_2(q),g(q)\}.
+  \label{eq:constants}
+\end{equation}
+Here $c_2(q)$ is the value of $\E\abs{\sum a_jX_j}$ at $a=(e_1+e_2)/\sqrt2$, and $g(q)$ is the limit of its values at $a=(e_1+\dots+e_k)/\sqrt k$, by the central limit theorem. For $1\le q<2$ one has $c_2\le g$ exactly when $q\le\frac43$ (\cref{lem:constants}). \Cref{thm:main} is equivalent to the following.
+
+\begin{theorem}
+  \label{thm:khinchin}
+  Let $1\le q\le2$ and let $X_1,X_2,\dots$ be independent copies of $X=X^{(q)}$. For every $n$ and every $a\in\R^n$,
+  \begin{equation}
+    \E\Big|\sum_{j=1}^n a_jX_j\Big|\ge\cs(q)\Big(\sum_{j=1}^na_j^2\Big)^{1/2}.
+    \label{eq:main}
+  \end{equation}
+  The constant $\cs(q)$ is the largest constant for which \eqref{eq:main} holds for every $n$ and every $a\in\R^n$.
+\end{theorem}
+
+For $q=1$ this is Szarek's inequality, and for $q=2$ it is an identity. The theorem determines best constants, in the spirit of Haagerup's best constants in the Khinchin inequality \citep{haagerup1981best}, for a natural one-parameter family of distributions that interpolates between the two classical cases. A phase transition of the same kind, between an extremal with two equal coefficients and the central limit regime, occurs in Haagerup's theorem for the $L_r$--$L_2$ Khinchin inequality with Rademacher variables at $r=r_0\approx1.847$; here, as for sections at $p_0$, the transition happens in the distribution of the summands rather than in the exponent, and its location $\frac43$ is explicit.
+
+\paragraph{Method.} Our starting point is the Fourier-analytic approach of \citet{haagerup1981best} and \citet{ball1986cube}, as developed by \citet{nazarov2000ball} and, for $\ell_p$ balls, by \citet{koenig2025maximal} and \citet{brazitikos2026dimension}; near $(e_1+e_2)/\sqrt2$ we use the inductive argument of \citet{eskenazis2024resilience}. Writing $\varphi$ for the characteristic function of $X$ and $S=\sum_ja_jX_j$, the formula
+\[
+  \E\abs S=\frac2\pi\int_0^\infty\Big(1-\prod_j\varphi(a_jt)\Big)\frac{\dd t}{t^2}
+\]
+and the weighted arithmetic-geometric mean inequality reduce \eqref{eq:main} to a one-variable inequality for the function
+\[
+  F_q(s)=\frac2\pi\int_0^\infty\Big(1-\abs{\varphi(t/\sqrt s)}^s\Big)\frac{\dd t}{t^2},
+\]
+namely $F_q(s)\ge\cs(q)$ for $s\ge2$, as long as $\max_j\abs{a_j}\le\frac1{\sqrt2}$. Vectors with a large coordinate are treated with a variant of this bound that keeps the largest coordinate apart, and vectors close to Szarek's extremal $(e_1+e_2)/\sqrt2$ with an induction on the dimension, as in \citet{eskenazis2024resilience}, combined with explicit lower bounds for the function $z\mapsto\E(z-\abs{a_1X_1+a_2X_2})_+$. Three features of the problem shape the argument.
+\begin{itemize}
+  \item The inequality has to hold for every $q$ in an interval. Here we use the monotonicity theorem of \citet{barthe2002hyperplane}, the counterpart for projections of that of \citet{meyer1988sections} for sections: the left-hand side of \eqref{eq:bn} is nondecreasing in $q$ for every fixed $a$, while the normalized right-hand side $\Gamma(1/q)\cs(q)$ of our inequality is increasing. A verification at a single exponent $q_-$ with a small margin therefore covers a whole interval $[q_-,q_+]$. Where this is not available we interpolate in $\alpha=1/q$ with explicit bounds on the derivatives of $\varphi$ with respect to $\alpha$.
+  \item The margin of \eqref{eq:main} vanishes at $a=(e_1+e_2)/\sqrt2$ for $q\le\frac43$, and that of the one-variable inequality at $s=2$ for $q\le\frac43$ and as $s\to\infty$ for $q\ge\frac43$. Moreover, the problem degenerates at both ends of the range. As $q\to1$ the law of $X$ concentrates on $\{-1,1\}$, so that $\varphi$ stops decaying and the densities that control the extremal zone blow up; as $q\to2$ the inequality becomes an identity for Gaussian variables, and all margins vanish. Each endpoint requires a perturbative lemma. Near $q=1$ we use Szarek's induction at $q=1$, transferred by monotonicity, outside an explicit neighborhood of $(e_1+e_2)/\sqrt2$ of size $O(q-1)$, and a direct estimate of the density of $a_1\abs{X_1}-a_2\abs{X_2}$ inside it (\cref{sec:one}). Near $q=2$ we prove $F_q(s)\ge g(q)$ for all $s\ge1$, which covers every vector at once, by comparing $\varphi$ with an envelope whose contribution can be computed exactly, and controlling the error with a first-order expansion of $\varphi$ around the Gaussian, whose coefficient we find in closed form (\cref{sec:two}).
+  \item The upper envelope $\varphi(u)\le(1-\theta m_2u^2/2)^{1/\theta}$ on $[0,\sqrt{2/m_2}]$, where $m_2=\E X^2$ and \mbox{$\theta=1-\E X^4/(3m_2^2)$}, follows from the proof of \citet[Proposition~9]{brazitikos2026dimension}, once one checks that the relevant sequence of coefficient ratios is a moment sequence (\cref{lem:envelope}). It is used throughout.
+\end{itemize}
+What remains after these reductions is a finite list of explicit inequalities between integrals of special functions, with parameters in compact sets, which we check on covers of these sets by many small boxes. Most of them are verified in interval (ball) arithmetic with the Arb library \citep{johansson2017arb}, including rigorous numerical integration \citep{johansson2018numerical}; some sums and bounds are evaluated in floating-point arithmetic with explicit control of the rounding errors (\cref{sec:double}). \Cref{thm:near2}(i) and the results of \cref{sec:prelim} are proved by hand; the other theorems rest, wholly or in part, on computations, which \cref{tab:runs} lists with the statements they prove, their programs and their running times. \Cref{sec:computation} describes the computations and the arithmetic used for each; the code and the logs of the runs are in a public repository (\cref{sec:repro}).
+
+\paragraph{Organization.} \Cref{sec:prelim} collects the facts about $X$, the lower bounds for $\E\abs S$ that we use, and the envelope lemma. \Cref{sec:proof} proves \cref{thm:khinchin}, and hence \cref{thm:main}, assuming six propositions that cover the different ranges of $q$ and of $a$. They are proved in \cref{sec:one} ($q$ close to $1$), \cref{sec:middle} (the bulk of the range) and \cref{sec:two} ($q$ close to $2$). \Cref{sec:first} proves part (i) of \cref{thm:near2}, and \cref{sec:uniform} part (ii); \cref{sec:threshold} proves \cref{thm:threshold}, \cref{sec:three,sec:four,sec:five,sec:large,sec:mid} prove \cref{thm:three,thm:four,thm:five,thm:large,thm:mid}, from which \cref{thm:conj} follows as shown above, and \cref{sec:computation} explains how the numerical inequalities are certified.

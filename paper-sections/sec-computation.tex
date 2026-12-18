@@ -1,0 +1,56 @@
+\section{Computations}
+\label{sec:computation}
+
+The inequalities that the proof leaves to the computer are verified in ball arithmetic with the Arb module of FLINT \citep{johansson2017arb}, except for the bounds listed in \cref{sec:double}, which are evaluated in double precision with bounds on the rounding errors. In ball arithmetic every real number is represented by a midpoint and a radius, and every operation returns a ball that contains all possible exact results. Integrals of analytic functions are computed with Arb's rigorous integrator \citep{johansson2018numerical}, except in \cref{sec:secfour}, where Gauss--Legendre rules with explicit error bounds are applied to the coefficients of Taylor models. Exponents and the other parameters that define what is certified are read as exact rationals and, where a program needs them as floating-point numbers, rounded outward. Bounds that one program passes to another are printed as decimals: a decimal with $17$ significant digits is read back as the double it was printed from, which recovers that double exactly, and a decimal with fewer digits is moved outward by one unit in its last place.
+
+\begin{table}[!ht]
+  \centering
+  \caption{The computer-assisted parts of the proof. Times are wall-clock times on the laptop described in \cref{sec:repro}; the runs were made at low priority, in part beside other computations, so on an idle machine they are shorter.}
+  \label{tab:runs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Statement & Program & Range & Time \\
+    \midrule
+    \cref{prop:cvxsec}(a) & \texttt{cvx\_sec.py} & $p\in(2,5/2]$ & \numTimeCvxSec{} \\
+    \cref{prop:cvxsec}(b) & \texttt{tangent\_sec.py} & $p\in(2,5/2]$ & \numTimeTanSec{} \\
+    \cref{prop:oddsec} & \texttt{oddn\_sec.py} & $p\in(2,5/2]$ & \numTimeOddSec{} \\
+    \cref{tab:farsec}; constants of \cref{sec:seccomp} & \texttt{consts\_sec.py} & $p\in(2,5/2]$ & \numTimeConstsSec{} \\
+    \cref{prop:sections-rate} & \texttt{sec\_rate.py} & $p=p_0$ & \numTimeSecRate{} \\
+    \cref{prop:secthree-max} & \texttt{sec3\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecThree{} \\
+    \cref{prop:secthree-cross}; \cref{thm:secthree} & \texttt{sec3\_cross.py} & $p\in[5/2,26.3]$ & \numTimeSecThreeCross{} \\
+    \cref{prop:secfour-max} & \texttt{sec4\_sweep.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFour{} \\
+    \cref{prop:secfour-cross}; \cref{thm:secfour} & \texttt{sec4\_cross.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFourCross{} \\
+    \cref{prop:secn-max} & \texttt{bg}, \texttt{secn.py}, \texttt{secn\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecN{} \\
+    \cref{prop:secn-cross}; \cref{thm:secall} & \texttt{cross}, \texttt{cross\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecNCross{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Double precision}
+\label{sec:double}
+
+Double-precision arithmetic is used in two ways. First, where its outcome does not affect validity: the choice of grids, cells, truncation points and expansion points. Second, for bounds evaluated in long loops: the bounds $\tau$ and $K$ and the final inequality of \cref{lem:secfour-local}, and the odd checks, box bounds and cell inequalities of \cref{sec:secn}. These bounds are rigorous, for the following reasons, which are those of \Iref{sec:double}; we repeat them to keep the account of the computations complete.
+
+Let $u=2^{-53}$. The IEEE~754 standard \citep{ieee754} requires that each of the operations $+$, $-$, $\times$, $/$ and the square root returns the double nearest to the exact result, so the computed result is the exact one times $1+\delta$ with $\abs\delta\le u$, unless the operation overflows, underflows or is invalid. This presupposes the default environment of the standard, rounding to nearest with gradual underflow; each program verifies, when it starts and at the checks described below, that the processor is in this mode. The programs are compiled so that every operation is evaluated as written, without contraction to fused operations and without evaluation at compile time. They do not call the elementary functions of the C library, which the standard does not require to be correctly rounded: $\exp$, $\mathrm{expm1}$, $\log$, $\sin$, $\cos$, $\tan$, $\arctan$, $\arcsin$, $\cosh$, $\log\Gamma$ and powers are evaluated by MPFR \citep{fousse2007mpfr} at precision $53$ with rounding to nearest, which guarantees the same bound $\abs\delta\le u$. Each program clears the exception flags of the processor when it starts and checks, before it reports a result and again when it ends, that none of the flags for underflow, overflow, invalid operation and division by zero has been raised; otherwise the run is rejected. So in an accepted run every operation in double precision had relative error at most $u$. Quantities that may be too small for this, such as high powers of small numbers, are replaced beforehand by a fixed small positive number ($10^{-250}$, or $10^{-25}$ for each factor of a product in the program of \cref{sec:secn}) where an upper bound is needed and by $0$ where a lower bound is needed. The Python programs that drive the C programs make every comparison that enters a proof in exact rational arithmetic or in ball arithmetic, on the exact values of the doubles involved.
+
+Every double that enters a certified inequality is a bound, upper or lower as the inequality requires, for the real number it stands for. A result obtained from such bounds by $m$ operations, of nonnegative numbers, is multiplied by a factor $1\pm\varepsilon$ in the direction of the bound, where $\varepsilon\ge(m+1)u/(1-(m+1)u)$ for the double that represents the factor (for instance the double nearest to $1-10^{-15}$ is $1-9u$); this covers the $m$ roundings and that of the multiplication by the factor. The conversion of the end of a ball to a double raises no exception, whatever its result. A conversion whose result is not a number ends the run as an exception does (a maximum or minimum of doubles would drop such a value silently); an infinite result is a valid bound in its direction. A lower bound of a positive quantity that is used as a divisor is checked to be positive and finite, and the run is rejected otherwise. A sum of $N$ nonnegative terms, accumulated in the order of the loop, has relative error at most $(N-1)u/(1-(N-1)u)$ \citep[Section~4.2]{higham2002accuracy} and is treated in the same way. A difference $X-Y$ of nonnegative numbers is bounded from its two parts, each rounded in its own direction; the subtraction is one more rounding, with an error of at most $u\abs{X-Y}\le uX$, and it is counted either in the factor of $X$ or in the factor of a later product in which the difference is a nonnegative factor. The factors range from $1\pm10^{-15}$ for single operations to $1\pm10^{-9}$ for long sums, and each program states next to each bound the count of operations that its factor covers.
+
+\subsection{Programs}
+
+The programs of \cref{sec:seccomp}, the programs \texttt{sec3*.py} of \cref{sec:secthree} and \texttt{sec\_rate.py} of \cref{sec:sections-rate} are written in Python with python-flint, the Python interface to FLINT, using Arb's power series (Taylor arithmetic) for the expansions in $\alpha$ and its integrator for the contour integrals of \cref{sec:seccomp} and the planar integrals of \cref{sec:secthree-planar}; the other programs are written in C (\texttt{s4}, for \cref{sec:secfour}, uses the Taylor models in the exponent described there, and so do \texttt{bg} and \texttt{cross}, for \cref{sec:secn}), and are run by Python scripts that split the work into boxes and collect the results. The series arithmetic of python-flint cuts every power series at a fixed number of terms without notice; this number is set to $16$, the longest series requested has $10$ terms, and a request for more terms than a series holds stops the program.
+
+\subsection{Uniformity in the exponent}
+
+Every statement is needed for a continuum of exponents. We use two mechanisms: centered forms or Taylor models in the exponent (\cref{sec:secthree,sec:secfour,sec:secn}), and perturbation arguments that are uniform by construction (\cref{prop:cvxsec,prop:oddsec}). A centered form evaluates at the center of each subinterval and adds the half-width times a bound for the next derivative; it avoids most of the overestimation of plain interval arithmetic in the exponent, which is large because Arb's enclosures of the Gamma function and its relatives on wide balls are pessimistic by a large factor.
+
+\subsection{Reproducibility}
+\label{sec:repro}
+
+The code and the output of all runs are in the public repository
+\[
+  \text{\coderepo}
+\]
+which is shared with Part~I. The programs and results described here are those of its commit \codecommit; the commits that add the sources and the PDF files of the two papers come after it. \Cref{tab:runs} lists the programs. The C programs need FLINT~3 (we used FLINT~3.6.0) and the Python programs python-flint (we used version~0.9.0). All runs were done on a laptop with an Apple M4 processor, with at most four worker processes (the log of each parallel run records their number), by one script (\texttt{run\_all.sh}) that runs the programs in an order in which each finds the logs it reads. Each log records hashes of the source files and the compiled programs that produced it and of the files that it read, so that it can be compared with the code.

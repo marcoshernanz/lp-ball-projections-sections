@@ -1,0 +1,229 @@
+\section{The thresholds in fixed dimension}
+\label{sec:threshold}
+
+In this section we prove \cref{thm:threshold}. Recall that $m_4=\E X^4$ and that $\theta=1-m_4/(3m_2^2)$ is the parameter of \cref{lem:envelope}, and let
+\[
+  w_q(s)=s\big(F_q(s)-g(q)\big),\qquad w_\infty(q)=\frac{\sqrt{m_2}\,\theta}{4\sqrt{2\pi}}=-\frac{m_4-3m_2^2}{12\sqrt{2\pi}\,m_2^{3/2}}.
+\]
+Since $F_q(s)=g+w_q(s)/s$, \cref{lem:haagerup} says that every unit vector $a$ with nonzero coordinates satisfies
+\begin{equation}
+  \E\abs S\ge g(q)+\sum_ja_j^4\,w_q\big(a_j^{-2}\big).
+  \label{eq:haagw}
+\end{equation}
+
+\subsection{Two asymptotic lemmas}
+
+The first lemma bounds $w_q$ from below with the envelope of \cref{lem:envelope}. Since $3m_2^2\theta={3m_2^2-m_4}$, the envelope agrees with $\psi$ up to order four at $v=0$, and the bound is sharp as $s\to\infty$.
+
+\begin{lemma}
+  \label{lem:wlower}
+  Let $1<q<2$ and let $\lambda<1$ satisfy $\abs{\varphi(u)}\le\lambda$ for $u\ge\sqrt{2/m_2}$. For every $s>0$, $w_q(s)\ge\frac2\pi\sqrt{m_2}\,B(s)$, where
+  \[
+    B(s)=\frac\theta8\sqrt{\frac\pi2}\Big(1-\frac{15\theta}{16s}\Big)-\frac\theta8e^{-s}\Big(\sqrt{2s}+\frac1{\sqrt{2s}}\Big)-\sqrt{\frac s2}\,\lambda^s.
+  \]
+  The function $B$ is nondecreasing on $[\max\{1/2,1/(2\log(1/\lambda))\},\infty)$, and $(2/\pi)\sqrt{m_2}\,B(s)\to w_\infty(q)$ as $s\to\infty$.
+\end{lemma}
+
+\begin{proof}
+  By \eqref{eq:F} and $\int_0^\infty(1-e^{-sv^2/2})v^{-2}\dd v=\sqrt{\pi s/2}=\frac\pi2\sqrt s\,g/\sqrt{m_2}$,
+  \[
+    w_q(s)=\frac2\pi\sqrt{m_2s}\,\Delta(s),\qquad\Delta(s)=\int_0^\infty\big(e^{-sv^2/2}-\abs{\psi(v)}^s\big)\frac{\dd v}{v^2}.
+  \]
+  On $[0,\sqrt2]$, \cref{lem:envelope} gives $0\le\psi\le Q_\theta$, and $\log(1-x)\le-x-x^2/2$ gives $Q_\theta(v)\le E(v)\,e^{-\theta v^4/8}$. On $[\sqrt2,\infty)$, $\abs\psi\le\lambda$. With $1-e^{-x}\ge x-x^2/2$ for $x\ge0$,
+  \[
+    \Delta(s)\ge\int_0^{\sqrt2}e^{-sv^2/2}\big(1-e^{-s\theta v^4/8}\big)\frac{\dd v}{v^2}-\frac{\lambda^s}{\sqrt2}\ge\frac{s\theta}8\int_0^{\sqrt2}v^2e^{-sv^2/2}\dd v-\frac{s^2\theta^2}{128}\int_0^\infty v^6e^{-sv^2/2}\dd v-\frac{\lambda^s}{\sqrt2}.
+  \]
+  Here $\int_0^\infty v^2e^{-sv^2/2}\dd v=\sqrt{\pi/2}\,s^{-3/2}$, $\int_0^\infty v^6e^{-sv^2/2}\dd v=15\sqrt{\pi/2}\,s^{-7/2}$, and, integrating by parts,
+  \[
+    \int_{\sqrt2}^\infty v^2e^{-sv^2/2}\dd v=\frac{\sqrt2e^{-s}}s+\frac1s\int_{\sqrt2}^\infty e^{-sv^2/2}\dd v\le e^{-s}\Big(\frac{\sqrt2}s+\frac1{\sqrt2s^2}\Big).
+  \]
+  Hence $\sqrt s\,\Delta(s)\ge B(s)$. The subtracted terms in $B$ are nonincreasing on the stated range, because $s^{\pm1/2}e^{-s}$ decreases for $s\ge1/2$ and $(\log(\sqrt s\lambda^s))'=1/(2s)-\log(1/\lambda)$. Finally $(2/\pi)\sqrt{m_2}\cdot(\theta/8)\sqrt{\pi/2}=w_\infty(q)$.
+\end{proof}
+
+The second lemma is the matching upper bound for the diagonal vectors.
+
+\begin{lemma}
+  \label{lem:wupper}
+  Let $K\subset(1,2)$ be a compact interval. There is a constant $C$ such that for all $q\in K$ and $n\ge1$,
+  \[
+    n\Big(\E\Big|\frac{X_1+\dots+X_n}{\sqrt n}\Big|-g(q)\Big)\le w_\infty(q)+\frac Cn.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The constants below depend only on $K$. Let $u_*=0.2$. Since $\frac12<\alpha+2k\beta\le k+1$ and $\Gamma(\alpha)\ge1$, \cref{lem:X} gives $m_{2k}\le2\cdot k!$, and as $k!/(2k)!\le1/k!$, the power series of $\varphi$ gives $\abs{\varphi(z)-1}\le2(e^{\abs z^2}-1)\le\frac12$ for complex $\abs z\le2u_*$. On that disk $\log\varphi$ is holomorphic with $\abs{\log\varphi}\le\log2<1$, and its Taylor series at $0$ is $-m_2z^2/2+(m_4-3m_2^2)z^4/24+\dots$, the cumulant expansion. By the Cauchy estimates,
+  \[
+    \log\varphi(u)\ge-\frac{m_2u^2}2+\frac{(m_4-3m_2^2)u^4}{24}-C_1u^6\qquad(0\le u\le u_*).
+  \]
+  Moreover $\lambda_*=\sup\{\abs{\varphi(u)}:q\in K,\ u\ge u_*\}<1$, because $(q,u)\mapsto\varphi(u)$ is continuous, $\abs{\varphi(u)}<1$ for $u\ne0$ since $X$ has a density, and $\abs{\varphi(u)}\le D/u$ by \cref{lem:decay} with $D$ bounded on $K$.
+
+  By \eqref{eq:fourier} and $g=\frac2\pi\int_0^\infty(1-e^{-m_2t^2/2})t^{-2}\dd t$, the left-hand side equals
+  \[
+    \frac2\pi\int_0^\infty n\Big(e^{-m_2t^2/2}-\varphi\big(t/\sqrt n\big)^n\Big)\frac{\dd t}{t^2}.
+  \]
+  For $t\le u_*\sqrt n$ let $A_t=-m_2t^2/2$ and $B_t=n\log\varphi(t/\sqrt n)$; then
+  \[
+    B_t-A_t\ge\frac{(m_4-3m_2^2)t^4}{24n}-\frac{C_1t^6}{n^2},
+  \]
+  and since $1-e^x\le-x$,
+  \[
+    n\big(e^{A_t}-e^{B_t}\big)=ne^{A_t}\big(1-e^{B_t-A_t}\big)\le ne^{A_t}(A_t-B_t)\le e^{-m_2t^2/2}\Big(-\frac{(m_4-3m_2^2)t^4}{24}+\frac{C_1t^6}n\Big).
+  \]
+  For $t>u_*\sqrt n$ the integrand is at most $n(e^{-m_2u_*^2n/2}+\lambda_*^n)t^{-2}$. We integrate. Since $\int_0^\infty t^2e^{-m_2t^2/2}\dd t=\sqrt{\pi/2}\,m_2^{-3/2}$, the first term contributes at most $w_\infty(q)$, and the others contribute $O(1/n)$ uniformly on $K$.
+\end{proof}
+
+\subsection{The computer-assisted part}
+
+\begin{proposition}
+  \label{prop:thr}
+  The following hold:
+  \begin{enumerate}[label=(\alph*)]
+    \item Let $\frac43\le q\le1.34$, and let $a\in\R^n$ be a unit vector with $a_1\ge a_2\ge\dots\ge a_n>0$ and $a_1\ge0.64$. Then $\E\abs S\ge c_2(q)$.
+    \item $w_{4/3}(s)\ge\numThrKappa$ for every $s\ge0.64^{-2}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (a) For $n\le2$ this was shown in the proof of \cref{thm:khinchin}. Let $n\ge3$, and suppose first that $a_2\ge0.64$. We use the method of \cref{sec:ext} with the target $c_2$ in place of $\cs$: in \eqref{eq:cert} the left-hand side becomes $\E\abs S-c_2$ and $\kappa$ becomes $1$, while the bound $\E R_W\ge\rho\cs$ is now \cref{thm:khinchin} in dimension $n-2$ rather than an induction hypothesis. The certificates are found and checked on \numThrExtQ{} boxes of exponents that cover $[\frac43,1.34]$; with the boxes of angles and of $\rho$, \numThrExtBoxes{} boxes are used in total. If $a_2<0.64$, we argue as in \cref{sec:rII} at the single exponent $\frac43$, with $\tau\ge2^{1/2-1/1.34}/\Gamma(\frac34)$ and with $0.64\le a\le A_0$ in \eqref{eq:Hcells}, which is legitimate because \cref{lem:H} holds for every $a_1$. This takes \numThrRIIcells{} cells. Then for $q\in[\frac43,1.34]$, \cref{lem:bn} gives $\Gamma(\frac1q)\E\abs{S_q}\ge\Gamma(\frac34)\tau\ge2^{1/2-1/q}=\Gamma(\frac1q)c_2(q)$.
+
+  (b) For $s\ge0.64^{-2}$ the claim reads $J_{4/3}(s)\ge\frac\pi2\big(g\sqrt s+\numThrKappa/\sqrt s\big)$. The right-hand side is the sum of a concave and a convex function of $s$, so the chord argument of \cref{sec:rI} applies with the concavity defect of $g\sqrt s$ alone; we use a grid of \numThrGrid{} points from $0.64^{-2}$ to $s_1=\numThrS$, with smallest margin \numThrWorst{} of $J_{4/3}(s)-\frac\pi2\big(g\sqrt s+\numThrKappa/\sqrt s\big)$ over the chord defect. For $s\ge s_1$ we use \cref{lem:wlower} with $\lambda=\numThrLambda$, obtained from enclosures of $\abs\varphi$ on cells of length $0.005$ up to $u=60$ and \cref{lem:decay} beyond; it gives $w_{4/3}(s)\ge\numThrLargeS$ there. Here $\theta=\theta(\frac43)$ in \cref{lem:wlower} equals the constant $\theta_*$ of \cref{thm:threshold}, as computed in the proof of part~(iii) below.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:threshold}}{the threshold theorem}}
+
+For $n=2$, $\E\abs{a_1X_1+a_2X_2}=m_1\norm a_p\ge c_2$ for every $q$, as in the proof of \cref{thm:khinchin}, so $q_0(2)=2$. Let $n\ge3$. In all three parts, a unit vector $a$ may be assumed to have coordinates $a_1\ge\dots\ge a_m>0$ with $m\le n$, so that $\sum_ja_j^4\ge1/m\ge1/n$.
+
+(i) Let $\frac43\le q\le\frac43+\frac1{50n}$, so that $q\le\frac43+\frac1{150}=1.34$. If $a_1\ge0.64$, then $\E\abs{S_q}\ge c_2(q)$ by \cref{prop:thr}(a). Otherwise $a_j^{-2}>0.64^{-2}$ for every $j$, and \eqref{eq:haagw} and \cref{prop:thr}(b) give $\E\abs{S_{4/3}}\ge g(\frac43)+\numThrKappa/n=c_2(\frac43)+\numThrKappa/n$. Since $\Gamma(\frac34)c_2(\frac43)=2^{-1/4}$, \cref{lem:bn} gives
+\[
+  \Gamma\big(\tfrac1q\big)\E\abs{S_q}\ge2^{-1/4}+\frac{\numThrKappa\,\Gamma(\frac34)}n\ge2^{-1/4}+\frac{0.011}n.
+\]
+On the other hand $\Gamma(\frac1q)c_2(q)=2^{-1/4}2^y$ with $y=\frac34-\frac1q=\frac{3(q-4/3)}{4q}\le\frac{9}{800n}\le0.00375$, and $2^y-1\le y\,2^y\log2\le0.7y$, so $\Gamma(\frac1q)c_2(q)\le2^{-1/4}+0.0067/n$. Hence $\E\abs{S_q}\ge c_2(q)$ for every unit vector $a$, and together with \cref{thm:main}(A) this shows $q_0(n)\ge\frac43+\frac1{50n}$.
+
+(ii) We begin with the last claim. Let $n\ge23$ and $\frac{32}{15n-216}<t\le\frac13$, a nonempty range. For $q=\frac43+t$,
+\[
+  \frac{32/15}{q-\frac43}+\frac{24/5}{2-q}\le\frac{32}{15t}+\frac{72}5<n,
+\]
+so by \citet[Theorem~1.2]{koenig2024hyperplane} the projection onto the hyperplane orthogonal to the main diagonal has smaller volume than the one onto $(e_1+e_2)^\perp$. Hence $q_0(n)<\frac43+t$. Since $\frac43+\frac13>1.6$, together with the first claim this proves the comparison for every $q\in(\frac43+\frac{32}{15n-216},2)$.
+
+For the first claim, let $d=(e_1+\dots+e_n)/\sqrt n$. By \eqref{eq:bn} and \cref{lem:constants}(i), we have to show that $N_q(d)<N_q((e_1+e_2)/\sqrt2)=2^{1/2-1/q}$ for $1.6\le q<2$; this implies $q_0(n)<1.6$.
+
+\emph{The range $1.6\le q\le1.95$, $n\ge100$.} The function $q\mapsto\frac{32/15}{q-4/3}+\frac{24/5}{2-q}$ is convex on $(\frac43,2)$, and its values at $1.6$ and $1.95$ are $20$ and $99.45\ldots$, so it is smaller than $n$ on $[1.6,1.95]$, and \citet[Theorem~1.2]{koenig2024hyperplane} applies.
+
+\emph{The range $1.6\le q\le1.95$, $3\le n\le99$.} We split $[1.6,1.95]$ into intervals $[q',q'']$ with decimal endpoints. For $q\in[q',q'']$, \cref{lem:bn} gives $N_q(d)\le N_{q''}(d)$, while $2^{1/2-1/q}\ge2^{1/2-1/q'}$, so it suffices that $N_{q''}(d)<2^{1/2-1/q'}$. By \eqref{eq:fourier},
+\[
+  N_{q''}(d)=\Gamma\Big(\frac1{q''}\Big)\frac2{\pi\sqrt n}\int_0^\infty\big(1-\varphi(u)^n\big)\frac{\dd u}{u^2},
+\]
+which we enclose with the integrator, as in \cref{sec:computation}; the integrand is holomorphic, and the tail of the integral is bounded by \cref{lem:decay}. The subdivision is chosen separately for $3\le n\le22$ and for three ranges of larger $n$, with \numDiagBoxes{} intervals in total; the smallest margin is \numDiagWorst{}, for $n=3$ and $q$ near $1.6$.
+
+\emph{The range $1.95\le q<2$, every $n\ge3$.} By \cref{thm:near2}(ii), proved in \cref{sec:uniform}, the only projections of minimal volume are those onto the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$, and $(e_1+e_2)/\sqrt2$ is not a multiple of one of these vectors when $n\ge3$.
+
+(iii) We first compute $L$. Let $D_*$ be the derivative of $c_2-g$ at $q=\frac43$. By \cref{lem:constants}, $c_2=2^{1/2-\alpha}/\Gamma(\alpha)$ and $g=(2\Gamma(2-\alpha)/(\pi\Gamma(\alpha)))^{1/2}$, which agree at $\alpha=\frac34$; with the digamma function $\Psi$,
+\[
+  \frac{\dd(c_2-g)}{\dd\alpha}\Big|_{\alpha=\frac34}=c_2\Big(-\log2-\Psi\big(\tfrac34\big)+\frac{\Psi(\frac54)+\Psi(\frac34)}2\Big)=c_2\Big(2-\frac\pi2-\log2\Big),
+\]
+because $\Psi(\frac54)-\Psi(\frac34)=4+\Psi(\frac14)-\Psi(\frac34)=4-\pi$ by the recurrence and reflection formulas. Since $\frac{\dd\alpha}{\dd q}=-\frac9{16}$ at $q=\frac43$, $D_*=\frac9{16}(\frac\pi2+\log2-2)\,c_2(\frac43)>0$. Equivalently, the derivative of $g/c_2$ at $q=\frac43$ is $-D_*/c_2(\frac43)=\frac9{32}(4-\pi-2\log2)$, the value found by \citet[Remark after Theorem~1.2]{koenig2024hyperplane} for the limit of the ratio of the diagonal projections to the projection onto $(e_1+e_2)^\perp$. At $q=\frac43$ we have $m_2=\Gamma(\frac54)/\Gamma(\frac34)=\pi\sqrt2/(4\Gamma(\frac34)^2)$ and $m_4=\Gamma(\frac74)/\Gamma(\frac34)=\frac34$, so $\theta=1-1/(4m_2^2)=\theta_*$. With $c_2(\frac43)=g(\frac43)=\sqrt{2m_2/\pi}$ this gives $w_\infty(\frac43)/D_*=L$.
+
+Fix $\varepsilon\in(0,L)$, and let $K=[\frac54,\frac32]$.
+
+\emph{Upper bound.} Let $q_n=\frac43+(L+\varepsilon)/n$, and let $S$ be the sum for the diagonal vector $(e_1+\dots+e_n)/\sqrt n$. By \cref{lem:wupper} and the continuity of $w_\infty$, $\limsup_nn(\E\abs{S_{q_n}}-g(q_n))\le w_\infty(\frac43)=D_*L$, while $n(c_2(q_n)-g(q_n))\to D_*(L+\varepsilon)$. So, at the exponent $q_n$ and for large $n$, $\E\abs S$ is smaller than $c_2$, that is, by \eqref{eq:bn}, the diagonal projection is smaller than the one onto $(e_1+e_2)^\perp$ at $q_n$, and $q_0(n)<q_n$.
+
+\emph{Lower bound.} Let $\delta>0$ satisfy $\delta(1+L)\le D_*\varepsilon$ and $\delta<D_*L$. With $\lambda_*$ as in the proof of \cref{lem:wupper}, \cref{lem:wlower} applies to every $q\in K$ with $\lambda=\lambda_*$, and since $\theta$ and $m_2$ are continuous in $q$, there are $s_0$ and $t_0>0$ such that $w_q(s)\ge w_\infty(\frac43)-\delta$ for all $s\ge s_0$ and $q\in[\frac43,\frac43+t_0]$. Since $c_2-g$ vanishes at $\frac43$ with derivative $D_*$, we may also assume $c_2(q)-g(q)\le(D_*+\delta)(q-\frac43)$ on that interval. Let $t_1>0$ be such that $0.7\cdot2^{-1/4}\cdot\frac9{16}t_1\le\numThrKappa\,\Gamma(\frac34)/s_0^2$, and let $n$ be so large that $(L-\varepsilon)/n\le\min\{t_0,t_1,\frac1{150}\}$. Let $\frac43\le q\le\frac43+(L-\varepsilon)/n$ and let $a$ be a unit vector as above.
+\begin{itemize}
+  \item If $a_1\ge0.64$, then $\E\abs{S_q}\ge c_2(q)$ by \cref{prop:thr}(a).
+  \item If $a_1<0.64$ and $a_j^2\ge1/s_0$ for some $j$, then \eqref{eq:haagw} and \cref{prop:thr}(b) give $\E\abs{S_{4/3}}\ge c_2(\frac43)+\numThrKappa/s_0^2$, and the computation in (i), with $1/n$ replaced by $1/s_0^2$, gives $\E\abs{S_q}\ge c_2(q)$, since $q-\frac43\le t_1$.
+  \item If $a_j^2<1/s_0$ for every $j$, then \eqref{eq:haagw} at the exponent $q$ gives
+  \[
+    \E\abs{S_q}\ge g(q)+\frac{D_*L-\delta}n\ge g(q)+\frac{(D_*+\delta)(L-\varepsilon)}n\ge c_2(q),
+  \]
+  where the middle inequality is $\delta(1+L-\varepsilon)\le D_*\varepsilon$.
+\end{itemize}
+Together with \cref{thm:main}(A), this shows $q_0(n)\ge\frac43+(L-\varepsilon)/n$ for large $n$. As $\varepsilon$ was arbitrary, $n(q_0(n)-\frac43)\to L$.
+\qed
+
+\begin{remark}
+  \label{rem:sections-threshold}
+  The argument for the last claim of (ii) applies to sections as well. For $n\ge3$ let $p'(n)$ be the smallest $r>2$ such that the section of $B_p^n$ by Ball's hyperplane $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$. It exists: the set $R$ of such $r$ contains $p_0$, by Theorem~1(A) of \citet{brazitikos2026dimension}; it contains no $r\le\frac52$, because for $2<p\le\frac52$ Ball's hyperplane is not maximal, by \cref{thm:near2}(iii), as $e_1+e_2$ is not a multiple of a vector $(\pm1,\dots,\pm1)$ when $n\ge3$; and $R$ is closed, because the volume of each section, and hence the maximal volume, depends continuously on $p$. So $\frac52<p'(n)\le p_0$. By Theorem~1.1(a) of \citet{koenig2024hyperplane}, for $5\le p<p_0$ and $n\ge650/(p_0-p)$ the diagonal section of $B_p^n$ is larger than the section by $(e_1+e_2)^\perp$. For $n\ge31$ the exponent $p_1=p_0-650/n$ satisfies $p_1\ge5$, because $650/31<21.2<p_0-5$, so Ball's hyperplane is not maximal at $p_1$, and $p'(n)>p_1$. Hence $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$.
+\end{remark}
+
+The thresholds $q_0(n)$ and $p'(n)$ are the only candidates for the thresholds of \cref{conj:ent,conj:sec}. The following lemma shows that it suffices to compare the two candidate hyperplanes on $[\frac43,2)$, respectively on $(2,26.3]$, to prove that these thresholds are unique.
+
+\begin{lemma}[Uniqueness of the thresholds]
+  \label{lem:unique}
+  Let $n\ge3$.
+  \begin{enumerate}[label=(\roman*)]
+    \item Suppose that for some $q_*\in(\frac43,2)$ the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_*$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_*\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_*$. Then $q_*=q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}.
+    \item Suppose that for some $p_*\in(2,26.3)$ the section of $B_p^n$ by $(e_1+\dots+e_n)^\perp$ has maximal volume for $2<p\le p_*$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p_*$, and for $2<p\le26.3$ these two sections have the same volume only at $p=p_*$. Then $p_*=p'(n)$, and no other number has the property required of the threshold in \cref{conj:sec}.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Two projections that both have minimal volume at the same exponent have the same volume, and so do two sections that both have maximal volume.
+
+  (i) Let $t\ne q_*$ be a real number such that the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $q\in(t,2]$ and the projection onto $(e_1+e_2)^\perp$ for every $q\in[1,2]$ with $q\le t$. If $t<q_*$, both projections have minimal volume for every $q$ in the interval $(\max\{t,\frac43\},q_*)$, which is not empty because $q_*>\frac43$. If $t>q_*$, both have minimal volume for every $q$ in the nonempty interval $(q_*,\min\{t,2\})$. In both cases the two volumes agree at some $q\in[\frac43,2)$ other than $q_*$, which contradicts the hypothesis. Moreover, the projection onto $(e_1+e_2)^\perp$ has minimal volume on $[1,q_*]$, so $q_0(n)\ge q_*$; and it does not have minimal volume at any $q\in(q_*,2)$, since there the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume and a different volume. So $q_0(n)=q_*$.
+
+  (ii) Let $t\ne p_*$ be a real number such that the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $p\in(2,t]$ and the section by $(e_1+e_2)^\perp$ for every $p>2$ with $p\ge t$. If $t<p_*$, both sections have maximal volume for every $p$ in the nonempty interval $(\max\{t,2\},p_*)$. If $t>p_*$, both have maximal volume for every $p$ in the interval $(p_*,\min\{t,26.3\})$, which is not empty because $p_*<26.3$. In both cases the two volumes agree at some $p\in(2,26.3]$ other than $p_*$, a contradiction. Moreover, the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge p_*$, so $p'(n)\le p_*$; and it does not have maximal volume at any $p\in(2,p_*)$, since there the section by $(e_1+\dots+e_n)^\perp$ has maximal volume and a different volume. So $p'(n)=p_*$.
+\end{proof}
+
+\subsection{The section thresholds for large \texorpdfstring{$n$}{n}}
+\label{sec:sections-rate}
+
+The rate in \cref{thm:threshold}(iii) has a counterpart for sections, with $p_0$ in place of $\frac43$ and Ball's function in place of Haagerup's. In this subsection $p>2$ is the exponent of the ball, $\alpha=1/p$, and $\tilde Z$, $\tilde\psi$ and $\tilde N$ are as in \cref{sec:first}; by \eqref{eq:secvol} and \eqref{eq:Nsfourier}, $\tilde N(a,\alpha)$ is the normalized volume $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})$ of the section by $a^\perp$ for a unit vector $a$. Let $d_n=(e_1+\dots+e_n)/\sqrt n$ and
+\[
+  \tilde g(\alpha)=\frac1{\sqrt{2\pi}\,f_{\tilde Z}(0)}=2\Gamma(1+\alpha)\Big(\frac{\Gamma(\alpha)}{2\pi\Gamma(3\alpha)}\Big)^{1/2},\qquad\kappa_4(\alpha)=\E\tilde Z^4-3=\frac{\Gamma(5\alpha)\Gamma(\alpha)}{\Gamma(3\alpha)^2}-3,
+\]
+the limit of the normalized diagonal sections (\cref{lem:secdiag} below) and the fourth cumulant (excess kurtosis) of $\tilde Z$. Ball's section, by the hyperplane orthogonal to $e_{12}=(e_1+e_2)/\sqrt2$, has normalized volume $\tilde N(e_{12},\alpha)=2^{1/2-\alpha}$, and the equation of \citet{oleszkiewicz2003comparison} for $p_0$ is $\Delta(p_0)=0$, where
+\[
+  \Delta(p)=\tilde g(1/p)-2^{1/2-1/p}
+\]
+(squared, it is the equation $\omega(p)=0$ in the proof of \cref{thm:secthree}, since $\Gamma(\alpha)/\Gamma(3\alpha)=3\Gamma(1+\nobreak\alpha)/\Gamma(1+\nobreak3\alpha)$). So $p_0$ is the only zero of $\Delta$ in $(2,\infty)$ \citep[(4)]{brazitikos2026dimension}, \citep[Lemma~2.3]{koenig2025maximal}, and $\Delta>0$ on $(2,p_0)$, as $\omega(4)<0$. Up to the factor $2^{1/2-1/p_0}$, $\Delta'(p_0)$ is the derivative at $p_0$ of the limit of the ratio of the diagonal sections to Ball's section, which \citet[Remark~(a) after Theorem~1.1]{koenig2024hyperplane} gives as about $-1/1316$.
+
+\begin{lemma}
+  \label{lem:secdiag}
+  Let $J\subset(0,1)$ be a compact interval. There is a constant $C$ such that for all $\alpha\in J$ and $n\ge2$,
+  \[
+    \Big|n\big(\tilde N(d_n,\alpha)-\tilde g(\alpha)\big)-\frac{\tilde g(\alpha)\kappa_4(\alpha)}8\Big|\le\frac Cn.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The constants below depend only on $J$. The density of $\tilde Z$ is proportional to $e^{-(\mu\abs z)^r}$ with $r=1/\alpha>1$ (proof of \cref{lem:regs}), so $\E e^{\rho\abs{\tilde Z}}<\infty$ for every $\rho>0$, and $\tilde\psi(\cdot\,;\alpha)$ extends to an entire function, jointly continuous in $(z,\alpha)$. Hence there is $\rho\in(0,1]$ such that $\abs{\tilde\psi(z;\alpha)-1}\le\frac12$ for $\abs z\le\rho$ and $\alpha\in J$. On that disk $\ell=\log\tilde\psi$ is holomorphic with $\abs\ell\le\log2<1$, and its Taylor series at $0$ is $-z^2/2+\kappa_4z^4/24+\dots$, the cumulant expansion of $\tilde Z$, whose odd cumulants vanish and whose variance is $1$. The Cauchy estimates give $C_1,C_2$ with
+  \[
+    \Big|\ell(u)+\frac{u^2}2-\frac{\kappa_4u^4}{24}\Big|\le C_1u^6,\qquad\Big|\ell(u)+\frac{u^2}2\Big|\le C_2u^4\qquad(0\le u\le\rho/2).
+  \]
+  Let $u_*=\min\{\rho/2,(4C_2)^{-1/2}\}$. Moreover $\lambda_*=\sup\{\abs{\tilde\psi(u;\alpha)}:\alpha\in J,\ u\ge u_*\}<1$, because $\abs{\tilde\psi(u)}<1$ for $u\ne0$, as $\tilde Z$ has a density, $\tilde\psi$ is continuous in $(u,\alpha)$, and $\abs{\tilde\psi(u)}\le Cu^{-2}$ by \cref{lem:regs}.
+
+  By \eqref{eq:Nsfourier} and $\int_0^\infty e^{-t^2/2}\dd t=\sqrt{\pi/2}$,
+  \[
+    \tilde N(d_n,\alpha)-\tilde g(\alpha)=\frac1{\pi f_{\tilde Z}(0)}\int_0^\infty\Big(\tilde\psi\big(t/\sqrt n\big)^n-e^{-t^2/2}\Big)\dd t.
+  \]
+  For $0\le t\le u_*\sqrt n$ let $A_t=-t^2/2$ and $B_t=n\ell(t/\sqrt n)$, so that $\tilde\psi(t/\sqrt n)^n=e^{B_t}$. Then $B_t-A_t=\kappa_4t^4/(24n)+R_t$ with $\abs{R_t}\le C_1t^6/n^2$, and $\abs{B_t-A_t}\le C_2t^4/n\le C_2u_*^2t^2\le t^2/4$. Since $\abs{e^x-1-x}\le\frac12x^2e^{\abs x}$,
+  \[
+    \Big|n\big(e^{B_t}-e^{A_t}\big)-\frac{\kappa_4t^4}{24}e^{-t^2/2}\Big|\le\frac{C_1t^6}ne^{-t^2/2}+\frac{C_2^2t^8}{2n}e^{-t^2/4}.
+  \]
+  For $t>u_*\sqrt n$, $\abs{\tilde\psi(t/\sqrt n)}^n\le\lambda_*^{n-2}\tilde\psi(t/\sqrt n)^2$, and $\int_0^\infty\tilde\psi(t/\sqrt n)^2\dd t=\sqrt n\int_0^\infty\tilde\psi^2\le C\sqrt n$ by \cref{lem:regs}. As $\int_0^\infty t^4e^{-t^2/2}\dd t=3\sqrt{\pi/2}$, the main term contributes $\frac{\kappa_4}{8}\sqrt{\pi/2}\,/(\pi f_{\tilde Z}(0))=\tilde g\kappa_4/8$ to $n(\tilde N(d_n,\alpha)-\tilde g(\alpha))$, up to the exponentially small integral of $\frac{\kappa_4t^4}{24}e^{-t^2/2}$ over $t>u_*\sqrt n$; the other terms contribute $O(1/n)$, and the range $t>u_*\sqrt n$ contributes at most $n(C\sqrt n\lambda_*^{n-2}+\int_{u_*\sqrt n}^\infty e^{-t^2/2}\dd t)/(\pi f_{\tilde Z}(0))$, which is exponentially small. Finally $f_{\tilde Z}(0)$ is bounded below on $J$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:sections-rate}
+  Let
+  \[
+    L_s=\frac{\tilde g(\alpha_0)\abs{\kappa_4(\alpha_0)}}{8\abs{\Delta'(p_0)}},\qquad\alpha_0=\frac1{p_0}.
+  \]
+  In ball arithmetic, $\kappa_4(\alpha_0)=\numSecRateGamma\ldots<0$, $\Delta'(p_0)=\numSecRateDp\ldots<0$ and $L_s=\numSecRateL\ldots$. For every $\varepsilon\in(0,L_s)$ there is $N$ such that for all $n\ge N$:
+  \begin{enumerate}[label=(\roman*)]
+    \item at $p=p_0-(L_s+\varepsilon)/n$ the diagonal section of $B_p^n$, by $d_n^\perp$, has larger volume than Ball's section;
+    \item for every $p\in[p_0-(L_s-\varepsilon)/n,p_0]$ it has smaller volume than Ball's section.
+  \end{enumerate}
+  Consequently, the largest $p_\times(n)<p_0$ at which the two sections have the same volume satisfies $n(p_0-p_\times(n))\to L_s$; moreover $\limsup_{n\to\infty}n(p_0-p'(n))\le L_s$ for the thresholds $p'(n)$ of \cref{rem:sections-threshold}, and if \cref{conj:sec} holds for all large $n$, then $n(p_0-p'(n))\to L_s$.
+\end{proposition}
+
+\begin{proof}
+  Let $J=[\frac1{27},\frac1{26}]$, which contains $\alpha_0$, and let $0\le\tau\le2L_s$ and $p=p_0-\tau/n\in[26,27]$, which holds for large $n$. By \cref{lem:secdiag} and the smoothness of $\tilde g$, $\kappa_4$ and $\Delta$,
+  \begin{align*}
+    \tilde N(d_n,\tfrac1p)-2^{1/2-1/p}&=\Delta(p)+\frac{\tilde g(\frac1p)\kappa_4(\frac1p)}{8n}+O\Big(\frac1{n^2}\Big)=\frac{\abs{\Delta'(p_0)}\tau-\tilde g(\alpha_0)\abs{\kappa_4(\alpha_0)}/8}n+O\Big(\frac1{n^2}\Big)\\
+    &=\frac{\abs{\Delta'(p_0)}(\tau-L_s)}n+O\Big(\frac1{n^2}\Big),
+  \end{align*}
+  uniformly in $\tau$, because $\Delta(p_0)=0$, $\Delta'(p_0)<0$ and $\kappa_4(\alpha_0)<0$. This is positive for $\tau=L_s+\varepsilon$ and negative for $0\le\tau\le L_s-\varepsilon$ once $n$ is large, which proves (i) and (ii). By continuity in $p$, (i) and (ii) give a zero of the difference of the two volumes in $(p_0-(L_s+\varepsilon)/n,p_0-(L_s-\varepsilon)/n)$ and none in $[p_0-(L_s-\varepsilon)/n,p_0)$, so that $p_\times(n)$ exists and $\abs{n(p_0-p_\times(n))-L_s}<\varepsilon$ for large $n$. By (i), Ball's hyperplane is not maximal at $p_0-(L_s+\varepsilon)/n$, so $p'(n)>p_0-(L_s+\varepsilon)/n$ for large $n$. If \cref{conj:sec} holds in dimension $n$, the diagonal section is maximal, hence at least as large as Ball's, for $2<p\le p'(n)$; since $p'(n)\le p_0$, (ii) then gives $p'(n)<p_0-(L_s-\varepsilon)/n$.
+\end{proof}
+
+By \cref{thm:secthree,thm:secfour,thm:secall}, for every $n\ge3$ the two sections have the same volume at exactly one exponent in $(2,26.3]$, which is $p'(n)$; so $p_\times(n)$ exists for every $n\ge3$ and $p'(n)=p_\times(n)$, so that $n(p_0-p'(n))\to L_s$. In floating point, which is not used in any proof, the crossings $p_\times(n)$ give $n(p_0-p_\times(n))$ about $64$ for $n=3$ and $183$ for $n=100$ (\cref{sec:secthree}), increasing toward $L_s=195.0\ldots$; these approximate crossings, for eleven values of $n$ from $3$ to $100$, are listed in \file{results/explore_secn.txt}. For projections, the corresponding constant is $L=0.457\ldots$ in the variable $q$ (\cref{thm:threshold}(iii)), where the threshold is approached from above rather than from below.

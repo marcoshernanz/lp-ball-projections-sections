@@ -1,0 +1,187 @@
+\section{Dimension five}
+\label{sec:five}
+
+In this section we prove \cref{thm:five}. Throughout, $n=5$,
+\[
+  \begin{gathered}
+    d=\frac{(1,1,1,1,1)}{\sqrt5},\qquad e_{12}=\frac{e_1+e_2}{\sqrt2},\\
+    \mathcal D(q)=N_q(d)-2^{1/2-1/q},\qquad T_5(q)=\min\big\{2^{1/2-1/q},N_q(d)\big\},
+  \end{gathered}
+\]
+and $T_5$ is nondecreasing in $q$. The structure is that of \cref{sec:four}, with one change: as $q$ approaches $1.9$ the margins outside the neighborhood of $d$ become so small that a cover of the four-dimensional fundamental domain by simplices is too expensive, and above $q_1=\frac{820}{512}=1.6015625$ we replace the cover by an argument in the style of \cref{sec:large}, carried out at finitely many exponents.
+
+\begin{proposition}
+  \label{prop:five-min}
+  For every $q\in[1.336,1.9]$ and every unit vector $a\in\R^5$, $N_q(a)\ge T_5(q)$.
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:five-cross}
+  The function $\mathcal D$ is positive on $[1,1.455041]$, negative on $[1.455042,2)$, and strictly decreasing on $[1.455041,1.455042]$. Moreover, $\mathcal D(1.455041143)>0>\mathcal D(1.455041144)$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:five}]
+  As in the proof of \cref{thm:four}: by \cref{thm:threshold}(i), the projection onto $e_{12}^\perp$ has minimal volume for $1\le q\le4/3+1/250$, and $4/3+1/250>1.336$; by \cref{thm:near2}(ii), the projection onto $d^\perp$ has minimal volume for $1.9\le q<2$. The zero $q_*$ of $\mathcal D$ satisfies $1.455041143<q_*<1.455041144$, and $q_0(5)=q_*$.
+\end{proof}
+
+We cover the fundamental domain
+\[
+  \Sigma_5=\big\{a\in S^4:a_1\ge a_2\ge\dots\ge a_5\ge0\big\},
+\]
+the spherical simplex with vertices $e_1$, $e_{12}$, $d_3=(1,1,1,0,0)/\sqrt3$, $d_4=(1,1,1,1,0)/2$ and $d$, as follows. For an interval of exponents $Q=[\frac k{512},\frac{k+1}{512}]$, $684\le k\le972$:
+\begin{itemize}
+  \item the zone $a_2\ge a_*(Q)$ near $e_{12}$ is treated as in \cref{sec:large-far} (\cref{sec:five-ext});
+  \item the cap $\angle(a,d)\le s_0(Q)$ is treated by a fourth-order expansion at $d$, as in \cref{sec:four-ball} (\cref{sec:five-ball});
+  \item for $k<820$ the rest is covered by spherical $4$-simplices, as in \cref{sec:four-tet} (\cref{sec:five-simp});
+  \item for $k\ge820$ the vectors with $a_1>\hat a(Q)$ are treated with \cref{lem:H} in a form adapted to a fixed dimension, and those with $a_1\le\hat a(Q)$ with Haagerup's bound, which gives a quadratic lower bound around $d$ (\cref{sec:five-route}).
+\end{itemize}
+
+\subsection{The zone near \texorpdfstring{$e_{12}$}{e12}}
+\label{sec:five-ext}
+
+Let $Q=[q_-,q_+]$, let $N^+$ be an upper bound for $N_{q_+}(d)$, computed with \texttt{n5p}, the five-dimensional version of \texttt{n3p} (as in \cref{sec:four-cross}), and let $\kappa=\min\{1,N^+/2^{1/2-1/q_-}\}$. We certify
+\begin{equation}
+  \E\abs{S_q(a)}\ge\kappa\,c_2(q)\qquad\text{for all }q\in Q\text{ and }a\in\Sigma_5\text{ with }a_2\ge a_*,
+  \label{eq:ext5}
+\end{equation}
+which implies $N_q(a)\ge T_5(q)$ on the same set, as in \cref{sec:three-ext}. In dimension five the remaining coordinates $(a_3,a_4,a_5)$ no longer reduce to one angle, and we use the version of the argument of \cref{sec:large-far}, which bounds $\E\abs{a_3X_3+a_4X_4+a_5X_5}$ from below by \cref{thm:khinchin} and is valid in every dimension.
+
+\emph{Computation.} We cover $[1.336,1.9]$ by the \numFiveExtQ{} intervals $Q=[\frac k{512},\frac{k+1}{512}]$, $684\le k\le972$, and for each $Q$ we take the smallest $a_*$ in the list $0.62,0.64,0.66,0.67,0.68,\dots$ for which \eqref{eq:ext5} is certified with $16$ or $64$ angles; \numFiveExtBoxes{} boxes are examined in total. The values of $a_*$ are not monotone in $q$: $a_*=0.62$ on all the intervals up to $q=\numFiveAstarLow$, and the largest value needed is $a_*=\numFiveAstarMax$.
+
+\subsection{The neighborhood of the diagonal}
+\label{sec:five-ball}
+
+With $\psi$ and $M$ as in \cref{sec:three-ball}, now with five coordinates, let
+\begin{gather*}
+  I_0=\int_0^\infty\big(1-\psi^5\big)\frac{\dd w}{w^2},\qquad I_1=\int_0^\infty\big(\psi''\psi^4-\psi'^2\psi^3\big)\dd w,\\
+  I_3=\int_0^\infty w\big(\psi'''\psi^4-3\psi''\psi'\psi^3+2\psi'^3\psi^2\big)\dd w,\qquad
+  \lambda=-\frac{2\sqrt5}\pi I_1-\frac2{\pi\sqrt5}I_0,\qquad K_3=-\frac{10}\pi I_3.
+\end{gather*}
+
+\begin{lemma}
+  \label{lem:dball5}
+  Let $0<s_0<0.4$, so that the unit vectors $a\in\R^5$ with $\angle(a,d)\le s_0$ have positive coordinates, and let $C_4$ be such that $\abs{\mathrm D^4M(a)[v,v,v,v]}\le C_4$ for all such $a$ and all unit vectors $v\in\R^5$. Then for every unit vector $a$ with $s=\angle(a,d)\le s_0$,
+  \[
+    M(a)-M(d)\ge s^2\,G(s_0),\qquad G(s_0)=\frac\lambda2-\frac{\abs{K_3}\,s_0}{4\sqrt5}-\frac{(C_4-\E\abs Z/\sqrt5)_+\,s_0^2}{24}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  As in the proof of \cref{lem:dball4}, now with the substitution $t=\sqrt5\,w$, which gives $M(d)=\frac2{\pi\sqrt5}I_0$, $\mathrm D^2M(d)[u,u]=-\frac{2\sqrt5}\pi I_1$ and $\mathrm D^3M(d)[u,u,u]=K_3\sum_iu_i^3$ for unit vectors $u\perp d$. Under the constraints $\sum_iu_i=0$, $\sum_iu_i^2=1$, the maximum of $\abs{\sum_iu_i^3}$ is $3/\sqrt{20}$, attained at the permutations of $\pm(4,-1,-1,-1,-1)/\sqrt{20}$: at a critical point the coordinates take at most two values, and if $k$ of them are equal the sum of cubes is $\pm(5-2k)/\sqrt{5k(5-k)}$. Finally, $M(a)\ge\E\abs Z\max_k\abs{a_k}\ge\E\abs Z/\sqrt5$.
+\end{proof}
+
+If $\angle(a,d)\le s_0$, then $a=\cos s\,d+\sin s\,u$ with $s\le s_0$ and $u\perp d$ a unit vector whose $i$-th smallest coordinate is at least $-((5-i)/(5i))^{1/2}$; since the largest coordinate of $a$ is at least $1/\sqrt5$, the coordinates of $a$ in increasing order are at least $\bar a_i=(\cos s_0-\sin s_0\,((5-i)/i)^{1/2})/\sqrt5$, $i\le4$, and $\bar a_5=1/\sqrt5$. As $M$ is symmetric, we may assume that the coordinates of $a$ are in increasing order. With nonincreasing majorants $\bar P_j\ge\abs{\psi^{(j)}}$ and $J_\beta=\int_0^\infty t^2\prod_k\bar P_{\beta_k}(\bar a_kt)\dd t$,
+\[
+  \abs{\mathrm D^4M(a)[v,v,v,v]}\le\frac2\pi\sum_\beta\frac{4!}{\beta!}\abs{v^\beta}J_\beta,
+\]
+the sum over the $70$ multi-indices $\beta\in\N^5$ with $\abs\beta=4$. The bound $(\sum_k\abs{v_k})^4\max_\beta J_\beta$ used in \cref{sec:four-ball} is too crude here: near $q=1.9$ the largest $J_\beta$, for $\beta=4e_k$ and $\beta=3e_k+e_l$, are several times the others, while their coefficients carry a small part of $(\sum_k\abs{v_k})^4\le25$. We group the multi-indices by type $T\in\{4,31,22,211,1111\}$ (the decreasing rearrangement of $\beta$) and let $J_T$ be the largest $J_\beta$ of type $T$. With $x_k=\abs{v_k}$, $y=(\sum_kx_k^4)^{1/2}\in[5^{-1/2},1]$ and the monomial symmetric functions $m_T$, the sum is at most $\sum_Tc_TJ_Tm_T(x)$, $c_T=1,4,6,12,24$, where
+\[
+  m_4=y^2,\quad m_{31}\le\sqrt5\,y-y^2,\quad m_{22}=\tfrac12(1-y^2),\quad m_{211}\le\tfrac32(1-y^2),\quad m_{1111}\le\tfrac15,
+\]
+by $\sum_kx_k^3\le y$, $\sum_kx_k\le\sqrt5$, the bound $e_2(z)\le\frac32\abs z^2$ for $z\in\R^4$, and Maclaurin's inequality. For any $\bar J\ge0$, writing $J_T\le\bar J+(J_T-\bar J)_+$ and using $\sum_Tc_Tm_T=(\sum_kx_k)^4\le25$, we obtain a quadratic polynomial in $y$, whose maximum over $[5^{-1/2},1]$ gives $\frac\pi2C_4$; we take the best of the choices $\bar J\in\{0\}\cup\{J_T\}$.
+
+\emph{Computation.} We cover $\alpha\in[\frac{269}{512},\frac{364}{512}]$, that is $q\in[\frac{512}{364},\frac{512}{269}]\supset[1.4066,1.9033]$, by \numFiveBallQ{} intervals of length $\frac1{512}$, and proceed as in \cref{sec:four-ball}, with $s_0\in\{0.22,0.21,\dots,0.04\}$, the tails decaying like $w^{-(5p-3)}$, and, on $[0,\frac18]$, $(1-\psi^5)/w^2$ written as a polynomial in $w^2$ and $(1-\psi)/w^2$, nondecreasing in $1-\psi$. The Riemann sums for the $J_\beta$ have fewer than $\numFiveCfourTerms$ terms. The radii obtained are $s_0\in[\numFiveSzeroMin,\numFiveSzeroMax]$; near $q_0(5)$, $s_0=\numFiveSzeroCross$, and $s_0\ge\numFiveSzeroHigh$ for $q\ge q_1$. On the whole range $\lambda>0$, so $d$ is a strict local minimum of $N_q$ on the sphere.
+
+\subsection{Simplices, \texorpdfstring{$q\le q_1$}{q <= q1}}
+\label{sec:five-simp}
+
+For $684\le k<820$ we proceed exactly as in the proof of \cref{prop:four-min}, with spherical $4$-simplices (the intersections of $S^4$ with the cones spanned by five vectors) in place of tetrahedra, starting from $\Sigma_5$, with \texttt{n5p} in place of \texttt{n4p}, and with the bound of \cref{lem:vertex} for the five vertices, with $\mu$ uniform or an optimal strategy of the $5\times5$ matrix game. A simplex is discarded if its vertices satisfy $a_2\ge a_*$ or lie within angle $s_0$ of $d$; otherwise it is accepted on $[q',q'']$ if $\sigma_-\ge T^+(q'')$, and else either $[q',q'']$ is halved or the simplex is split at the normalized midpoint of its longest edge, up to $48$ times, so that every point of $\Sigma_5$ lies within angle $48\cdot\sqrt5\cdot7\cdot10^{-16}<7.6\cdot10^{-14}$ of a simplex that is discarded or accepted (as in \cref{sec:four-tet}, with $\sum_ix_i\le\sqrt5$). In total \numFiveSimps{} simplices are accepted, at most \numFiveSimpsMax{} for one interval $Q$, with \numFiveGrads{} gradient evaluations; the intervals of exponents are halved \numFiveQsplit{} times, and the smallest margin of an accepted simplex is \numFiveSimpWorst{}. As in dimension four, every $a\in\Sigma_5$ with $q\in Q$ is covered by one of the three cases, which proves \cref{prop:five-min} for $q\le q_1$.
+
+\subsection{Above \texorpdfstring{$q_1$}{q1}: a fixed-dimension form of Region II and Haagerup's bound}
+\label{sec:five-route}
+
+The fixed dimension enters \cref{lem:H} through the following observation: the weights $a_j^2/\sigma^2$, $j\ge2$, sum to $1$ over at most $n-1$ coordinates, so they cannot all sit on small values of $a_j$.
+
+\begin{lemma}
+  \label{lem:H-fixed}
+  Let $n\ge3$, let $a\in\R^n$ be a unit vector with $a_1\ge a_2\ge\dots\ge a_n\ge0$ and $a_1<1$, let $\sigma^2=1-a_1^2$, $\tau\in\R$ and $\mu\ge0$. If
+  \[
+    \mathcal H_q(a_1,b)\ge\tau+\mu\Big(1-\frac{\sigma^2}{(n-1)b^2}\Big)\qquad\text{for all }b\in(0,a_2],
+  \]
+  then $\E\abs S\ge\tau$.
+\end{lemma}
+
+\begin{proof}
+  Let $m\le n-1$ be the number of $j\ge2$ with $a_j>0$. By \cref{lem:H}, applied to the nonzero coordinates, and since $\sum_{j\ge2}a_j^2=\sigma^2$,
+  \[
+    \E\abs S\ge\sum_{j\ge2,\,a_j>0}\frac{a_j^2}{\sigma^2}\Big(\tau+\mu-\frac{\mu\sigma^2}{(n-1)a_j^2}\Big)=\tau+\mu\Big(1-\frac m{n-1}\Big)\ge\tau.\qedhere
+  \]
+\end{proof}
+
+For the vectors with all coordinates at most $\hat a$ we use Haagerup's bound in the form of \cref{sec:large}: $F=F_q$, $\Phi(x)=\E\abs{\sum_j\sqrt{x_j}X_j}$ for $x\in\Delta_5$, $\ell_5(s)=F(5)+F'(5)(s-5)$, and $\Phi(x_d)=F(5)+\delta_5$ by \cref{lem:refined}. Unlike in large dimensions, $\delta_5$ is not small: $\Gamma(\frac1q)\delta_5$ is about $10^{-4}$ at $q=1.6$ (it decreases to about $5\cdot10^{-6}$ at $q=1.75$), which near $q=1.6$ is comparable to the gain from the quadratic term below. We therefore compare with $N_q(d)$ directly, using its enclosure.
+
+\begin{lemma}
+  \label{lem:five-route}
+  Let $1<q<2$, $0<\hat a<1$ and $c>0$, and suppose that $F'(5)<0$ and
+  \begin{equation}
+    F(s)-\ell_5(s)\ge\frac c2\cdot\frac{(s-5)^2}{25s}\qquad\text{for all }s\ge\hat a^{-2}.
+    \label{eq:five-E}
+  \end{equation}
+  Let $a\in\R^5$ be a unit vector with nonnegative coordinates and $\max_ja_j\le\hat a$, and let $r=\abs{a-d}$. Then
+  \[
+    \E\abs{S_q(a)}\ge F(5)+\min\Big\{\frac c2\,h(r),\ \abs{F'(5)}\Big\},\qquad h(r)=\max\Big\{\frac45r^2-\frac4{\sqrt5}r^3,\ \frac{r^2}5\Big\}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $x=(a_1^2,\dots,a_5^2)$, $k$ the number of its nonzero coordinates and $s_j=1/x_j\ge\hat a^{-2}$ for $x_j>0$. As in the proof of \cref{prop:large-min}, \cref{lem:refined} gives
+  \[
+    \Phi(x)\ge F(5)+\abs{F'(5)}(5-k)+\mathcal G(x),\qquad\mathcal G(x)=\sum_{x_j>0}x_j(F-\ell_5)(s_j)\ge0,
+  \]
+  where we dropped the last term of \eqref{eq:large-key}, which is nonnegative. If $k<5$, this is at least $F(5)+\abs{F'(5)}$. If $k=5$, then by \eqref{eq:five-E} and the identity $x_j(s_j-5)^2/(25s_j)=(x_j-\frac15)^2$, $\mathcal G(x)\ge\frac c2\abs{x-x_d}^2$. Write $a_j=\frac1{\sqrt5}+e_j$, so that $\abs e=r$, $e_j\ge-\frac1{\sqrt5}$ and $\abs{x-x_d}^2=\sum_je_j^2(\frac2{\sqrt5}+e_j)^2$. Since $\frac2{\sqrt5}+e_j\ge\abs{\frac2{\sqrt5}-\abs{e_j}}$ and $\frac2{\sqrt5}+e_j\ge\frac1{\sqrt5}$,
+  \[
+    \abs{x-x_d}^2\ge\sum_j\Big(\frac45e_j^2-\frac4{\sqrt5}\abs{e_j}^3\Big)\ge\frac45r^2-\frac4{\sqrt5}r^3\qquad\text{and}\qquad\abs{x-x_d}^2\ge\frac{r^2}5,
+  \]
+  using $\sum_j\abs{e_j}^3\le r\sum_je_j^2$.
+\end{proof}
+
+The function $h$ is nondecreasing on $[0,0.29]$, and $h\ge0.29^2/5$ beyond; so if $\angle(a,d)\ge s_0$, then $r\ge r_0=2\sin\frac{s_0}2$ and $h(r)\ge w_0=\min\{\frac45r_0^2-\frac4{\sqrt5}r_0^3,\,0.29^2/5\}$ when $r_0\le0.29$.
+
+\emph{Certification of \eqref{eq:five-E} at an exponent $q$.} We use four facts.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Near $s=5$.} By \cref{lem:Fder}, whose proof applies for $s\ge4$ (see \cref{sec:large-comp}), and the substitution $v\mapsto v/\sqrt{m_2}$,
+  \begin{gather*}
+    \frac{\pi\sqrt s}2F''(s)=\int_0^\infty\abs\varphi^{s-2}\Big(\frac{\mathcal N_1}{4s}-\mathcal N_2^2\Big)\frac{\dd v}{v^2},\\
+    \mathcal N_1=v\big(\varphi\varphi'-v\varphi\varphi''+v\varphi'^2\big),\qquad\mathcal N_2=\varphi\log\abs\varphi-\frac{v\varphi'}2.
+  \end{gather*}
+  We bound the integral from below for all $s$ in each of the $16$ intervals of length $\frac1{16}$ that cover $[4.5,5.5]$ at once, carrying the dependence on $s$ in ball arithmetic. On $[0,\frac1{64}]$ we use $\abs\varphi\le1$, $\abs{\mathcal N_1}\le(m_2^2+\frac13m_4)v^4$, which follows from $\abs{\varphi'}\le m_2v$, $\abs{\varphi''}\le m_2$ and $\abs{\varphi'''}\le m_4v$, and $\abs{\mathcal N_2}\le(\frac1{24}m_4+\frac14m_2^2)v^4$, which follows from $\mathcal N_2=\big((1-u)\log(1-\nobreak u)+u\big)+\frac12\E f(vX)$ with $u=1-\varphi\in[0,\frac12m_2v^2]$, $f(t)=t\sin t-2(1-\cos t)$, $\abs{f(t)}\le t^4/12$ and $0\le(1-u)\log(1-\nobreak u)+u\le u^2$. On $[\frac1{64},60]$ we use cells of width $2^{-10}$ up to $4$ and $10\cdot2^{-10}$ beyond, the enclosures of $\varphi,\dots,\varphi'''$ of \cref{sec:phi}, and the mean value theorem for $\mathcal N_1/v$ and $\mathcal N_2$ on cells where $\varphi$ has a constant sign (crude bounds on the others); beyond $60$ we use $\abs{\varphi^{(k)}(v)}\le D_k/v$ from \cref{lem:decay}. If $F''\ge f_i>0$ on the $i$-th interval, then $F$ is convex on $[4.5,5.5]$ and, by Taylor's formula at $5$, \eqref{eq:five-E} holds on $[4.5,5.5]$ as soon as $c\le25\,s\,F''(\xi)$ for all $s$ there and $\xi$ between $5$ and $s$, which we check with the $f_i$.
+  \item \emph{Slopes.} By convexity, $\sigma_-=32(F(5)-F(5-\frac1{32}))\le F'(5)\le32(F(5+\frac1{32})-F(5))=\sigma_+$, and we require $\sigma_+<0$. Then $\ell_5(s)\le F(5)+\sigma_\pm(s-5)$, with $\sigma_-$ for $s<5$ and $\sigma_+$ for $s>5$.
+  \item \emph{Far from $5$.} On $[\hat a^{-2},4.5]$ and $[5.5,24]$, \eqref{eq:five-E} follows from $D(s)=J_q(s)-R(s)\ge0$, where $J_q(s)=\frac\pi2\sqrt sF(s)$ and $R(s)=\frac\pi2\sqrt s\big(F(5)+\sigma_\pm(s-5)+\frac c{50}(s-10+\frac{25}s)\big)$. Since $J_q$ is concave, $D\ge\min\{D(s_i),D(s_{i+1})\}-\frac18(s_{i+1}-s_i)^2\sup\abs{R''}$ on each interval $[s_i,s_{i+1}]$ of a grid; $\abs{R''}$ is bounded by a sum of terms that decrease in $s$, evaluated at $s_i$. The grid starts from intervals of length $\frac14$ on $[s_\flat,4.5]$, where $s_\flat$ is $\hat a^{-2}$ rounded down to a multiple of $\frac1{64}$, and of length $\frac12$ on $[5.5,24]$, and an interval is halved, down to the length $\frac1{64}$, where this bound is not enough. The values $J_q(s_i)$ are computed as in \cref{sec:rI}.
+  \item \emph{Tail.} By \cref{prop:large-F}(a), $F$ is convex on $[20,\infty)$; since it is bounded and tends to $g=(2m_2/\pi)^{1/2}$, $F\ge g$ there. So for $s\ge24$,
+  \[
+    F(s)-\ell_5(s)-\frac c{50}\frac{(s-5)^2}s\ge g-F(5)+(\abs{\sigma_+}-\frac c{50})(s-5)+\frac c{50}(5-\frac{25}s),
+  \]
+  which is nondecreasing in $s$ if $\abs{\sigma_+}\ge\frac c{50}$, and we check that it is nonnegative at $s=24$.
+\end{enumerate}
+We take for $c$ the largest value, found by bisection, for which (a)--(d) hold. Then \cref{lem:five-route} gives, for every $a\in\Sigma_5$ with $a_1\le\hat a$ and $\angle(a,d)\ge s_0$,
+\[
+  N_q(a)\ge N_{\mathrm{allow}}(q):=\Gamma(\tfrac1q)\Big(F(5)+\min\Big\{\frac c2w_0,\abs{\sigma_+}\Big\}\Big),
+\]
+with the lower end of the enclosure. This is done by the program \texttt{route5}.
+
+\begin{proof}[Proof of \cref{prop:five-min} for $q\ge q_1$]
+  Let $Q=[q_-,q_+]$, $820\le k\le972$, with $a_*$ and $N^+$ as in \cref{sec:five-ext}.
+
+  \emph{The zone $a_1>\hat a$, $a_2<a_*$.} With $\tau\ge\min\{2^{1/2-1/q_+},N^+\}/\Gamma(1/q_-)$, the inequality $\E\abs{S_{q_-}(a)}\ge\tau$ implies $N_q(a)\ge T_5(q)$ for $q\in Q$, as in \cref{sec:large-far}. If $a_1\ge A_0=\tau/m_1(q_-)$ it holds by \cref{lem:H}; otherwise we certify the hypothesis of \cref{lem:H-fixed} with $n=5$ on cells of $(a_1,b)\in(\hat a,A_0]\times(0,\min\{a_*,\sigma\}]$, as in \cref{sec:rII}, with the right-hand side evaluated at the corner of the cell where it is largest. For each $Q$ we take a value $\hat a$ from the list $0.62,0.63,\dots,0.76,0.78,0.80$ for which this succeeds with one of $\mu\in\{0.001,0.002,0.0005\}$, searching down the list from the value used for the previous $Q$ (so $\hat a$ is not always the smallest value that would succeed). The result is $\hat a=\numFiveAhatLow$ up to $q=\numFiveAhatLowQ$ and at most $\numFiveAhatMax$ on the whole range. The term with $\mu$ is essential: with $\mu=0$ the criterion fails for small $b$, where $\mathcal H_q(a_1,b)$ approaches the value for a Gaussian remainder, already at $q=q_1$ and for every $\hat a\le0.65$; in dimension five the remainder $\sum_{j\ge2}a_jX_j$ has at most four terms and cannot be close to Gaussian.
+
+  \emph{The zone $a_1\le\hat a$, $\angle(a,d)\ge s_0$.} We choose exponents $q_1=p_0<p_1<\dots<p_m$, with $p_{m-1}<1.9<p_m=\numFiveRouteEnd$, and, for each $i<m$, apply the certification above at $p_i$, with $\hat a$ the largest of the values of the intervals $Q$ that meet $[p_i,p_{i+1}]$, and $s_0$ the smallest radius of \cref{sec:five-ball} on the $\alpha$-intervals that meet $[1/p_{i+1},1/p_i]$. The next exponent $p_{i+1}$, a multiple of $2^{-16}$ within the interval $Q$ of $p_i$ or the next one, is chosen so that $N^+_{p_{i+1}}\le N_{\mathrm{allow}}(p_i)$, where $N^+_{p}$ is the upper end of the enclosure of $N_p(d)$ computed with \texttt{n5p}. Then for $q\in[p_i,p_{i+1}]$ and such $a$, by \cref{lem:bn},
+  \[
+    N_q(a)\ge N_{p_i}(a)\ge N_{\mathrm{allow}}(p_i)\ge N_{p_{i+1}}(d)\ge T_5(p_{i+1})\ge T_5(q).
+  \]
+  The route has $m=\numFiveRouteN$ steps, computed in \numFiveRouteParts{} independent chains, each starting where the previous one ends; the smallest value of $N_{\mathrm{allow}}(p_i)-N^+_{p_{i+1}}$ is \numFiveRouteWorst{}, and the constants $c$ lie in $[\numFiveRouteCmin,\numFiveRouteCmax]$.
+
+  Every $a\in\Sigma_5$ falls into one of the four zones ($a_2\ge a_*$; $\angle(a,d)\le s_0$; $a_1>\hat a$ and $a_2<a_*$; $a_1\le\hat a$ and $\angle(a,d)\ge s_0$), so $N_q(a)\ge T_5(q)$ for $q\in[q_1,1.9]$. (Step (d) uses \cref{prop:large-F}(a), which is proved for $q\le1.9$; this is why the route stops at the first exponent above $1.9$: the certification is applied only at $p_0,\dots,p_{m-1}$, which are at most $1.9$, and the intervals $[p_i,p_{i+1}]$ cover $[q_1,1.9]$, since $p_m>1.9$.)
+\end{proof}
+
+The margins of the last zone are small everywhere; the smallest one, \numFiveRouteWorst{}, occurs near $q=1.9$. At $q=q_1$ the quadratic gain $\frac c2w_0\Gamma(\frac1q)$ is only about $1.5$ times $\Gamma(\frac1q)\delta_5$, and lowering $q_1$ would require a larger cap or a larger $c$. Below $q_1$ the simplices are cheap, and above it they become expensive quickly, so the split is a matter of efficiency only.
+
+\subsection{The crossing}
+\label{sec:five-cross}
+
+\begin{proof}[Proof of \cref{prop:five-cross}]
+  For $1\le q\le1.32$, $N_q(d)\ge N_1(d)=\E\abs{\varepsilon_1+\dots+\varepsilon_5}/\sqrt5=\frac{15}{8\sqrt5}>0.8385$, while $2^{1/2-1/q}\le2^{1/2-1/1.32}<0.8366$. For $1.6\le q<2$, $\mathcal D(q)<0$ by \cref{thm:threshold}(ii). As in the proof of \cref{prop:four-cross}, we cover $[1.32,1.455041]$ by \numFiveChainPos{} intervals on which $\mathcal D>0$ and $[1.455042,1.6]$ by \numFiveChainNeg{} on which $\mathcal D<0$, enclosing $N_q(d)$ with \texttt{n5p}; the same enclosures give $\mathcal D(1.455041143)\in[{\numFiveHposLo},{\numFiveHposHi}]$ and $\mathcal D(1.455041144)\in[{\numFiveHnegLo},{\numFiveHnegHi}]$.
+
+  On $J=[1/1.455042,1/1.455041]$ we have $N_q(d)=\Gamma(\alpha)\sqrt{m_2}\,M(d)$ with $M(d)=\frac2{\pi\sqrt5}I_0$, and we enclose $I_0'=-5\int_0^\infty\psi^4\,\partial_\alpha\psi\,w^{-2}\dd w$ as in the proof of \cref{prop:four-cross}. The result is $I_0'\in[\numFiveIpLo,\numFiveIpHi]$ and $\mathrm d\mathcal D/\mathrm d\alpha\in[\numFiveHpLo,\numFiveHpHi]$ on $J$.
+\end{proof}
+
+The crossing moves down again, $q_0(5)<q_0(4)<q_0(3)$, consistent with $q_0(n)\to\frac43$; at $q_0(5)$ the function $\mathcal D$ has slope about $-\numFiveSlope$.

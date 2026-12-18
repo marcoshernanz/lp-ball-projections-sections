@@ -1,0 +1,181 @@
+\section{Maximal sections in dimension four}
+\label{sec:secfour}
+
+In this section we prove \cref{thm:secfour}. Throughout, $p>2$, $d=\frac12(e_1+e_2+e_3+e_4)$, $e_{12}=(e_1+e_2)/\sqrt2$, $F=\{a\in S^3:a_1\ge a_2\ge a_3\ge a_4\ge0\}$, and
+\[
+  V_p(a)=\vol_3\big(B_p^4\cap a^\perp\big)\quad(a\in S^3),\qquad\mathcal E(p)=V_p(d)-V_p(e_{12}).
+\]
+As in dimension three, $V_p(e_{12})=2^{1/2-1/p}\vol_3(B_p^3)$. A section is now a convex body of dimension three, and the planar formula of \cref{sec:secthree-planar} has no convenient analog. Instead we use the Fourier formula \eqref{eq:secvol}, which expresses $V_p$ as a one-dimensional integral of a product of four values of a characteristic function; the work goes into enclosing this function and its derivatives uniformly on intervals of exponents. The rest of the proof has the structure of \cref{sec:secthree}.
+
+\begin{proposition}
+  \label{prop:secfour-max}
+  Let $\frac52\le p\le26.3$. For every $a\in F\setminus\{d,e_{12}\}$, $V_p(a)<\max\{V_p(d),V_p(e_{12})\}$.
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:secfour-cross}
+  The function $\mathcal E$ is positive on $[\frac52,\numSecFourJlo]$ and negative on $[\numSecFourJhi,26.3]$, and it has exactly one zero $p_*$ in $[\numSecFourJlo,\numSecFourJhi]$, with $\mathcal E>0$ on $[\numSecFourJlo,p_*)$ and $\mathcal E<0$ on $(p_*,\numSecFourJhi]$. Moreover, $\numSecFourPflat<p_*<\numSecFourPsharp$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:secfour}]
+  We argue as in the proof of \cref{thm:secthree}. For $2<p\le\frac52$, by \cref{thm:near2}(ii), the maximal sections are exactly those by the hyperplanes $a^\perp$ with $a\in\{-1,1\}^4$, so $\mathcal E(p)>0$. For $p\ge26.3$ the section by $e_{12}^\perp$ is maximal by Theorem~1(A) of \citet{brazitikos2026dimension}, as $p_0<26.3$ (see the proof of \cref{thm:secthree}), and $\mathcal E(p)<0$: by the theorem of \citet{meyer1988sections}, $V_p(d)/\vol_3(B_p^3)$ is at most its limit $\vol_3(B_\infty^4\cap d^\perp)/\vol_3(B_\infty^3)=\frac43$ (the section of the cube $[-1,1]^4$ by $d^\perp$ has volume $16\cdot\frac23$, where $\frac23$ is the density at $0$ of $\frac12(U_1+\dots+U_4)$ for independent random variables $U_i$ uniform on $[-1,1]$), while $V_p(e_{12})/\vol_3(B_p^3)=2^{1/2-1/p}\ge2^{1/2-1/26.3}>\frac43+\numSecFourMP$. For $\frac52\le p\le26.3$, by symmetry and \cref{prop:secfour-max}, the maximal sections are exactly the images of the section by $d^\perp$ under permutations and changes of sign of the coordinates if $\mathcal E(p)>0$, those of the section by $e_{12}^\perp$ if $\mathcal E(p)<0$, and both if $\mathcal E(p)=0$. With \cref{prop:secfour-cross}, $\mathcal E$ has exactly one zero $p_*$ in $(2,\infty)$, $\mathcal E>0$ on $(2,p_*)$ and $\mathcal E<0$ on $(p_*,\infty)$, and $\numSecFourPflat<p_*<\numSecFourPsharp$. This is \cref{thm:secfour} with $p'(4)=p_*$, and the maximal sections for $p\le26.3$, including $p=p_*$, are those described above.
+\end{proof}
+
+Numerically, $d$ is a strict local maximum of $V_p$ on the sphere for every $p$ in $[\frac52,26.3]$, while $e_{12}$ is one only for $p$ larger than about $4.29$, and near $p'(4)$ both are, with almost equal values; so we treat neighborhoods of both points by a local argument, as in dimension three.
+
+\subsection{The volume of a section}
+\label{sec:secfour-fourier}
+
+Let $\phi_p$ be the characteristic function of the density $e^{-\abs z^p}/(2\Gamma(1+\frac1p))$,
+\[
+  \phi_p(v)=\frac1{\Gamma(1+\frac1p)}\int_0^\infty\cos(vx)\,e^{-x^p}\dd x,
+\]
+an even entire function of $v$. For $x=(b,c,e)\in\R^3$ let $f(x)=\sqrt{1+\abs x^2}$, $u(x)=(1,b,c,e)/f(x)$ and
+\[
+  I_p(x)=\int_0^\infty\phi_p(s)\,\phi_p(bs)\,\phi_p(cs)\,\phi_p(es)\dd s.
+\]
+The map $u$ is a diffeomorphism of $\R^3$ onto the open hemisphere $\{a_1>0\}$; it maps the simplex $\{1\ge b\ge c\ge e\ge0\}$ onto $F$, and the points $(1,1,1)$ and $(1,0,0)$ to $d$ and $e_{12}$.
+
+\begin{lemma}
+  \label{lem:secfour-fourier}
+  Let $p>2$.
+  \begin{enumerate}[label=(\roman*)]
+    \item $V_p(u(x))=\varkappa_p\,f(x)\,I_p(x)$ for $x\in\R^3$, where $\varkappa_p=2\Gamma(1+\frac1p)\vol_3(B_p^3)/\pi$.
+    \item The function $1/I_p$ is convex on $\R^3$.
+    \item Let $\alpha\in\N^3$. If $\abs\alpha\le1$, or if $\abs\alpha\le4$ and $b\ne0$, then
+    \[
+      \partial^\alpha I_p(x)=\int_0^\infty s^{\abs\alpha}\phi_p(s)\,\phi_p^{(\alpha_1)}(bs)\,\phi_p^{(\alpha_2)}(cs)\,\phi_p^{(\alpha_3)}(es)\dd s.
+    \]
+    In particular, $I_p$ is continuously differentiable on $\R^3$, and four times continuously differentiable where $b\ne0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) Let $a=u(x)$ and let $\xi$ be as in \cref{sec:first}, with $r=p$. By \eqref{eq:secvol}, $V_p(a)/\vol_3(B_p^3)=f_{\langle a,\xi\rangle}(0)/f_{\xi_1}(0)$, where $f_{\xi_1}(0)=1/(2\Gamma(1+\frac1p))$ and, by Fourier inversion, $f_{\langle a,\xi\rangle}(0)=\frac1\pi\int_0^\infty\prod_j\phi_p(a_jv)\dd v$; the integral converges absolutely by \cref{lem:secfour-env} below, as $a_1>0$. The substitution $v=f(x)s$ gives $f(x)I_p(x)/\pi$.
+
+  (ii) By Busemann's theorem \citep{busemann1949theorem}, $y\mapsto\abs y/\vol_3(B_p^4\cap y^\perp)$ is a norm on $\R^4$; by (i), at $y=(1,x)$ it equals $1/(\varkappa_pI_p(x))$. A norm is convex, and so is its restriction to the hyperplane $\{y_1=1\}$.
+
+  (iii) By \cref{lem:secfour-env}, $\abs{\phi_p^{(k)}(v)}\le C_k\min\{1,\abs v^{-p-1}\}$ for real $v$ and $k\le4$. For $\abs\alpha\le1$ the integrand is dominated, uniformly in $x$, by $C\min\{1,s^{-p-1}\}(1+s)$, and for $\abs\alpha\le4$ and $\abs b\ge b_0>0$ by $C(1+s)^4\min\{1,s^{-p-1}\}\min\{1,(b_0s)^{-p-1}\}$; both are integrable, as $p>2$. So we may differentiate under the integral sign.
+\end{proof}
+
+\subsection{Enclosures uniform in the exponent}
+\label{sec:secfour-tm}
+
+We work on intervals of exponents $P=[p_m-h,p_m+h]$ with rational endpoints and write $\varepsilon=p-p_m$. A \emph{Taylor model} of a function $g$ on $P$ consists of balls $a_0,\dots,a_4$ and a number $\varrho\ge0$ such that for every $p\in P$ there are $\tilde a_m\in a_m$ with
+\[
+  \Big|g(p)-\sum_{m\le4}\tilde a_m\varepsilon^m\Big|\le\varrho\abs\varepsilon^5.
+\]
+If $g$ is five times continuously differentiable, $a_m\ni g^{(m)}(p_m)/m!$ and $\varrho\ge\sup_P\abs{g^{(5)}}/5!$, this holds by Taylor's formula, with $\tilde a_m=g^{(m)}(p_m)/m!$, and then also $\abs{g'(p)-\sum_mm\tilde a_m\varepsilon^{m-1}}\le5\varrho\abs\varepsilon^4$. A Taylor model is evaluated on a subinterval of $P$ by Horner's rule in ball arithmetic. As in \cref{sec:secthree}, this avoids the large overestimation of plain interval arithmetic in $p$, and the cost is not much larger than that of a computation at the single exponent $p_m$.
+
+\paragraph{The characteristic function.} Let $N(p)=1/\Gamma(1+\frac1p)$, with the expansion $N(p)=\sum_iN_i\varepsilon^i$. We have $\partial_p^qe^{-x^p}=e^{-x^p}(\log x)^qB_q(x^p)$, where $B_0=1$ and $B_{q+1}(w)=w(B_q'(w)-B_q(w))$, so
+\begin{equation}
+  \frac1{m!}\,\partial_p^m\phi_p^{(j)}(c)\Big|_{p=p_m}=\sum_{i\le m}N_i\,\mathrm{Re}\int_0^\infty(ix)^je^{icx}e^{-x^{p_m}}\frac{(\log x)^{m-i}B_{m-i}(x^{p_m})}{(m-i)!}\dd x.
+  \label{eq:secfour-coef}
+\end{equation}
+For each interval $P$ we compute these numbers, divided by $j!$, for $j<48$, $m\le4$ and the centers $c=0,1,2,\dots,U$, where $U$ is a few hundred. For $c\le10$ the integral is taken along the real axis; for larger $c$ along the path $0\to it\to1+it\to\infty\cdot(1+it)$, with $t$ just below $\tan(\pi/(3p_m))$, on which the factor $e^{icx}$ decays exponentially, and $\abs{e^{-x^{p_m}}}\le e^{-\abs x^{p_m}/2}$ on the ray, where $p_m\arg x\le\frac\pi3$; the integrand is analytic in the sector $0<\arg x<\frac\pi2$, so the path may be deformed. Each segment is integrated by Gauss--Legendre rules, with the error bound below on Bernstein ellipses that avoid the branch cut, and explicit bounds near $0$ and on the tail. The coefficients of the expansions in $p$ of order up to five are bounded on horizontal strips, for $p=p_m$ and for all $p\in P$:
+\begin{equation}
+  \frac1{m!}\abs{\partial_p^m\phi_p^{(k)}(z)}\le\sum_{i\le m}\abs{N_i(p)}\int_0^\infty x^k\cosh(xy)\,\frac{\abs{\partial_p^{m-i}e^{-x^p}}}{(m-i)!}\dd x\qquad(\abs{\mathrm{Im}\,z}\le y),
+  \label{eq:secfour-strip}
+\end{equation}
+where $N_i(p)$ are the coefficients of the expansion of $N$ at $p$, and the integrals are bounded by $e^{xy-x^p}\le e^{C(y,p)}e^{-x^p/2}$ and moments of the Gamma distribution (derivatives of the Gamma function; odd powers of $\abs{\log x}$ by the Cauchy--Schwarz inequality). For $P$ as a whole, $P$ is split into $32$ pieces and each piece is treated as a ball. With $y=\frac52$ and Cauchy's estimates, \eqref{eq:secfour-strip} bounds the remainders of the Taylor polynomials of degree $47$ at the centers $c$ on the disks of radius $1$ around them, so that the coefficients of the expansion in $\varepsilon$ at $p_m$ of $\phi_p^{(k)}(v)$, $k\le3$, are enclosed for all $v\in[0,U]$; with $m=5$ and $p\in P$, it bounds the remainder of order five.
+
+\paragraph{Quadrature.} For a function $g$ analytic in the open region bounded by the ellipse with foci $\pm1$ whose semi-axes sum to $\varrho_E>1$, with $\abs g\le M$ there, the $n$-point Gauss--Legendre rule on $[-1,1]$ has error at most
+\begin{equation}
+  \frac{64}{15}\,\frac{M\varrho_E^{2-2n}}{\varrho_E^2-1}\qquad(n\ge2).
+  \label{eq:secfour-gl}
+\end{equation}
+This is the bound of \citet[Theorem~4.5]{trefethen2008gauss}, whose rule $I_n$ has $n+1$ nodes. We recall the proof: the rule integrates polynomials of degree $2n-1$ exactly and the Chebyshev polynomials of odd degree to $0$, the Chebyshev coefficients of $g$ are at most $2M\varrho_E^{-k}$, and for even $k\ge4$ the errors for $T_k$ are at most $2+2/(k^2-1)\le\frac{32}{15}$.
+
+\paragraph{Integrals.} Let $\alpha\in\N^3$ with $\abs\alpha\le3$, and let $x\in[-1,1]^3$ (a point, given exactly). We split the integral of \cref{lem:secfour-fourier}(iii) at $S=4\lceil\max\{40,30/\eta\}/4\rceil$, where $\eta$ is defined below; $S$ grows from $56$ at $p=\frac52$ to $504$ at $p=26.3$. On $[0,S]$, the coefficients of the expansion in $\varepsilon$ at $p_m$ of the integrand are the truncated products of those of its factors, and we integrate them with the $16$-point Gauss--Legendre rule on cells of length $4$, with \eqref{eq:secfour-gl} on the ellipse whose minor semi-axis is $3$; on it the factors are bounded by \eqref{eq:secfour-strip} with $y=3$, and $s^{\abs\alpha}$ by its largest value. This gives the balls $a_0,\dots,a_4$. For $\varrho$ we need a bound for the fifth derivative in $p$, divided by $5!$, at every $p\in P$: it is the integral of the sum, over $m_0+\dots+m_3=5$, of the products of the coefficients of order $m_i$ of the factors at $p$. We bound it by the Gauss--Legendre sum of bounds of its absolute value at the nodes, plus \eqref{eq:secfour-gl}, using \eqref{eq:secfour-strip} over $P$. At a node, the coefficient of order $m$ at $p$ of a factor is bounded through its own expansion around $p_m$: it is at most $\sum_{i=m}^4\binom im\abs{t_i}h^{i-m}+\binom5mC_5h^{5-m}$, where $t_i$ are the coefficients at $p_m$ and $C_5$ bounds the coefficient of order five over $P$. Finally, the part $s\ge S$ is bounded for all $p\in P$ at once by the envelopes of \cref{lem:secfour-env}, and added to the radius of $a_0$.
+
+\begin{lemma}
+  \label{lem:secfour-env}
+  Let $p>1$, $k\ge0$ and $0<\eta\le\sin\frac\pi{2p}$. For $v>0$,
+  \[
+    \abs{\phi_p^{(k)}(v)}\le\frac{e\,\Gamma(k+p+1)\,v^{-k-p-1}+e^{-\eta v}W_k(p)}{\Gamma(1+\frac1p)},\qquad W_k(p)=\int_0^\infty\abs{t+i\eta}^k\,\big|e^{-(t+i\eta)^p}\big|\dd t<\infty,
+  \]
+  and $\abs{\phi_p^{(k)}(v)}\le\E\abs{\xi_1}^k=\Gamma(\frac{k+1}p)/\Gamma(\frac1p)$ for all real $v$.
+\end{lemma}
+
+\begin{proof}
+  The second bound is clear. For the first, $\phi_p^{(k)}(v)=N(p)\,\mathrm{Re}\int_0^\infty g(x)\dd x$ with $g(x)=(ix)^ke^{ivx}e^{-x^p}$, which is analytic in the open first quadrant (with the principal branch of $x^p$) and continuous up to its boundary. By Cauchy's theorem on the rectangles $[0,R]\times[0,\eta]$, whose right sides contribute nothing in the limit $R\to\infty$, the integral over $[0,\infty)$ equals the integral over the path $0\to i\eta\to i\eta+\infty$. On the vertical part, $x=iy$ with $0\le\nobreak y\le\nobreak\eta\le\nobreak1$, we have $g(x)\dd x=(-y)^ke^{-vy}\,ie^{-(iy)^p}\dd y$, whose real part is, as $\mathrm{Re}(iw)=-\mathrm{Im}\,w$, at most $y^ke^{-vy}\abs{\mathrm{Im}\,e^{-(iy)^p}}\le y^ke^{-vy}e^{y^p}y^p\le e\,y^{k+p}e^{-vy}$ in absolute value, as $\abs{\sin u}\le\abs u$; its integral is at most $e\,\Gamma(k+p+1)v^{-k-p-1}$. On the horizontal part, $\abs{e^{ivx}}=e^{-\eta v}$. Finally, $W_k(p)<\infty$: if $x=t+i\eta$ and $\abs x\ge1$, then $\sin\arg x=\eta/\abs x\le\sin\frac\pi{2p}$, so $p\arg x\le\frac\pi2$ and $\abs{e^{-x^p}}=e^{-\abs x^p\cos(p\arg x)}\le1$, and $\arg x\to0$ as $t\to\infty$.
+\end{proof}
+
+For an interval $P$ we take $\eta=\sin(\pi/(2p_{\max}))$, rounded down to a multiple of $2^{-20}$, where $p_{\max}$ is the right endpoint of $P$, so that the lemma applies to every $p\in P$. We use $1/\Gamma(1+\frac1p)<1.13$, $\Gamma(k+p+1)\le\Gamma(k+p_{\max}+1)$ and $v^{-k-p-1}\le v^{-k-p_{\min}-1}$ for $v\ge1$, and compute an upper bound for $W_k(p)$, uniform in $p\in P$, by Riemann sums on $[0,8]$ with cells of width $\frac1{64}$ and $P$ split into $16$ pieces, enclosing the integrand on each cell in ball arithmetic; for $t\ge8$ the integrand is below $e^{-0.46t^p}$, and this part is below $10^{-30}$. The products of these bounds (or of the moment bounds, where these are smaller) for the factors of the integrand, multiplied out, are integrated over $[S,\infty)$ explicitly.
+
+As a check, we compared the Taylor models of $I_p$ and $\nabla I_p$ at a few points with direct double-precision quadrature, at several exponents of the respective intervals, and the bounds for $\abs{\phi_p^{(k)}}$ with its values: the deviations are at most $\numSecFourValS$ times the allowed errors, and $\abs{\phi_p^{(k)}}$ is at most $\numSecFourValEnv$ times its bound (\file{code/validate\_s4.py}, \file{code/validate\_env.py}).
+
+\subsection{Lower bounds on boxes}
+\label{sec:secfour-box}
+
+Let $x_0$ be one of the points $(1,1,1)$ and $(1,0,0)$, let $T_p=f(x_0)I_p(x_0)$, which is $2I_p(1,1,1)$ or $\sqrt2I_p(1,0,0)$, and let
+\[
+  G_p(x)=\frac1{I_p(x)}-\frac{f(x)}{T_p}\qquad(x\in\R^3).
+\]
+By \cref{lem:secfour-fourier}(i), $G_p(x)>0$ if and only if $V_p(u(x))<V_p(u(x_0))$.
+
+\begin{lemma}
+  \label{lem:secfour-box}
+  Let $B=x_c+\prod_i[-w_i,w_i]$, and write $I=I_p(x_c)$, $g=\nabla I_p(x_c)$ and $f_c=f(x_c)$. Then for every $x\in B$,
+  \[
+    T_pI\,G_p(x)\ge T_p-f_cI-\sum_{i=1}^3\Big|\frac{T_pg_i}I+\frac{Ix_{c,i}}{f_c}\Big|\,w_i-\frac I2\abs w^2.
+  \]
+\end{lemma}
+
+\begin{proof}
+  As for \cref{lem:secthree-box}: $1/I_p(x)\ge1/I-g\cdot(x-x_c)/I^2$ by \cref{lem:secfour-fourier}(ii) and~(iii), and $f(x)\le f_c+x_c\cdot(x-x_c)/f_c+\frac12\abs{x-x_c}^2$, as the Hessian of $f$ is at most the identity. Multiply by $T_pI>0$.
+\end{proof}
+
+We evaluate the right-hand side from Taylor models of $I_p(x_c)$, $\nabla I_p(x_c)$ and $T_p$ on subintervals of $P$, keeping the leading term $T_p-f_cI$ as one Taylor model. For each subinterval both choices of $x_0$ are tried.
+
+\subsection{The neighborhoods of \texorpdfstring{$d$}{d} and \texorpdfstring{$e_{12}$}{e12}}
+\label{sec:secfour-local}
+
+\begin{lemma}
+  \label{lem:secfour-local}
+  Let $x_0\in\{(1,1,1),(1,0,0)\}$, let $0<r<1$, and let $U=\{x:\abs{x-x_0}\le r\}$. Let $\lambda$ be a lower bound for the smallest eigenvalue of $\mathrm D^2G_p(x_0)$, $\tau$ an upper bound for $\abs{\mathrm D^3G_p(x_0)[v,v,v]}$ and $K$ an upper bound for $\abs{\mathrm D^4G_p(x)[v,v,v,v]}$, for $x\in U$ and $\abs v=1$. If
+  \[
+    \frac\lambda2-\frac{\tau r}6-\frac{Kr^2}{24}>0,
+  \]
+  then $V_p(u(x))<V_p(u(x_0))$ for every $x\in U\setminus\{x_0\}$.
+\end{lemma}
+
+\begin{proof}
+  By \cref{lem:secfour-fourier}(iii), $G_p$ is four times continuously differentiable on $U$, where $b\ge1-r>0$. As in the proof of \cref{lem:secthree-local}, $G_p(x_0)=0$ and $\nabla G_p(x_0)=0$: $V_p$ is invariant under the permutations of the coordinates, which fix $d$, and under the transposition of the first two coordinates and the changes of sign of the third and the fourth, which fix $e_{12}$, and these maps have no nonzero common fixed vector in the tangent space of the sphere at $d$ and at $e_{12}$, respectively. For $x=x_0+\varrho v$ with $\abs v=1$ and $0<\varrho\le r$, Taylor's formula gives $G_p(x)\ge\varrho^2(\frac\lambda2-\frac{\tau\varrho}6-\frac{K\varrho^2}{24})>0$.
+\end{proof}
+
+We compute $\lambda$ and $\tau$ from the exact derivatives at $x_0$, on subintervals of $P$. With $I=I_p$ and subscripts for partial derivatives,
+\begin{gather*}
+  \partial_{ij}G_p=\frac{2I_iI_j}{I^3}-\frac{I_{ij}}{I^2}-\frac{f_{ij}}{T_p},\qquad
+  \partial_{ijk}G_p=-\frac{I_{ijk}}{I^2}+\frac{2(I_{ij}I_k+I_{ik}I_j+I_{jk}I_i)}{I^3}-\frac{6I_iI_jI_k}{I^4}-\frac{f_{ijk}}{T_p},
+\end{gather*}
+where $f_{ij}=\delta_{ij}/f-x_ix_j/f^3$ and $f_{ijk}=-(\delta_{ij}x_k+\delta_{ik}x_j+\delta_{jk}x_i)/f^3+3x_ix_jx_k/f^5$, and the twenty derivatives of $I_p$ of orders at most three at $x_0$ are enclosed by Taylor models (with the $32$-point rule). For $\lambda$ we take a number $\mu$ slightly below a floating-point estimate of the smallest eigenvalue and check that the leading principal minors of the enclosure of $\mathrm D^2G_p(x_0)-\mu\,\mathrm{Id}$ are positive (Sylvester's criterion). For $\tau$ we evaluate the cubic form at the points of a $65\times65$ grid on each face of the cube $[-1,1]^3$, normalized to unit length, and add $3\sqrt2\,\norm{\mathrm D^3G_p(x_0)}_F/64$: the radial projection onto the unit sphere does not increase distances outside the unit ball, every point of a face is within $\sqrt2/64$ of the grid, and the gradient of the cubic form has norm at most $3\norm{\mathrm D^3G_p(x_0)}_F$ on the unit ball. The radii of the enclosed entries are added separately.
+
+For $K$, let $x\in U$, $\abs v=1$, and write $'$ for derivatives along the line $t\mapsto x+tv$. Then
+\[
+  \Big(\frac1I\Big)''''=-\frac{I''''}{I^2}+\frac{8I'I'''+6I''^2}{I^3}-\frac{36I'^2I''}{I^4}+\frac{24I'^4}{I^5},
+\]
+and $f(x+tv)=\sqrt{(t-t_0)^2+k^2}$ for some $t_0$ and $k\ge1$, so that $\abs{f''''}\le3k^{-3}\le3$. We bound $\abs{I^{(k)}}\le K_k$ on $U$, uniformly in $p\in P$, from
+\[
+  I^{(k)}=\int_0^\infty s^k\phi_p(s)\sum_{\abs\alpha=k}\frac{k!}{\alpha!}\,v^\alpha\prod_{i=1}^3\phi_p^{(\alpha_i)}(x_is)\dd s,\qquad\abs{v^\alpha}\le\prod_{i=1}^3\Big(\frac{\alpha_i}k\Big)^{\alpha_i/2},
+\]
+by upper Riemann sums on cells of length $\frac1{32}$ up to $S$, with bounds for $\abs{\phi_p^{(j)}}$ over $P$ on cells of length $\frac1{16}$ (from the tables of \cref{sec:secfour-tm}, and from \cref{lem:secfour-env} for $j=4$), and the envelopes beyond $S$; $\abs{x_i}$ ranges over $[\max\{x_{0,i}-r,0\},x_{0,i}+r]$, which covers $U$. With $I\ge I_p(x_0)-K_1r$ on $U$, this gives $K$. The bounds $K_k$ do not see the cancellations that make $\mathrm D^4G_p$ small, but they are only multiplied by $r^2$.
+
+\subsection{The proofs of the propositions}
+\label{sec:secfour-proofs}
+
+\begin{proof}[Proof of \cref{prop:secfour-max}]
+  We cover $[\frac52,26.3]$ by \numSecFourNint{} intervals of exponents $P$, of length $\frac1{16}$ on $[\frac52,4]$, $\frac18$ on $[4,6]$, $\frac14$ on $[6,10]$, $\frac12$ on $[10,16]$ and $1$ on $[16,26]$, and the last one $[26,26.3]$. For each $P$ we proceed in two steps.
+
+  First, we apply \cref{lem:secfour-local} at $x_0=(1,1,1)$ and at $x_0=(1,0,0)$, with the largest radius $r$ among $\frac1{32},\frac1{48},\frac1{64},\frac1{96},\frac1{128}$ for which the condition holds on all of $P$; $P$ is split into $4$ to $64$ subintervals for $\lambda$ and $\tau$, and the condition is checked on each subinterval. Where no radius works, which happens for $x_0=(1,0,0)$ and $P\subset[\frac52,\numSecFourEzoneFrom]$, we set $r=0$. The neighborhood of $(1,1,1)$ is certified for all \numSecFourNint{} intervals, with $r\ge\numSecFourRd$, and that of $(1,0,0)$ for the \numSecFourZe{} intervals in $[\numSecFourEzoneFrom,26.3]$, with $r\ge\numSecFourRe$; the smallest value of $\lambda$ used is $\numSecFourLamMin$, and the largest values of $\tau$ and $K$ are $\numSecFourTauMax$ and $\numSecFourKMax$ (these extremes come from different subintervals).
+
+  Second, we cover the rest of the simplex $\{1\ge b\ge c\ge e\ge0\}$ by boxes, splitting $[0,1]^3$ into eight cubes recursively. A cube is discarded if it misses the simplex, or if all its vertices lie in one of the two neighborhoods. Cubes of side $\frac14$ and smaller are tested with \cref{lem:secfour-box}, on $P$ and, where this fails, on its halves, quarters, and so on down to $\frac1{32}$ of $P$; a cube is accepted if on each of these subintervals the bound is positive for one of the two choices of $x_0$, and split into eight otherwise. The covers succeed for all \numSecFourNint{} intervals, with cubes of side at least $2^{-\numSecFourDepth}$. In total \numSecFourBoxes{} cubes are examined, at most \numSecFourBoxesMax{} for one interval, and the smallest bound of an accepted cube, relative to $T_p$, is $\numSecFourWorst$.
+
+  Now let $p\in[\frac52,26.3]$, let $P$ be an interval of the cover that contains $p$, and let $a\in F\setminus\{d,e_{12}\}$, so that $a=u(x)$ with $x$ in the simplex and $x\notin\{(1,1,1),(1,0,0)\}$. Then $x$ lies in one of the two neighborhoods, and $V_p(a)<V_p(d)$ or $V_p(a)<V_p(e_{12})$ by \cref{lem:secfour-local}, or in an accepted cube, and the same conclusion follows from \cref{lem:secfour-box}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:secfour-cross}]
+  By \cref{lem:secfour-fourier}(i), $\mathcal E(p)/\varkappa_p=2I_p(1,1,1)-\sqrt2I_p(1,0,0)$, which has the sign of $\mathcal E(p)$; we compute its Taylor model on an interval $P$ as in \cref{sec:secfour-tm}, with the $32$-point rule, and evaluate it and its derivative on $16$ subintervals of $P$. The Taylor model accounts for the part $s\ge S$ of the integrals only through the radius of $a_0$, so for the derivative we add a bound for the derivative in $p$ of $2\int_S^\infty\phi_p(s)^4\dd s-\sqrt2\int_S^\infty\phi_p(s)^2\dd s$ (note $\phi_p(0)=1$). With $\beta\ge\abs{\partial_p\phi_p(v)}$ for real $v$ and $p\in P$, from \eqref{eq:secfour-strip}, it is at most $\beta\,(8\int_S^\infty\abs{\phi_p(s)}^3\dd s+3\int_S^\infty\abs{\phi_p(s)}\dd s)$, which is below $\numSecFourDtail$. Starting from $[\frac52,\numSecFourJlo]$ and $[\numSecFourJhi,26.3]$ and bisecting where needed, we find that $\mathcal E>0$ on \numSecFourChainPos{} intervals that cover $[\frac52,\numSecFourJlo]$ and $\mathcal E<0$ on \numSecFourChainNeg{} intervals that cover $[\numSecFourJhi,26.3]$, with smallest margins $\numSecFourChainPosMin$ and $\numSecFourChainNegMin$ for $\mathcal E/\varkappa_p$. On $[\numSecFourJlo,\numSecFourJhi]$ the derivative of $\mathcal E/\varkappa_p$ is at most $\numSecFourDpMax$, so $\mathcal E/\varkappa_p$, which has the sign of $\mathcal E$, is strictly decreasing there, and it is positive at $\numSecFourJlo$ and negative at $\numSecFourJhi$; this gives $p_*$. Finally, $\mathcal E(\numSecFourPflat)/\varkappa_p\ge\numSecFourEflat$ and $\mathcal E(\numSecFourPsharp)/\varkappa_p\le\numSecFourEsharp$.
+\end{proof}
+
+The whole computation takes \numTimeSecFour{} for \cref{prop:secfour-max} and \numTimeSecFourCross{} for \cref{prop:secfour-cross} on the laptop of \cref{sec:repro}. The thresholds $p'(3)=4.998\ldots$ and $p'(4)=7.656\ldots$ are still far below their limit $p_0=26.265\ldots$, in line with the slow convergence discussed at the end of \cref{sec:secthree}. The method of this section applies in principle in every dimension: the volume of a section is always a one-dimensional integral of a product of values of $\phi_p$, so the cost of an evaluation grows only linearly with $n$, but the dimension of the region to be covered is $n-1$.

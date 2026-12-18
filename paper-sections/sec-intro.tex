@@ -1,0 +1,98 @@
+\section{Introduction}
+\label{sec:introduction}
+
+For $p\in[1,\infty]$ and $n\in\N$ let $B_p^n=\{x\in\R^n:\norm{x}_p\le1\}$ be the closed unit ball of $\ell_p^n$. This paper is about the hyperplane sections of $B_p^n$ of largest volume for $2<p<\infty$.
+
+\medskip
+\noindent\textbf{Question.} For which unit vectors $a\in\R^n$ is the volume of the section $B_p^n\cap a^\perp$ of $B_p^n$ by the hyperplane $a^\perp$ maximal?
+\medskip
+
+This is the second of two papers. The first one \citep{hernanz2026projections}, which we call Part~I, answers the dual question for projections: for $1<q<2$ it determines a unit vector $a$ for which the orthogonal projection of $B_q^n$ onto $a^\perp$ has minimal volume, in every dimension. We refer to Part~I with the prefix I: Lemma~I.8.3 is Lemma~8.3 of Part~I, and (I.23) is its equation (23). The theorems of the present paper can be read without Part~I, but the proof of one of them follows a proof of Part~I and is written as a list of changes; the end of this introduction says what is used.
+
+Ball's hyperplane $(e_1+e_2)^\perp$ is maximal for $p\ge10^{15}$ \citep{eskenazis2024resilience}. \citet{koenig2025maximal} showed that for $p\ge p_0$ below, if $p$ is not too close to an even integer, it gives the largest section among all hyperplanes except possibly those whose normal vector has its largest coordinate in the short interval $[2^{-1/2},2^{1/p-1/2}]$, and for $20<p<p_0$, again away from the even integers, he bounded the normalized volumes of the sections by the hyperplanes whose normal vectors have all coordinates at most $1/\sqrt2$ in modulus, or one of modulus at least $1/\sqrt2+1/(3p)+1/150$, by the limit of the normalized volumes of the diagonal sections. \citet{brazitikos2026dimension} recently found the sharp dimension-free threshold: for $p\ge p_0\approx26.265$ Ball's hyperplane is maximal in every dimension, while for $2<p<p_0$ the normalized volume of every section is at most that limit. The maximality of Ball's hyperplane for $p\ge p_0$ in every dimension is also contained in two recent preprints of Eriksson, for $p\ge100$ and for $p_0\le p\le100$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. Here $p_0$ is the unique root in $(2,\infty)$ of an equation found by \citet{oleszkiewicz2003comparison} (see \citep[(4)]{brazitikos2026dimension}, and \citep[Lemma~2.3]{koenig2025maximal} for the uniqueness). \Citet{eskenazis2024resilience} also formulated the following conjecture for sections, a more precise version of Conjecture~2 of the survey of \citet{nayar2023extremal}. We write $p'(n)$ for its threshold, which they denote $p_0(n)$, since $p_0$ denotes the dimension-free threshold.
+
+\begin{conjecture}[{\citet[Conjecture~2]{eskenazis2024resilience}}]
+  \label{conj:sec}
+  For every $n\ge3$ there is a unique $p'(n)$ such that
+  \[
+    \max_{a\in S^{n-1}}\vol\big(B_p^n\cap a^\perp\big)=
+    \begin{cases}
+      \vol\big(B_p^n\cap(e_1+\dots+e_n)^\perp\big), & 2<p\le p'(n),\\[2pt]
+      \vol\big(B_p^n\cap(e_1+e_2)^\perp\big), & p\ge p'(n).
+    \end{cases}
+  \]
+  Moreover, $\lim_{n\to\infty}p'(n)=p_0$.
+\end{conjecture}
+
+For $n\ge3$ we let $p'(n)$ be the smallest $r>2$ such that the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$; it exists by \cref{rem:sections-threshold}, and if \cref{conj:sec} holds in dimension $n$, its threshold is this number. \Citet[end of Section~2]{koenig2025maximal} conjectured that for $2<p<p_0$ a maximal section is always given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in relatively small dimensions, and that for $2<p<4.3$ the diagonal hyperplane gives a maximal section in every dimension.
+
+\paragraph{Near the Euclidean ball.} All hyperplane sections of $B_2^n$ have the same volume, so for exponents close to $2$ their comparison is decided, to first order, by the derivative of the normalized volume at $2$. We find it in closed form (\cref{sec:first}); it coincides with the derivative for projections found in Part~I, as polarity suggests. We then go beyond first order, and determine the maximal sections for all $p\in(2,\frac52]$, in every dimension at once.
+
+\begin{theorem}
+  \label{thm:near2}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item For every $n$ and every unit vector $a\in\R^n$, as $r\to2$,
+    \[
+      \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}=1+\frac{r-2}4\,H(a)+o(r-2),
+    \]
+    where $H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2)$, with $0\log0=0$.
+    \item For every $n\ge3$ and every $p\in(2,\frac52]$, the hyperplane sections of $B_p^n$ of maximal volume are exactly the sections by the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+  \end{enumerate}
+\end{theorem}
+
+The function $h(x)=-(1-x)\log(1-x)$ is strictly concave on $[0,1]$ and vanishes at $0$ and $1$, so among unit vectors $H(a)=\sum_jh(a_j^2)$ vanishes exactly at $\pm e_j$ and is largest exactly at the vectors $(\pm1,\dots,\pm1)/\sqrt n$, where it equals $-(n-1)\log(1-\frac1n)$. By (i), the ratio of the normalized volumes at $(e_1+\dots+e_n)/\sqrt n$ and at $(e_1+e_2)/\sqrt2$ has the derivative $\frac14\big(-(n-1)\log(1-\frac1n)-\log2\big)$ at the exponent $2$, which tends to $\frac14(1-\log2)$ as $n\to\infty$; this agrees with the derivative at $2$ of the limit of that ratio, which \citet[Remarks after Theorem~1.1]{koenig2024hyperplane} computed. Thus (i) predicts the extremal hyperplanes near the exponent $2$: the coordinate hyperplanes give the largest section and the diagonal ones the smallest below $2$, and the other way around above $2$. Of these four statements (coordinate or diagonal hyperplanes, exponents below or above $2$), three are known for all exponents on the relevant side of $2$ and in every dimension: the extremality of the coordinate sections follows from the monotonicity theorem of \citet{meyer1988sections}, and the minimality of the diagonal sections for $p<2$ is due to \citet{koldobsky1998application} (see the survey of \citet{nayar2023extremal}). The remaining one is the part near $2$ of \cref{conj:sec}, and part (ii) proves it on a range of exponents independent of the dimension. With Theorem~1(A) of \citet{brazitikos2026dimension}, a section of $B_p^n$ of maximal volume is thus known in every dimension $n\ge3$ for every $p\in(2,\frac52]\cup[p_0,\infty)$. To our knowledge, for $2<p<p_0$ and $n\ge3$ the maximal sections had so far been identified only in the asymptotic sense of Theorem~1(B) of \citet{brazitikos2026dimension}; we determine a maximal section for every $p>2$ in every dimension $n\ge3$ (\cref{thm:secthree,thm:secfour,thm:secall} below).
+
+Part (ii) is proved in the same way as its counterpart for projections, \Iref{thm:near2}(ii), with the bound of Haagerup replaced by the bound for sections that goes back to Ball's proof of the cube slicing theorem (see \citep[Lemma~4]{brazitikos2026dimension}), which implies $\int_0^\infty\prod_j\tilde\psi(a_jv)\dd v\le\sum_{a_j\ne0}a_j^2G_p(a_j^{-2})$, where $\tilde\psi$ is the characteristic function of the density proportional to $e^{-\abs z^p}$, normalized to variance $1$, and $G_p(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v$. We prove that for all $p\in(2,\frac52]$ at once, $G_p$ is concave on $[2,\infty)$ and lies below its tangent line at $s=3$ on $[\frac54,2]$ (\cref{sec:sections}). The vectors with a coordinate $a_j^2\ge\frac45$, for which the tangent condition would be needed near $s=1$, are treated with a bound of \citet{barthe2001extremal}: $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})\le e^{(1/2-1/p)H(a)}$, which by (i) is sharp to first order at every $a$.
+
+\paragraph{Sections in every dimension.} By \cref{thm:near2}(ii) and Theorem~1(A) of \citet{brazitikos2026dimension}, only the exponents $\frac52<p<p_0$ remain open in \cref{conj:sec}, in each dimension. The argument for the last claim of \Iref{thm:threshold}(ii), with Theorem~1(A) of \citet{brazitikos2026dimension} and Theorem~1.1 of \citet{koenig2024hyperplane}, shows that $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$ (\cref{rem:sections-threshold}), and the analog of \Iref{thm:threshold}(iii) holds as well: $\limsup_{n\to\infty}n(p_0-p'(n))\le L_s=\numSecRateL\ldots$ (\cref{prop:sections-rate}), where $L_s$ is the ratio of the corresponding first-order quantities for sections at $p_0$. We settle the exponents $\frac52<p<p_0$ in every dimension, first for $n=3$ and $n=4$, and then for all $n\ge5$ at once; in particular $n(p_0-p'(n))\to L_s$.
+
+\begin{theorem}
+  \label{thm:secthree}
+  \Cref{conj:sec} holds for $n=3$, and $p'(3)=4.99821559\ldots$; that is, the section of $B_p^3$ by $(e_1+e_2+e_3)^\perp$ has maximal area for $2<p\le p'(3)$, the section by $(e_1+e_2)^\perp$ has maximal area for $p\ge p'(3)$, and for $p>2$ these two sections have the same area only at $p=p'(3)$. Moreover, for $2<p<p'(3)$ the maximal sections are exactly the sections by the hyperplanes orthogonal to $(\pm1,\pm1,\pm1)$, for $p'(3)<p\le26.3$ exactly those by the hyperplanes orthogonal to the vectors $\pm e_i\pm e_j$, $i\ne j$, and for $p=p'(3)$ these two families together.
+\end{theorem}
+
+The proof (\cref{sec:secthree}) is simpler than for projections. The section of $B_p^3$ by $a^\perp$ projects onto a coordinate plane as the planar body $\{\abs y^p+\abs z^p+\abs{by+cz}^p\le1\}$, with $(b,c)=(a_2,a_3)/a_1$, whose area is an integral over a polygonal path with vertices on the lines where the three terms are not smooth, and can therefore be enclosed in ball arithmetic, together with its derivatives in $b$, $c$ and $p$, to high precision. By Busemann's theorem the reciprocal of this area is a convex function of $(b,c)$, which turns tangent planes into lower bounds on boxes; near the two candidates a third-order Taylor bound applies, and Taylor expansions in $p$ give uniformity in the exponent. The value $p'(3)\approx4.998$ is far below the limit $26.265\ldots$; for projections, $q_0(3)\approx1.599$ and the limit is $\frac43$.
+
+\begin{theorem}
+  \label{thm:secfour}
+  \Cref{conj:sec} holds for $n=4$, and $p'(4)=7.656677064\ldots$; that is, the section of $B_p^4$ by $(e_1+e_2+e_3+e_4)^\perp$ has maximal volume for $2<p\le p'(4)$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p'(4)$, and for $p>2$ these two sections have the same volume only at $p=p'(4)$. Moreover, for $2<p<p'(4)$ the maximal sections are exactly the sections by the hyperplanes orthogonal to $(\pm1,\pm1,\pm1,\pm1)$, for $p'(4)<p\le26.3$ exactly those by the hyperplanes orthogonal to the vectors $\pm e_i\pm e_j$, $i\ne j$, and for $p=p'(4)$ these two families together.
+\end{theorem}
+
+In dimension four a section is a three-dimensional body, and we use instead the Fourier formula for its volume, a one-dimensional integral of the product of four values of the characteristic function $\phi_p$ of the density proportional to $e^{-\abs t^p}$ (\cref{sec:secfour}). We enclose $\phi_p$ and its derivatives by Taylor models in the exponent, polynomials of degree four in $p-p_m$ with a rigorous bound for the remainder on an interval of exponents around $p_m$. Their coefficients are computed from contour integrals; bounds on horizontal strips control the quadrature errors and the remainders, and a second contour argument gives envelopes for the decay of $\phi_p$, which bound the tails of the integrals. By Busemann's theorem the reciprocal of the volume is again convex in suitable coordinates, and near the two candidates an expansion to fourth order, with exact second and third derivatives, shows that they are local maxima on explicit neighborhoods.
+
+\begin{theorem}
+  \label{thm:secall}
+  \Cref{conj:sec} holds in every dimension $n\ge3$. For $n\ge5$ the threshold satisfies $\frac52<p'(n)<p_0$; the section of $B_p^n$ by $(e_1+\dots+e_n)^\perp$ has maximal volume for $2<p\le p'(n)$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p'(n)$, and for $2<p\le26.3$ these two sections have the same volume only at $p=p'(n)$. Moreover, for $2<p<p'(n)$ the maximal sections are exactly the sections by the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$, for $p'(n)<p\le26.3$ exactly those by the hyperplanes orthogonal to the vectors $\pm e_i\pm e_j$, $i\ne j$, and for $p=p'(n)$ these two families together. For $5\le n\le\numSecNSBm$, $p'(n)$ lies in the interval given in \cref{tab:secn}, of length at most $\numSecNTabWidth$, and $p'(3)<p'(4)<\dots<p'(\numSecNSBm)$. Finally, $p'(n)>p_0-650/n$ for $n\ge31$, and
+  \[
+    \lim_{n\to\infty}n\big(p_0-p'(n)\big)=L_s=\numSecRateL\ldots
+  \]
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{secthresholds}
+  \caption{The thresholds of \cref{thm:secall} in the form $n(p_0-p'(n))$, against their limit $L_s$ (dashed). Filled: $n=3,4$ from \cref{thm:secthree,thm:secfour}, and for $5\le n\le\numSecNSBm$ the midpoints of the enclosures of \cref{tab:secn}, drawn as vertical bars (visible only for the larger $n$). Open: the crossings of the two sections computed in floating point, which are not certified (\cref{sec:secthree}), up to $n=100$.}
+  \label{fig:secthresholds}
+\end{figure}
+
+For $n\ge5$ the two candidate sections are compared only for $p\le26.3$; since $p'(n)<p_0<26.3$, this suffices for the uniqueness of the threshold (\cref{lem:unique}). For instance, $\numSecNFiveLo<p'(5)<\numSecNFiveHi$ and $\numSecNTenLo<p'(10)<\numSecNTenHi$. We follow the route of part (ii) of \cref{thm:near2}, now on $[\frac52,26.3]$ and with the dimension entering only through the classes $n=5,\dots,9$ and $n\ge10$ (\cref{sec:secn}). We enclose the characteristic function $\phi_p$ by the same Taylor models in the exponent as for $n=4$. Ball's function $G_p$ is concave on $[s_c,\infty)$ with $s_c\le\numSecNsqMax$, by a bound for its second derivative on cells and, for large $s$, by an expansion of $\log\phi_p$ at the origin. This and tangent lines below $s_c$ give the maximality of the diagonal section among the vectors with all coordinates small; for odd $n$ the loss of negative mass of $\phi_p^n$ away from the diagonal is controlled through the second derivative of $x\mapsto\log\abs{\phi_p(\sqrt x\,v)}$ on the lobes where $\phi_p$ is negative, and compensated by the quadratic growth of the gap between $G_p$ and its tangent lines. The vectors with a large coordinate are treated with Barthe's bound, and the intermediate ones with a bound in which the two largest coordinates enter exactly and the rest only through its total mass; near $(e_1+e_2)/\sqrt2$, where this bound loses its margin, an expansion in that mass shows that Ball's section is a local maximum uniformly in $n$, for $p\ge\numSecNEtwelveFrom$. Finally, the uniqueness of the crossing in every dimension follows from Taylor models of the diagonal sections and their derivatives in $p$ for $n<\numSecNSB$ and, for $n\ge\numSecNSB$, from a bound for the derivative in $p$ that is uniform in $n$.
+
+\Cref{fig:secthresholds} shows these thresholds against their limit; as for projections, they approach it slowly. With the minimal projections found in Part~I (\Iref{thm:conj}), the results of \citet{barthe2002hyperplane} on projections, and those of \citet{meyer1988sections} and \citet{koldobsky1998application} recalled after \cref{thm:near2}, \cref{thm:secall} completes the answer to the question of extremal hyperplanes for $B_p^n$, $1<p<\infty$, $p\ne2$, in every dimension $n\ge3$: in each of the eight cases (projections or sections, minimal or maximal volume, $p<2$ or $p>2$) a hyperplane of extremal volume is now known. The range of exponents in which the diagonal section is maximal is the smallest in dimension three, where $p'(n)$ is smallest, which gives the following dimension-free statement.
+
+\begin{corollary}
+  \label{cor:dimfree}
+  Let $p>2$. The section of $B_p^n$ by $(e_1+e_2)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\ge p_0=26.265\ldots$, and the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\le p'(3)=4.99821559\ldots$
+\end{corollary}
+
+\begin{proof}
+  For $p\ge p_0$ the first claim is Theorem~1(A) of \citet{brazitikos2026dimension}; for $2<p<p_0$ we have $p<p'(n)$ for large $n$, as $p'(n)\to p_0$, and then the diagonal section is larger by \cref{thm:secall}. For the second claim, $p'(3)<p'(4)<p'(n)$ for every $n\ge5$, since $p'(n)>\numSecNFiveLo$ for $5\le n\le\numSecNSBm$ and $p'(n)>\numSecNLargeLo$ for $n\ge\numSecNSB$ (\cref{thm:secall,prop:secn-cross}). So for $p\le p'(3)$ the diagonal section is maximal in every dimension, and for $p>p'(3)$ it is smaller than Ball's section in dimension three, by \cref{thm:secthree}.
+\end{proof}
+
+Of the two dimension-free thresholds, $p_0$ is attained only as $n\to\infty$, and $p'(3)$ in dimension three. \Cref{thm:secall,cor:dimfree} confirm the two conjectures of \citet{koenig2025maximal} recalled above: for $2<p<p_0$ a maximal section is given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in the dimensions $n$ with $p'(n)\le p$, which are finitely many since $p'(n)\to p_0$; and the diagonal hyperplane gives a maximal section in every dimension exactly for $2<p\le p'(3)$, where $p'(3)=4.998\ldots$ takes the place of the constant $4.3$ of the conjecture.
+
+\paragraph{Computations.} \Cref{thm:near2}(i) is proved by hand; the other theorems rest, wholly or in part, on computations. What remains after the reductions is a finite list of explicit inequalities between integrals of special functions, with parameters in compact sets, which we check on covers of these sets by many small boxes. Most of them are verified in interval (ball) arithmetic with the Arb library \citep{johansson2017arb}, including rigorous numerical integration \citep{johansson2018numerical}; some bounds are evaluated in floating-point arithmetic with explicit control of the rounding errors (\cref{sec:double}). \Cref{tab:runs} lists the computations with the statements they prove, their programs and their running times, and \cref{sec:computation} describes the arithmetic used for each; the code and the logs of the runs are in a public repository (\cref{sec:repro}).
+
+\paragraph{What is used from Part~I.} The proof of \cref{thm:near2}(ii) in \cref{sec:sections} follows that of its counterpart for projections in \Iref{sec:uniform}: it uses the notation of that section, the proofs of Lemmas~\Inum{lem:Fder}, \Inum{lem:tangent}, \Inum{lem:hess} and~\Inum{lem:third}, and the argument for odd dimensions at the end of \Iref{sec:uniform}, with the changes that we state. The computations of \cref{sec:seccomp} follow those of \Iref{sec:unifcomp} and use Lemmas~\Inum{lem:contour} and~\Inum{lem:tails}, on integrals along a rotated ray and their tails, and the argument of \Iref{lem:farj}. \Cref{sec:secn} takes the expressions $\mathcal N_1$ and $\mathcal N_2$ from \Iref{eq:N12}. Nothing else in the proofs depends on Part~I: the other references to Part~I compare the two problems, and \cref{sec:computation} repeats the rules for floating-point arithmetic of \Iref{sec:double}.
+
+\paragraph{Organization.} \Cref{sec:first} proves part (i) of \cref{thm:near2} and collects the facts about sections that the later sections use, and \cref{sec:sections} proves part (ii). \Cref{sec:thresholds} shows that the thresholds $p'(n)$ exist, that it suffices to compare the two candidate sections to prove that they are unique, and finds the constant $L_s$. \Cref{sec:secthree,sec:secfour,sec:secn} prove \cref{thm:secthree,thm:secfour,thm:secall}, and \cref{sec:computation} explains how the numerical inequalities are certified.

@@ -1,0 +1,195 @@
+\section{Maximal sections near \texorpdfstring{$p=2$}{p = 2} in every dimension}
+\label{sec:sections}
+
+In this section we prove \cref{thm:near2}(iii). The argument is that of \cref{sec:uniform}, with Ball's function in place of Haagerup's, and we describe the changes. As in \cref{sec:first}, $r$ denotes the exponent of the ball, the $p$ of \cref{thm:near2}(iii). Let $2<r\le\frac52$,
+\[
+  \alpha=\tfrac1r\in[\tfrac25,\tfrac12),\qquad\eta=\tfrac12-\alpha\in(0,\tfrac1{10}],
+\]
+let $\tilde\psi=\tilde\psi(\cdot\,;\alpha)$ be the characteristic function of $\tilde Z$ (\cref{sec:first}), $E(v)=e^{-v^2/2}$, $D=\tilde\psi-E$ and $D_j=\partial_v^jD$, and let $\mathcal N_1$, $\mathcal N_2$ be defined by \eqref{eq:N12} with $\tilde\psi$ in place of $\psi$. With $\Delta_n$ and $x_d$ as in \cref{sec:uniform}, let
+\[
+  \tilde\Phi(x)=\int_0^\infty\tilde P_x(u)\dd u,\qquad\tilde P_x(u)=\prod_{j=1}^n\tilde\psi\big(\sqrt{x_j}\,u\big)\qquad(x\in\Delta_n).
+\]
+By \eqref{eq:secvol} and \eqref{eq:Nsfourier}, the normalized volume of $B_r^n\cap a^\perp$ is $\tilde\Phi(x)/(\pi f_{\tilde Z}(0))$ for a unit vector $a$ and $x=(a_1^2,\dots,a_n^2)$. So \cref{thm:near2}(iii) is the statement that for every $n\ge3$ and every $\alpha\in[\frac25,\frac12)$,
+\begin{equation}
+  \tilde\Phi(x)<\tilde\Phi(x_d)\qquad\text{for every }x\in\Delta_n\setminus\{x_d\}.
+  \label{eq:unifsec}
+\end{equation}
+Ball's function of $\tilde Z$ is
+\[
+  G(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v=\int_0^\infty\abs{\tilde\psi(t/\sqrt s)}^s\dd t\qquad(s\ge1),
+\]
+which is finite because $\abs{\tilde\psi(v)}\le C\min\{1,v^{-2}\}$ by \cref{lem:regs}. At $\alpha=\frac12$, $G$ and $\tilde\Phi$ are constant, equal to $\sqrt{\pi/2}$. By \cref{prop:firstsec} and the value $1$ of the logarithmic derivative in $\alpha$ of $f_{\tilde Z}(0)$ at $\alpha=\frac12$, for even $n$
+\[
+  G(n)=\tilde\Phi(x_d)=\sqrt{\frac\pi2}\,\Big(1+\eta\Big((n-1)\log\frac n{n-1}-1\Big)\Big)+O(\eta^2).
+\]
+The coefficient of $\eta$, as a function of a real variable $s\ge1$ in place of $n$, is concave, with second derivative $-\sqrt{\pi/2}\,s^{-2}(s-1)^{-1}$. The two properties of $G$ that we prove, uniformly in $\alpha$, are concavity on $[2,\infty)$, and, on $[\frac54,2]$, that $G$ lies below its tangent line at $s=3$; near $s=1$ the margin of the latter becomes very small as $r$ approaches $\frac52$ (numerically, it fails for $r\ge2.55$), and vectors with a coordinate $a_j^2\ge\frac45$ are treated with a bound of Barthe instead. Numerically, this route reaches up to about $r=2.9$, where the concavity of $G$ at $s=2$ is lost.
+
+\begin{lemma}
+  \label{lem:ballsec}
+  For $x\in\Delta_n$, with $s_j=1/x_j$ and $t_-=\max\{-t,0\}$,
+  \[
+    \tilde\Phi(x)\le\sum_{j:\,x_j>0}x_jG(s_j)-2\int_0^\infty\tilde P_x(u)_-\dd u,
+  \]
+  with equality for $x=x_d$. In particular $\tilde\Phi(x_d)=G(n)-\tilde\delta_n$, where
+  \[
+    \tilde\delta_n=2\sqrt n\int_{\{\tilde\psi<0\}}\abs{\tilde\psi(v)}^n\dd v,
+  \]
+  for odd $n$, and $\tilde\delta_n=0$ for even $n$.
+\end{lemma}
+
+\begin{proof}
+  We have $\tilde P_x=\abs{\tilde P_x}-2(\tilde P_x)_-$, and $\abs{\tilde P_x(u)}\le\sum_{x_j>0}x_j\abs{\tilde\psi(\sqrt{x_j}\,u)}^{s_j}$ by the arithmetic-geometric mean inequality, with equality if all the $x_j$ are equal. The substitution $v=\sqrt{x_j}\,u$ gives $\int_0^\infty\abs{\tilde\psi(\sqrt{x_j}\,u)}^{s_j}\dd u=G(s_j)$. For $x=x_d$, $\tilde P_x(u)=\tilde\psi(u/\sqrt n)^n$; substitute $v=u/\sqrt n$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:Gder}
+  The function $G$ is bounded and continuously differentiable on $[1,\infty)$, twice continuously differentiable on $[2,\infty)$, and
+  \[
+    G'(s)=\frac{G(s)}{2s}+\sqrt s\int_0^\infty\abs{\tilde\psi}^s\log\abs{\tilde\psi}\dd v,\qquad
+    \tilde{\mathcal Q}(s):=-\frac{G''(s)}{\sqrt s}=\int_0^\infty\abs{\tilde\psi}^{s-2}\Big(\frac{\mathcal N_1}{4s}-\mathcal N_2^2\Big)\dd v.
+  \]
+\end{lemma}
+
+\begin{proof}
+  As for \cref{lem:Fder}, from $G(s)=\int_0^\infty e^{s\ell(t/\sqrt s)}\dd t$ with $\ell=\log\abs{\tilde\psi}$ and $\dd t=\sqrt s\dd v$. Domination: by \cref{lem:regs}, $\abs{\tilde\psi^{(k)}(v)}\le C\min\{1,v^{-2}\}$ for $k\le2$, so $\mathcal N_1=O(v^{-2})$, $\mathcal N_2=O(v^{-1})$, $\mathcal N_2^2=O(v^{-2})$ and $\abs{\tilde\psi}^s\abs{\log\abs{\tilde\psi}}\le C\abs{\tilde\psi}^{3/4}=O(v^{-3/2})$ for $s\ge1$, while near $v=0$, $\mathcal N_1$ and $\mathcal N_2$ are $O(v^4)$. Boundedness: there are $\kappa>0$, $v_0>0$ and $\rho<1$ with $\abs{\tilde\psi(v)}\le e^{-\kappa v^2}$ for $v\le v_0$ and $\abs{\tilde\psi(v)}\le\rho$ for $v\ge v_0$, since $\tilde Z$ has a density and variance $1$; so $G(s)\le\sqrt{\pi/(4\kappa)}+\sqrt s\,\rho^{s-1}\int_0^\infty\abs{\tilde\psi}\dd v$.
+\end{proof}
+
+Vectors with a large coordinate are handled by a bound of \citet[Section~3.3]{barthe2001extremal} (see also \citep[Proposition~3]{brazitikos2026dimension}): for $r\ge2$ and every unit vector $a\in\R^n$,
+\begin{equation}
+  \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}\le\prod_{j=1}^n\big(1-a_j^2\big)^{-(1-a_j^2)(\frac12-\frac1r)}=e^{\eta H(a)},
+  \label{eq:barthe}
+\end{equation}
+with $H$ as in \cref{thm:near2}(i). By \cref{thm:near2}(i), \eqref{eq:barthe} is sharp to first order in $\eta$, for every $a$. For completeness we recall the argument, which rests on the Brascamp--Lieb inequality \citep{brascamp1976best} in the geometric form of \citet{ball1989volumes}: if $u_1,\dots,u_m$ are unit vectors in a Euclidean space $V$ and $c_1,\dots,c_m>0$ satisfy $\sum_jc_j\,u_j\otimes u_j=\mathrm{Id}_V$, then $\int_V\prod_jf_j(\langle x,u_j\rangle)^{c_j}\dd x\le\prod_j(\int_\R f_j)^{c_j}$ for all integrable $f_j\ge0$. If $a=\pm e_j$ both sides of \eqref{eq:barthe} are $1$. Otherwise every $c_j=1-a_j^2$ is positive; let $P$ be the orthogonal projection onto $V=a^\perp$, so that $c_j=\abs{Pe_j}^2$, and let $u_j=Pe_j/\sqrt{c_j}$. Then $\sum_jc_j\,u_j\otimes u_j=P$, and for $x\in a^\perp$ we have $x_j=\langle x,Pe_j\rangle=\sqrt{c_j}\,\langle x,u_j\rangle$, so $e^{-\abs{x_j}^r}=f_j(\langle x,u_j\rangle)^{c_j}$ with $f_j(t)=\exp(-c_j^{r/2-1}\abs t^r)$, and $\int_\R f_j=2\Gamma(1+1/r)\,c_j^{-\eta}$. By the identity before \eqref{eq:secvol} and $\sum_jc_j=n-1$, the left-hand side of \eqref{eq:barthe} is $(2\Gamma(1+1/r))^{1-n}\int_{a^\perp}e^{-\norm x_r^r}\dd x\le\prod_jc_j^{-\eta c_j}$. We compare it with the value of $\tilde\Phi$ at Ball's hyperplane, $\tilde\Phi(\frac12,\frac12,0,\dots,0)=G(2)$. Write $f=f_{\tilde Z}$. Since $\tilde Z$ has the density $f(z)=f(0)e^{-(\mu_0\abs z)^r}$ with $\mu_0=2\Gamma(1+\alpha)f(0)$, Plancherel's theorem gives
+\begin{equation}
+  G(2)=\sqrt2\int_0^\infty\tilde\psi^2\dd v=\sqrt2\,\pi\int_{\R}f^2\dd z=\sqrt2\,\pi f(0)^2\,\frac{2\Gamma(1+\alpha)}{2^\alpha\mu_0}=\pi f(0)\,2^\eta.
+  \label{eq:G2}
+\end{equation}
+
+\begin{lemma}
+  \label{lem:largecoord}
+  Let $n\ge3$ and let $a$ be a unit vector with $a_j^2\ge\frac45$ for some $j$. If $G$ is nondecreasing on $[2,\infty)$ and $\pi f(0)\,\big(\log2-(1+\log5)/5\big)\,\eta>\tilde\delta_n$, then $\vol(B_r^n\cap a^\perp)<\vol(B_r^n\cap d_n^\perp)$.
+\end{lemma}
+
+\begin{proof}
+  Let $x_j=a_j^2$, $h(x)=-(1-x)\log(1-x)$ and $\phi_*=(1+\log5)/5=0.5218\ldots$. Since $h$ is concave with $h(0)=0$ and $h'(0)=1$, we have $h\le x$, so $H(a)\le h(x_j)+1-x_j\le\phi_*$, because $h(x)+1-x$ is decreasing in $x$. By \eqref{eq:barthe}, the normalized volume of $B_r^n\cap a^\perp$ is at most $e^{\eta\phi_*}$. By \cref{lem:ballsec}, the monotonicity of $G$ and \eqref{eq:G2}, that of $B_r^n\cap d_n^\perp$ is
+  \[
+    \frac{\tilde\Phi(x_d)}{\pi f(0)}=\frac{G(n)-\tilde\delta_n}{\pi f(0)}\ge2^\eta-\frac{\tilde\delta_n}{\pi f(0)}.
+  \]
+  Finally, $2^\eta-e^{\eta\phi_*}=e^{\eta\phi_*}(e^{\eta(\log2-\phi_*)}-1)\ge\eta(\log2-\phi_*)>\tilde\delta_n/(\pi f(0))$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:cvxsec}
+  For every $\alpha\in[\frac25,\frac12)$:
+  \begin{enumerate}[label=(\alph*)]
+    \item $s^{7/2}\tilde{\mathcal Q}(s)\ge\numSecCvxMin\,\eta$ for every $s\ge2$, and $s^{7/2}\tilde{\mathcal Q}(s)\ge\numSecCvxLoc\,\eta$ for $\frac{12}5\le s\le\frac92$;
+    \item $G(3)+G'(3)(s-3)-G(s)\ge\numSecTanMin\,\eta$ for every $s\in[\frac54,2]$.
+  \end{enumerate}
+\end{proposition}
+
+The proof is computer-assisted and is described in \cref{sec:seccomp}. Since $-t^3G''(t)=t^{7/2}\tilde{\mathcal Q}(t)$, it gives
+\begin{equation}
+  -t^3G''(t)\ge \tilde c_F\,\eta\ \ (t\ge2),\qquad -t^3G''(t)\ge \tilde c_I\,\eta\ \ \big(t\in I=[\tfrac{12}5,\tfrac92]\big),
+  \label{eq:cGcJ}
+\end{equation}
+where $\tilde c_F$ and $\tilde c_I$ are the lower bounds for $s^{7/2}\tilde{\mathcal Q}(s)/\eta$ that the computation certifies on $[2,\infty)$ and on the cells of $s$ that meet $I$, on the $\eta$-box that contains the given $\eta$; by (a), $\tilde c_F\ge\numSecCvxMin$ and $\tilde c_I\ge\numSecCvxLoc$. For $n\ge3$ let $\tilde\ell_n(s)=G(n)+G'(n)(s-n)$.
+
+\begin{lemma}
+  \label{lem:tangentsec}
+  Let $n\ge3$ and $\alpha\in[\frac25,\frac12)$.
+  \begin{enumerate}[label=(\roman*)]
+    \item $G$ is strictly increasing on $[2,\infty)$, and $G'(n)\ge \tilde c_F\eta/(2n^2)$.
+    \item $G\le\tilde\ell_n$ on $[\frac54,\infty)$, and $\tilde\ell_n-G\ge\numSecTanMin\,\eta$ on $[\frac54,2]$.
+    \item If $s\ge2$ and $-t^3G''(t)\ge c\eta$ for every $t$ between $n$ and $s$, then $\tilde\ell_n(s)-G(s)\ge c\eta(s-n)^2/(2n^2s)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  This is \cref{lem:tangent} for the function $-G$, which by \cref{prop:cvxsec} and \cref{lem:Gder} is strictly convex and bounded on $[2,\infty)$: its derivative is nonpositive and tends to $0$, so $G'(s)=\int_s^\infty(-G'')$ is positive. For (ii) and $s\le3$, $\tilde\ell_n(3)\ge G(3)$ and $G'(n)\le G'(3)$ give $\tilde\ell_n(s)\ge G(3)+G'(3)(s-3)$.
+\end{proof}
+
+For $x\in\Delta_n$ with $x_j<\frac45$ for every $j$, let $k(x)$ and $w=x-x_d$ be as in \cref{sec:uniform}. The function $\tilde{\mathcal G}(x)=\sum_{x_j>0}x_j\,{(\tilde\ell_n-G)(s_j)}$ is nonnegative because every $s_j>\frac54$. As in \eqref{eq:key}, \cref{lem:ballsec,lem:tangentsec} give
+\begin{equation}
+  \tilde\Phi(x_d)-\tilde\Phi(x)\ge G'(n)\big(n-k(x)\big)+\tilde{\mathcal G}(x)-\tilde\delta_n,
+  \label{eq:keysec}
+\end{equation}
+and if $k(x)=n$, every $x_j\le\frac12$ and $-t^3G''(t)\ge c\eta$ for $t$ between $n$ and every $s_j$, then $\tilde{\mathcal G}(x)\ge\frac{c\eta}2\abs w^2$. For even $n$, where $\tilde\delta_n=0$, \eqref{eq:unifsec} follows: if $x_j\ge\frac45$ for some $j$, from \cref{lem:largecoord}, and otherwise exactly as in \cref{sec:uniform}, from \eqref{eq:keysec} and \cref{lem:tangentsec}.
+
+For odd $n$, $\tilde\Phi$ is three times continuously differentiable in the relative interior of $\Delta_n$, with derivatives computed under the integral sign: by \cref{lem:regs}, the $k$-th derivative of $\tilde\psi(\sqrt{x_j}\,u)$ in $x_j$ is at most $C(1+u)^k\min\{1,u^{-2}\}$, locally uniformly in $x_j>0$, so each derivative of order at most three of $\tilde P_x(u)$ in $x$ is at most $C(1+u)^3\min\{1,u^{-2n}\}=O(\min\{1,u^{-3}\})$, locally uniformly in $x$. The proofs of \cref{lem:hess,lem:third} apply verbatim, with the measure $\dd u=\sqrt n\dd v$, and give $\mathrm D\tilde\Phi(x_d)[w]=0$ and $\mathrm D^2\tilde\Phi(x_d)[w,w]=-\tilde\lambda_n\abs w^2$ for $\sum_jw_j=0$, where
+\[
+  \tilde\lambda_n=\frac{n^{5/2}}4\int_0^\infty\tilde\psi^{n-2}\mathcal N_1\dd v\ge n^{7/2}\tilde{\mathcal Q}(n)-\frac{n^{5/2}}2\,\tilde C_n,\qquad\tilde C_n=\int_{\{\tilde\psi<0\}}\abs{\tilde\psi}^{n-2}\abs{\mathcal N_1}\dd v,
+\]
+and, with $T_1$ and $T_2$ as in \cref{sec:uniform} for $D=\tilde\psi-E$, a direct expansion gives $\mathcal N_1=4(T_1^2-\tilde\psi T_2)$ (the formulas for $T_1$ and $T_2$ give $0$ when $D$ is replaced by $E$, so they may be applied to $\tilde\psi$ instead of $D$); hence also
+\[
+  \tilde\lambda_3=9\sqrt3\int_0^\infty\big(T_1^2\tilde\psi-T_2\tilde\psi^2\big)\dd v.
+\]
+With $f_B$ and $f_S$ as in \cref{sec:uniform} but with bounds over $\alpha\in[\frac25,\frac12]$, $\partial_\eta=-\partial_\alpha$ in place of $\partial_\alpha$ and $\frac1{10}$ in place of $\eta_2$,
+\[
+  \abs{\mathrm D^3\tilde\Phi(z)[w,w,w]}\le\eta\,\tilde c_3(n,\varepsilon)\abs w^3,\qquad\tilde c_3(n,\varepsilon)=\sqrt n\int_0^\infty\min\{f_B(t),f_S(t)\}\dd t,
+\]
+for $z$ with $\abs{nz_m-1}\le\varepsilon$; again $\tilde c_3(n,\varepsilon)$ is nondecreasing in $\varepsilon$.
+
+\begin{proposition}
+  \label{prop:oddsec}
+  For every odd $n\ge3$ and every $\alpha\in[\frac25,\frac12)$, with $c_3^*=\tilde c_I$ and $c_n^*=\tilde c_F$ for $n\ge5$, $\rho_n=(2\tilde\delta_n/(c_n^*\eta))^{1/2}$ and $\varepsilon_n=(n(n-1))^{1/2}\rho_n$, the following hold:
+  \begin{enumerate}[label=(C\arabic*)]
+    \item $\tilde c_F\eta/(2n^2)>\tilde\delta_n$, $\numSecTanMin\,\eta/2>\tilde\delta_n$ and $\pi f(0)\big(\log2-(1+\log5)/5\big)\eta>\tilde\delta_n$;
+    \item if $n=3$, $\tilde c_F\eta/192>\tilde\delta_3$;
+    \item $\varepsilon_n<1$ and $3\tilde\lambda_n>\eta\,\tilde c_3(n,\varepsilon_n)\,\rho_n$.
+  \end{enumerate}
+\end{proposition}
+
+The proof is computer-assisted (\cref{sec:seccomp}). The smallest value of $3\tilde\lambda_n/(\eta\tilde c_3\rho_n)$ that is certified is \numSecOddThree{} for $n=3$, \numSecOddFive{} for $n=5$ and \numSecOddSeven{} for $n=7$; for $n=3$, $\rho_3\le\numSecOddRthree$ and $\varepsilon_3\le\numSecOddEpsThree$.
+
+\emph{Proof of \eqref{eq:unifsec} for odd $n$.} If $x_j\ge\frac45$ for some $j$, \eqref{eq:unifsec} follows from \cref{lem:largecoord} and (C1). Otherwise, this is the proof in \cref{sec:uniform}, with $\Phi(x)-\Phi(x_d)$, $F-\ell_n$, $\abs{F'(n)}$, $\delta_n$ and $\lambda_n$ replaced by $\tilde\Phi(x_d)-\tilde\Phi(x)$, $\tilde\ell_n-G$, $G'(n)$, $\tilde\delta_n$ and $\tilde\lambda_n$, and \eqref{eq:keysec}, \cref{lem:tangentsec,prop:oddsec} in place of \eqref{eq:key}, \cref{lem:tangent,prop:odd}. In the last step, for $0<\abs w\le \rho_n$,
+\[
+  \tilde\Phi(x_d)-\tilde\Phi(x)=\frac{\tilde\lambda_n}2\abs w^2-\frac16\mathrm D^3\tilde\Phi(z)[w,w,w]\ge\frac{\abs w^2}6\big(3\tilde\lambda_n-\eta\,\tilde c_3(n,\varepsilon_n)\,\rho_n\big)>0.\qquad\qed
+\]
+
+\subsection{The computations}
+\label{sec:seccomp}
+
+The programs are \texttt{cvx\_sec.py}, \texttt{tangent\_sec.py} and \texttt{oddn\_sec.py}, which follow those of \cref{sec:unifcomp}; we list the differences.
+
+\emph{The characteristic function.} The moment series is
+\[
+  \tilde\psi(v)=\sum_{k\ge0}(-1)^k\frac{\tilde\mu_{2k}v^{2k}}{(2k)!},\qquad\tilde\mu_{2k}=\E\tilde Z^{2k}=\frac{\Gamma((2k+1)\alpha)}{\Gamma(\alpha)\tilde m_2^k},
+\]
+and the Taylor coefficients in $\eta$ of the terms with $k>40$ are bounded with Cauchy's estimates on the disk of radius $\frac1{10}$ around $\eta$. The density of $\abs{\tilde Z}$ is $Ae^{-Bx^r}$ with $A=\sqrt{\tilde m_2}/\Gamma(1+\alpha)$ and $B=\tilde m_2^{r/2}$. For $j\ge0$ and $v>0$, one integration by parts gives
+\[
+  \tilde\psi^{(j)}(v)=\mathrm{Re}\,\frac{i^{j+1}}v\int_0^\infty e^{ivx}h_j(x)\dd x,\qquad h_j(x)=\big(jx^{j-1}-rBx^{j+r-1}\big)Ae^{-Bx^r},
+\]
+and, as in \cref{lem:contour}, the path can be moved to the ray $\arg x=\omega=\frac\pi6$, since $r\omega\le\frac{5\pi}{12}<\frac\pi2$. The integral over $[10^{-10},14]$ is computed with the integrator of \citet{johansson2018numerical}, and the two tails are bounded as in \cref{lem:tails}, whose proof applies to each of the two terms of $h_j$ with the following changes. A term has the form $\hat Ax^\gamma e^{-Bx^r}$, with $(\hat A,\gamma)=(jA,\,j-1)$, present only for $j\ge1$, or $(\hat A,\gamma)=(rBA,\,j+r-1)$. So $r$ takes the place of $p$, the exponent $\gamma\ge0$ that of $p-2$, and $\log\hat A$ that of $\log A$; the Taylor coefficients of $\gamma$ replace the $p_i$ where it comes from the power $x^{p-2}$, that is, in the terms $\abs{p_i}\omega/\ell_0+\abs{p_i}$ of $\hat c_i$ and $\abs{p_i}$ of $G_i$. For $t\le t_0$ the proof uses only $t^\gamma\le1$ and $t^r\le t^2$, which hold because $\gamma\ge0$ and $r\ge2$. For $t\ge T$ it uses $t^\gamma\le t^{\gamma_M}$ and the bound $t^{r_M+i}G_i$ for the modulus of the $i$-th Taylor coefficient of the logarithm of the integrand, and we use $t^r\ge t^{r_m}$ instead of $t^p\ge t^2$, where $\gamma_M$ and $r_M$ are the largest values of $\gamma$ and $r$ on the interval of exponents and $r_m\ge2$ is the smallest value of $r$. The bound for the tail beyond $T$ is therefore that of \cref{lem:tails} with $\sup\hat A$ in place of $A_M$, with $M_k=\gamma_M+k(r_M+1)$ and $b=B_m\cos(r_M\omega)$, and with $\int_T^\infty t^{M_k}e^{-bt^{r_m}}\dd t=\Gamma\big(\frac{M_k+1}{r_m},bT^{r_m}\big)/\big(r_mb^{(M_k+1)/r_m}\big)$ as its last factor. As in \cref{lem:farj}, for $\lambda=v/2\ge3$ and $\alpha\in[\frac25,\frac12]$,
+\[
+  \abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le\frac1v\Big(\frac{U_0}{\lambda^j}+\frac{W_0+W_1\log\lambda}{\lambda^{j+2}}+\frac{X_0+X_1\log\lambda}{\lambda^{j+4}}\Big)
+\]
+with the constants of \cref{tab:farsec}. Hence $\abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le c_jv^{-\sigma_j}\log v$ for $v\ge400$, where $\sigma_0=3$, $\sigma_1=2$, $\sigma_2=3$, $\sigma_3=4$, and the constants $c_j$ are also given in \cref{tab:farsec}. Near $v=0$, $\abs{\log(\tilde\psi/E)}\le\numSecNearCr\,\eta$ on the complex disk $\abs v\le0.8$, and $\log\tilde\psi=-v^2/2-\tilde\theta v^4/8+O(v^6)$ with $\tilde\theta=1-\tilde\mu_4/3$ and $\tilde\theta/\eta\in[\numSecThetaLo,\numSecThetaHi]$.
+
+\begin{table}[t]
+  \centering
+  \caption{The constants of the far bounds for $\tilde\psi$ (upper bounds over $\frac25\le\alpha\le\frac12$), and $c_j$ with $\abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le c_jv^{-\sigma_j}\log v$ for $v\ge400$.}
+  \label{tab:farsec}
+  \small
+  \begin{tabular}{@{}crrrrrr@{}}
+    \toprule
+    $j$ & $U_0$ & $W_0$ & $W_1$ & $X_0$ & $X_1$ & $c_j$ \\
+    \midrule
+    \numSecFarTable
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emph{\Cref{prop:cvxsec}(a).} The range of $\eta$ is split into \numSecBoxes{} boxes: $[0,1/1024]$, where all bounds are proportional to $\eta$, followed by intervals whose endpoints grow by the factor $5/4$, up to $1/10$, those wider than $1/256$ being cut into the fewest equal parts of width at most $1/256$. The scheme of \cref{prop:cvx}(a) applies with the measure $\dd v$ in place of $v^{-2}\dd v$, and with one refinement: the coefficient of order $0$ in $\eta$ of the integrand, and that of its derivative in $s$, are enclosed on each cell by a centered form in $v$ (their value at the center plus the half-length of the cell times a bound for their $v$-derivative). The enclosure over the whole cell overestimates by an amount that is not small compared with $\eta$, and does not decrease with the width of the box. Since our bounds for the integrand now decay only like $v^{-2}\log^2v$ (for $s$ close to $2$), the bounds $L_j$ for $\abs{\partial_\eta D_j}$ on the cells of $[12,400]$ are taken over eight subintervals of $[0,\frac1{10}]$, and beyond $400$ we use the decay $c_jv^{-\sigma_j}\log v$ and $\int_V^\infty v^{-\sigma}\log^kv\dd v=\Gamma(k+1,(\sigma-1)\log V)/(\sigma-1)^{k+1}$. For $s\ge4096$ we use the substitution $t=v\sqrt s$, which gives $s^{7/2}\tilde{\mathcal Q}(s)\ge\numSecCvxLarge\,\eta$. The smallest lower bound for $s^{7/2}\tilde{\mathcal Q}/\eta$ is \numSecCvxMin{}, for $\eta$ close to $\frac1{10}$ and $s$ between $300$ and $500$, where the cruder bounds on $[12,400]$ matter most; on the cell $[2,2.08]$ the smallest lower bound is \numSecCvxTwo{}.
+
+\emph{\Cref{prop:cvxsec}(b).} By \cref{lem:Gder}, and since $G$ is constant at $\alpha=\frac12$,
+\begin{gather*}
+  G(3)+G'(3)(s-3)-G(s)=\int_0^\infty\big(\tilde g_s(\abs{\tilde\psi})-\tilde g_s(E)\big)\dd v,\\
+  \tilde g_s(y)=-\sqrt s\,y^s+\frac{\sqrt3\,(3+s)}6\,y^3-\sqrt3\,(3-s)\,y^3\log y,
+\end{gather*}
+and the scheme is that of \cref{prop:cvx}(b), with $24$ cells of width $\frac1{32}$ in $s$. The smallest certified margin is \numSecTanMin{}. Near $s=1$ the margin is much smaller (numerically about $0.013\,\eta$ at $s=1$ for $r=\frac52$, and negative for $r\ge2.55$), because $\tilde\psi(v)$ decays only like $v^{-r-1}$ (the density of $\tilde Z$ has the singularity $\abs z^r$ at $0$), so that for $s$ close to $1$ the tail of $\abs{\tilde\psi}^s$ costs a large part of the margin; this is why vectors with a large coordinate are treated with \cref{lem:largecoord}.
+
+\emph{\Cref{prop:oddsec}.} For the last inequality of (C1) we use $\pi f(0)\ge\numSecPif$ for $\alpha\in[\frac25,\frac12]$. Otherwise we proceed as for \cref{prop:odd}, with $\tilde\delta_n$ and $\tilde C_n$ bounded on the cells of $[0,400]$ and with the decay of the far bounds beyond. The bounds for $\abs{\partial_\eta D_j}$, $\abs{\partial_\eta T_k}$ and $\abs{\partial_\eta D_{[k]}}$ are taken over $40$ subintervals of $[0,\frac1{10}]$ on the cells of $[0,\frac32]$, where the moment series is used, over $64$ on those of $[\frac32,6]$, and over $8$ beyond: with eight subintervals the bound for $\abs{\partial_\eta T_3}$ is more than $20$ times larger near $v=\frac32$, and $6$ times larger near $v=2$, because the remainder of the expansion in $\eta$ at the midpoint, the only part evaluated over the whole interval, is large there. For $n=3$ and $\eta\ge\frac1{16}$ we also bound $\tilde\lambda_3$ from below directly, by its formula in terms of $T_1$ and $T_2$. With $g=T_2\tilde\psi^2-T_1^2\tilde\psi$, the integral of $g$ over each cell of $[0,6]$ is enclosed by its value at the center times the length, plus or minus $h^2\sup\abs{g'}$ ($h$ the half-length); beyond $6$ we use $g=\tilde\psi_{[2]}\tilde\psi^2-\tilde\psi_{[1]}^2\tilde\psi$ (the same function, written with the $\tilde\psi_{[k]}$ of \cref{sec:uniform}) and $\abs g\le b_2M^2+b_1^2M$. This gives $\tilde\lambda_3\ge\numSecLamThree\,\eta$, while the lower bound for $\tilde\lambda_3$ in terms of $\tilde{\mathcal Q}(3)$ and $\tilde C_3$, with $\tilde C_3$ estimated as for \cref{prop:odd}, is about four times smaller near $\eta=\frac1{10}$. The integral defining $\tilde c_3$ is taken over cells in $t$ up to $400$; for $t\ge400$ every $v_m$ is at least $300$, and there every factor in $f_B$ is at most a constant times $v^{-1}\log v$ (the far bounds at $V=300$), so that $f_B(t)$ is at most a constant times $(\log(\sqrt{1-\varepsilon}\,t)/(\sqrt{1-\varepsilon}\,t))^3$. For instance $\tilde c_3(3,0.05)\le\numSecCthreeA$. For $n\ge17$, $\tilde c_3(n,0.05)\le\numSecOddKu\,n^6$, and since now $\tilde\delta_{n+2}/\sqrt{n+2}\le\mu^2\tilde\delta_n/\sqrt n$, the three inequalities for the monotonicity in $n$ become
+\[
+  \Big(1+\frac2{17}\Big)^{5/2}\mu^2<1,\qquad\Big(1+\frac2{17}\Big)^{25/4}\mu<1,\qquad\Big(1+\frac2{17}\Big)^{5/2}(\eta\sup L_0)^2<1,
+\]
+with $\mu\le\numSecOddMu$; the smallest margin at $n=17$ is a factor of \numSecOddTail{}.

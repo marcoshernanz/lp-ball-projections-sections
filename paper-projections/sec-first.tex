@@ -1,0 +1,67 @@
+\section{Near the Euclidean ball}
+\label{sec:first}
+
+In this section we prove part (i) of \cref{thm:near2}; part (ii) is proved in \cref{sec:uniform}. The definitions of $Y$, $X=\varepsilon Y^{1-\alpha}$ and $Z=X/\sqrt{m_2}$ in \cref{sec:prelim}, and \cref{lem:X}, make sense for every $\alpha\in(0,1)$, and we use them in this generality. We write $N(a,\alpha)=N_{1/\alpha}(a)=\Gamma(\alpha)\E\abs{\sum_ja_jX_j}$ for $a\in\R^n$, so that
+\begin{equation}
+  N(a,\alpha)=\nu(\alpha)\,\E\Big|\sum_{j=1}^na_jZ_j\Big|,\qquad\nu(\alpha)=\Gamma(\alpha)\sqrt{m_2}=\big(\Gamma(\alpha)\Gamma(2-\alpha)\big)^{1/2}.
+  \label{eq:Nnu}
+\end{equation}
+At $\alpha=\frac12$, $Z$ is a standard Gaussian variable $G$, $\nu(\frac12)=\sqrt{\pi/2}$ and $N(a,\frac12)=\abs a$. As in \cref{app:profile}, let $\gamma$ be Euler's constant and
+\[
+  \Lambda(g)=2\log\abs g+\log2+\gamma,\qquad\text{so that }\E\Lambda(G)=0\text{ and }\E\big[G^2\Lambda(G)\big]=2.
+\]
+\subsection{The derivative at the Gaussian}
+
+\begin{lemma}
+  \label{lem:dgauss}
+  Let $f\colon\R\to\R$ be continuously differentiable with $f'$ bounded. Then $\alpha\mapsto\E f(Z)$ is continuously differentiable on $(0,1)$, and
+  \[
+    \frac{\dd}{\dd\alpha}\E f(Z)\Big|_{\alpha=\frac12}=\E\big[f(G)\Lambda(G)\big]+\E\big[f'(G)\,G\,\big(1-\Lambda(G)\big)\big].
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $\bar f(z)=\frac12(f(z)+f(-z))$. Then
+  \[
+    \E f(Z)=\frac1{\Gamma(\alpha)}\int_0^\infty\bar f(z)\,y^{\alpha-1}e^{-y}\dd y,\qquad z=\frac{y^{1-\alpha}}{\sqrt{m_2(\alpha)}},
+  \]
+  and $\partial_\alpha z=-z(\log y+c(\alpha))$ with $c$ as in \cref{app:profile}. The $\alpha$-derivative of the integrand is
+  \[
+    \Big(\bar f(z)\big(\log y-\Psi(\alpha)\big)-\bar f'(z)\,z\,\big(\log y+c(\alpha)\big)\Big)\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}.
+  \]
+  For $\alpha$ in a compact interval $[\alpha',\alpha'']\subset(0,1)$ we have $z\le C(1+y)$ and $\abs{\bar f(z)}\le\abs{f(0)}+z\sup\abs{f'}$, so this is at most $C(1+y)(1+\abs{\log y})(1+y^{\alpha'-1})e^{-y}$, which is integrable. Hence we may differentiate under the integral sign, and the derivative, $\E[f(Z)\Xi]-\E[f'(Z)Z(\log Y+c(\alpha))]$ with $\Xi={\log Y-\Psi(\alpha)}$, is continuous in $\alpha$. At $\alpha=\frac12$, $Z$ has the law of $G$, $\Xi=\Lambda(Z)$ and $\log Y+c(\frac12)=\Lambda(Z)-1$, by the identities of \cref{app:profile}.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:first}
+  For every $n$ and every unit vector $a\in\R^n$, the function $\alpha\mapsto N(a,\alpha)$ is differentiable at $\alpha=\frac12$, and
+  \[
+    \partial_\alpha N(a,\alpha)\big|_{\alpha=\frac12}=-H(a),\qquad H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2),
+  \]
+  with $0\log0=0$.
+\end{proposition}
+
+\begin{proof}
+  If $a=\pm e_j$, then $N(a,\alpha)=\Gamma(\alpha)m_1=1$ for every $\alpha$, and $H(a)=0$. Otherwise $a$ has at least two nonzero coordinates. For $\alpha_1,\dots,\alpha_n\in(0,1)$ let $\Phi(\alpha_1,\dots,\alpha_n)=\E\abs{\sum_ja_jZ_j}$, where the $Z_j$ are independent and $Z_j$ has the law of $Z$ at the parameter $\alpha_j$. Fix $j$ and let $k_j(z)=\E\abs{a_jz+W_j}$ with $W_j=\sum_{i\ne j}a_iZ_i$. Since $W_j$ has a density, $k_j'(z)=a_j\E\,\mathrm{sgn}(a_jz+W_j)$ is continuous and bounded, so \cref{lem:dgauss} gives the partial derivative $\partial_j\Phi$, and dominated convergence shows that it is continuous in $(\alpha_1,\dots,\alpha_n)$; here we also use that $k_j$ and $k_j'$ depend continuously on the $\alpha_i$ with $i\ne j$, which follows from the weak continuity of the law of $W_j$ in these parameters, the local boundedness of its second moment (for $k_j$) and the absence of atoms in that law (for $k_j'$). Hence $\frac{\dd}{\dd\alpha}\Phi(\alpha,\dots,\alpha)=\sum_j\partial_j\Phi(\alpha,\dots,\alpha)$.
+
+  At $\alpha_1=\dots=\alpha_n=\frac12$, $W_j=\sigma \zeta$ with $\sigma^2=1-a_j^2>0$ and $\zeta$ standard Gaussian. Write $\rho=a_j$, let $V$ be a standard Gaussian variable independent of $\zeta$, and $U=\rho V+\sigma \zeta$. By \cref{lem:dgauss}, writing $\abs U=\mathrm{sgn}(U)(\rho V+\sigma \zeta)$,
+  \[
+    \partial_j\Phi=\E\big[\abs U\Lambda(V)\big]+\rho\,\E\big[\mathrm{sgn}(U)\,V\,(1-\Lambda(V))\big]=\rho\,\E\big[\mathrm{sgn}(U)V\big]+\sigma\,\E\big[\mathrm{sgn}(U)\,\zeta\,\Lambda(V)\big].
+  \]
+  The pair $(U,V)$ is standard Gaussian with correlation $\rho$, so $\E[\mathrm{sgn}(U)V]=\rho\E\abs U=\rho\sqrt{2/\pi}$. For fixed $v$, Gaussian integration by parts gives $\E[\mathrm{sgn}(\rho v+\sigma \zeta)\zeta]=\sqrt{2/\pi}\,e^{-\rho^2v^2/(2\sigma^2)}$. Since $1+\rho^2/\sigma^2=1/\sigma^2$, $\Lambda(\sigma g)=\Lambda(g)+\log\sigma^2$ and $\E\Lambda(G)=0$,
+  \[
+    \sigma\,\E\big[\mathrm{sgn}(U)\zeta \Lambda(V)\big]=\frac{\sigma}{\pi}\int_{-\infty}^\infty e^{-v^2/(2\sigma^2)}\Lambda(v)\dd v=\sqrt{\frac2\pi}\,\sigma^2\,\E\Lambda(\sigma G)=\sqrt{\frac2\pi}\,\sigma^2\log\sigma^2.
+  \]
+  Hence $\partial_j\Phi=\sqrt{2/\pi}\,\big(a_j^2+(1-a_j^2)\log(1-a_j^2)\big)$, and the sum over $j$ is $\sqrt{2/\pi}\,(1-H(a))$. Finally, $\Phi(\frac12,\dots,\frac12)=\sqrt{2/\pi}$ and $\nu'(\frac12)/\nu(\frac12)=\frac12(\Psi(\frac12)-\Psi(\frac32))=-1$, so by \eqref{eq:Nnu}
+  \[
+    \partial_\alpha N(a,\alpha)\big|_{\alpha=\frac12}=\sqrt{\frac\pi2}\Big(-\sqrt{\frac2\pi}+\sqrt{\frac2\pi}\,\big(1-H(a)\big)\Big)=-H(a).\qedhere
+  \]
+\end{proof}
+
+Since $\alpha-\frac12=(2-q)/(2q)=-(q-2)/4+O((q-2)^2)$, \cref{prop:first} and \eqref{eq:bn} give the formula for projections in \cref{thm:near2}(i). Three special cases serve as checks: $H(e_1)=0$, in accordance with $N(e_1,\alpha)=1$; $H((e_1+e_2)/\sqrt2)=\log2$, in accordance with $N((e_1+e_2)/\sqrt2,\alpha)=2^{1/2-\alpha}$ (\cref{lem:constants}); and $H(d_n)=-(n-1)\log(1-\frac1n)$ for $d_n=(e_1+\dots+e_n)/\sqrt n$, which increases to $1$ as $n\to\infty$; this limit is the derivative at $\alpha=\frac12$ of $-\Gamma(\alpha)g(q)=-\sqrt{2(1-\alpha)/\sin(\pi\alpha)}$, in accordance with $N(d_n,\alpha)\to\Gamma(\alpha)g(q)$.
+
+The function $h(x)=-(1-x)\log(1-x)$ satisfies $h(0)=h(1)=0$ and $h''(x)=-1/(1-x)\le-1$ on $[0,1)$, so $H(a)=\sum_jh(a_j^2)$ is a strictly Schur-concave function of $(a_1^2,\dots,a_n^2)$.
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:near2}}{the theorem near 2}(i)}
+
+Part (i) follows from \cref{prop:first}, as explained after it. Combined with bounds on the second derivatives in the exponent, it identifies the extremal hyperplanes in each fixed dimension for exponents close to $2$, but only in a range that may shrink with the dimension, since the gap $H(d_n)-H(a)$ between the diagonal and a nearby unit vector $a$ is of order $\abs{a-d_n}^2/n$. \Cref{sec:uniform} reaches a range of exponents independent of $n$ through the bound of Haagerup and the convexity of the corresponding one-variable function.

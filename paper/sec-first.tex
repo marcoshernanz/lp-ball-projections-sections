@@ -1,0 +1,150 @@
+\section{Near the Euclidean ball}
+\label{sec:first}
+
+In this section we prove part (i) of \cref{thm:near2} and collect the facts about sections that \cref{sec:sections} uses; parts (ii) and (iii) are proved in \cref{sec:uniform,sec:sections}. The definitions of $Y$, $X=\varepsilon Y^{1-\alpha}$ and $Z=X/\sqrt{m_2}$ in \cref{sec:prelim}, and \cref{lem:X}, make sense for every $\alpha\in(0,1)$, and we use them in this generality. We write $N(a,\alpha)=N_{1/\alpha}(a)=\Gamma(\alpha)\E\abs{\sum_ja_jX_j}$ for $a\in\R^n$, so that
+\begin{equation}
+  N(a,\alpha)=\nu(\alpha)\,\E\Big|\sum_{j=1}^na_jZ_j\Big|,\qquad\nu(\alpha)=\Gamma(\alpha)\sqrt{m_2}=\big(\Gamma(\alpha)\Gamma(2-\alpha)\big)^{1/2}.
+  \label{eq:Nnu}
+\end{equation}
+At $\alpha=\frac12$, $Z$ is a standard Gaussian variable $G$, $\nu(\frac12)=\sqrt{\pi/2}$ and $N(a,\frac12)=\abs a$. As in \cref{app:profile}, let $\gamma$ be Euler's constant and
+\[
+  \Lambda(g)=2\log\abs g+\log2+\gamma,\qquad\text{so that }\E\Lambda(G)=0\text{ and }\E\big[G^2\Lambda(G)\big]=2.
+\]
+For sections we also use, with $\varepsilon$ and $Y$ as before,
+\[
+  \tilde Z=\frac{\varepsilon Y^\alpha}{\sqrt{\tilde m_2}},\qquad\tilde m_2(\alpha)=\E Y^{2\alpha}=\frac{\Gamma(3\alpha)}{\Gamma(\alpha)},\qquad\tilde\psi(v;\alpha)=\E\cos(v\tilde Z).
+\]
+At $\alpha=\frac12$, $\tilde Z$ is a standard Gaussian variable as well.
+
+\subsection{The derivative at the Gaussian}
+
+\begin{lemma}
+  \label{lem:dgauss}
+  Let $f\colon\R\to\R$ be continuously differentiable with $f'$ bounded. Then $\alpha\mapsto\E f(Z)$ and $\alpha\mapsto\E f(\tilde Z)$ are continuously differentiable on $(0,1)$, and
+  \begin{align*}
+    \frac{\dd}{\dd\alpha}\E f(Z)\Big|_{\alpha=\frac12}&=\E\big[f(G)\Lambda(G)\big]+\E\big[f'(G)\,G\,\big(1-\Lambda(G)\big)\big],\\
+    \frac{\dd}{\dd\alpha}\E f(\tilde Z)\Big|_{\alpha=\frac12}&=\E\big[f(G)\Lambda(G)\big]-\E\big[f'(G)\,G\,\big(3-\Lambda(G)\big)\big].
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  Let $\bar f(z)=\frac12(f(z)+f(-z))$. Then
+  \[
+    \E f(Z)=\frac1{\Gamma(\alpha)}\int_0^\infty\bar f(z)\,y^{\alpha-1}e^{-y}\dd y,\qquad z=\frac{y^{1-\alpha}}{\sqrt{m_2(\alpha)}},
+  \]
+  and $\partial_\alpha z=-z(\log y+c(\alpha))$ with $c$ as in \cref{app:profile}. The $\alpha$-derivative of the integrand is
+  \[
+    \Big(\bar f(z)\big(\log y-\Psi(\alpha)\big)-\bar f'(z)\,z\,\big(\log y+c(\alpha)\big)\Big)\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}.
+  \]
+  For $\alpha$ in a compact interval $[\alpha',\alpha'']\subset(0,1)$ we have $z\le C(1+y)$ and $\abs{\bar f(z)}\le\abs{f(0)}+z\sup\abs{f'}$, so this is at most $C(1+y)(1+\abs{\log y})(1+y^{\alpha'-1})e^{-y}$, which is integrable. Hence we may differentiate under the integral sign, and the derivative, $\E[f(Z)\Xi]-\E[f'(Z)Z(\log Y+c(\alpha))]$ with $\Xi={\log Y-\Psi(\alpha)}$, is continuous in $\alpha$. At $\alpha=\frac12$, $Z$ has the law of $G$, $\Xi=\Lambda(Z)$ and $\log Y+c(\frac12)=\Lambda(Z)-1$, by the identities of \cref{app:profile}. For $\tilde Z$ the same argument applies with $z=y^\alpha/\sqrt{\tilde m_2(\alpha)}$, for which $\partial_\alpha z=z(\log y-\tilde c(\alpha))$ with $\tilde c(\alpha)=\frac12\partial_\alpha\log\tilde m_2(\alpha)=\frac12(3\Psi(3\alpha)-\Psi(\alpha))$. At $\alpha=\frac12$, $\tilde c(\frac12)=\Psi(\frac12)+3$, so that $\log Y-\tilde c(\frac12)=\Xi-3=\Lambda(\tilde Z)-3$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:first}
+  For every $n$ and every unit vector $a\in\R^n$, the function $\alpha\mapsto N(a,\alpha)$ is differentiable at $\alpha=\frac12$, and
+  \[
+    \partial_\alpha N(a,\alpha)\big|_{\alpha=\frac12}=-H(a),\qquad H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2),
+  \]
+  with $0\log0=0$.
+\end{proposition}
+
+\begin{proof}
+  If $a=\pm e_j$, then $N(a,\alpha)=\Gamma(\alpha)m_1=1$ for every $\alpha$, and $H(a)=0$. Otherwise $a$ has at least two nonzero coordinates. For $\alpha_1,\dots,\alpha_n\in(0,1)$ let $\Phi(\alpha_1,\dots,\alpha_n)=\E\abs{\sum_ja_jZ_j}$, where the $Z_j$ are independent and $Z_j$ has the law of $Z$ at the parameter $\alpha_j$. Fix $j$ and let $k_j(z)=\E\abs{a_jz+W_j}$ with $W_j=\sum_{i\ne j}a_iZ_i$. Since $W_j$ has a density, $k_j'(z)=a_j\E\,\mathrm{sgn}(a_jz+W_j)$ is continuous and bounded, so \cref{lem:dgauss} gives the partial derivative $\partial_j\Phi$, and dominated convergence shows that it is continuous in $(\alpha_1,\dots,\alpha_n)$; here we also use that $k_j$ and $k_j'$ depend continuously on the $\alpha_i$ with $i\ne j$, which follows from the weak continuity of the law of $W_j$ in these parameters, the local boundedness of its second moment (for $k_j$) and the absence of atoms in that law (for $k_j'$). Hence $\frac{\dd}{\dd\alpha}\Phi(\alpha,\dots,\alpha)=\sum_j\partial_j\Phi(\alpha,\dots,\alpha)$.
+
+  At $\alpha_1=\dots=\alpha_n=\frac12$, $W_j=\sigma \zeta$ with $\sigma^2=1-a_j^2>0$ and $\zeta$ standard Gaussian. Write $\rho=a_j$, let $V$ be a standard Gaussian variable independent of $\zeta$, and $U=\rho V+\sigma \zeta$. By \cref{lem:dgauss}, writing $\abs U=\mathrm{sgn}(U)(\rho V+\sigma \zeta)$,
+  \[
+    \partial_j\Phi=\E\big[\abs U\Lambda(V)\big]+\rho\,\E\big[\mathrm{sgn}(U)\,V\,(1-\Lambda(V))\big]=\rho\,\E\big[\mathrm{sgn}(U)V\big]+\sigma\,\E\big[\mathrm{sgn}(U)\,\zeta\,\Lambda(V)\big].
+  \]
+  The pair $(U,V)$ is standard Gaussian with correlation $\rho$, so $\E[\mathrm{sgn}(U)V]=\rho\E\abs U=\rho\sqrt{2/\pi}$. For fixed $v$, Gaussian integration by parts gives $\E[\mathrm{sgn}(\rho v+\sigma \zeta)\zeta]=\sqrt{2/\pi}\,e^{-\rho^2v^2/(2\sigma^2)}$. Since $1+\rho^2/\sigma^2=1/\sigma^2$, $\Lambda(\sigma g)=\Lambda(g)+\log\sigma^2$ and $\E\Lambda(G)=0$,
+  \[
+    \sigma\,\E\big[\mathrm{sgn}(U)\zeta \Lambda(V)\big]=\frac{\sigma}{\pi}\int_{-\infty}^\infty e^{-v^2/(2\sigma^2)}\Lambda(v)\dd v=\sqrt{\frac2\pi}\,\sigma^2\,\E\Lambda(\sigma G)=\sqrt{\frac2\pi}\,\sigma^2\log\sigma^2.
+  \]
+  Hence $\partial_j\Phi=\sqrt{2/\pi}\,\big(a_j^2+(1-a_j^2)\log(1-a_j^2)\big)$, and the sum over $j$ is $\sqrt{2/\pi}\,(1-H(a))$. Finally, $\Phi(\frac12,\dots,\frac12)=\sqrt{2/\pi}$ and $\nu'(\frac12)/\nu(\frac12)=\frac12(\Psi(\frac12)-\Psi(\frac32))=-1$, so by \eqref{eq:Nnu}
+  \[
+    \partial_\alpha N(a,\alpha)\big|_{\alpha=\frac12}=\sqrt{\frac\pi2}\Big(-\sqrt{\frac2\pi}+\sqrt{\frac2\pi}\,\big(1-H(a)\big)\Big)=-H(a).\qedhere
+  \]
+\end{proof}
+
+Since $\alpha-\frac12=(2-q)/(2q)=-(q-2)/4+O((q-2)^2)$, \cref{prop:first} and \eqref{eq:bn} give the formula for projections in \cref{thm:near2}(i). Three special cases serve as checks: $H(e_1)=0$, in accordance with $N(e_1,\alpha)=1$; $H((e_1+e_2)/\sqrt2)=\log2$, in accordance with $N((e_1+e_2)/\sqrt2,\alpha)=2^{1/2-\alpha}$ (\cref{lem:constants}); and $H(d_n)=-(n-1)\log(1-\frac1n)$ for $d_n=(e_1+\dots+e_n)/\sqrt n$, which increases to $1$ as $n\to\infty$; this limit is the derivative at $\alpha=\frac12$ of $-\Gamma(\alpha)g(q)=-\sqrt{2(1-\alpha)/\sin(\pi\alpha)}$, in accordance with $N(d_n,\alpha)\to\Gamma(\alpha)g(q)$.
+
+The function $h(x)=-(1-x)\log(1-x)$ satisfies $h(0)=h(1)=0$ and $h''(x)=-1/(1-x)\le-1$ on $[0,1)$, so $H(a)=\sum_jh(a_j^2)$ is a strictly Schur-concave function of $(a_1^2,\dots,a_n^2)$.
+
+\subsection{Regularity}
+
+For sections we need the following bounds for the characteristic function $\tilde\psi$ of $\tilde Z$.
+
+\begin{lemma}
+  \label{lem:regs}
+  Let $0<\alpha_-<\alpha_+<1$. There is a constant $C$ such that for $\alpha\in[\alpha_-,\alpha_+]$, $v\ge0$, $i\in\{0,1,2\}$ and $k\in\{0,1,2,3,4\}$,
+  \[
+    \abs{\partial_\alpha^i\partial_v^k\tilde\psi(v;\alpha)}\le C\min\{1,v^{-2}\},\qquad\text{and}\qquad\abs{\partial_\alpha^i\tilde\psi(v;\alpha)}\le Cv^4\ \text{ if }i\ge1.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $r=1/\alpha$ and $\mu=\sqrt{\tilde m_2(\alpha)}$. Since $\abs{\varepsilon Y^\alpha}^r=Y$, the density of $\tilde Z$ is $\tilde f(z)=\kappa e^{-(\mu\abs z)^r}$, where $\kappa=\mu/(2\Gamma(1+\alpha))$. Let $f_k(z)=z^k\tilde f(z)$ for $z\ge0$; then $\partial_v^k\tilde\psi(v)=\pm2\int_0^\infty f_k(z)w(vz)\dd z$, with $w=\cos$ for even $k$ and $w=\sin$ for odd $k$. The function $f_k$ is smooth in $(z,\alpha)$ on $(0,\infty)\times[\alpha_-,\alpha_+]$, and since $r\ge1/\alpha_+>1$, for $i,l\le2$
+  \[
+    \abs{\partial_\alpha^i\partial_z^lf_k(z)}\le C\big(1+z^{1/\alpha_+-2}\big)\big(1+\abs{\log z}\big)^2e^{-bz}
+  \]
+  for some $b>0$: the derivatives in $z$ produce the factors $z^{r-1}$ and $z^{r-2}$ at most, and the derivatives in $\alpha$ factors $\log(\mu z)$ and powers of $(\mu z)^r$. Moreover $f_k(0)=0$ if $k\ge1$, and $f_k'(0)=0$ if $k\ne1$, because $\tilde f'(z)=-\kappa r\mu^rz^{r-1}e^{-(\mu z)^r}$ tends to $0$ as $z\to0$; the same holds for the $\alpha$-derivatives of $f_k$. Two integrations by parts give, for $v>0$,
+  \begin{align*}
+    \int_0^\infty f_k(z)\cos(vz)\dd z&=-\frac{f_k'(0)}{v^2}-\frac1{v^2}\int_0^\infty f_k''(z)\cos(vz)\dd z,\\
+    \int_0^\infty f_k(z)\sin(vz)\dd z&=\frac{f_k(0)}v-\frac1{v^2}\int_0^\infty f_k''(z)\sin(vz)\dd z.
+  \end{align*}
+  Differentiating $i$ times in $\alpha$ under the integral signs, which the bound above allows, we get $\abs{\partial_\alpha^i\partial_v^k\tilde\psi}\le2v^{-2}\int_0^\infty\abs{\partial_\alpha^if_k''}\dd z\le Cv^{-2}$, and directly $\abs{\partial_\alpha^i\partial_v^k\tilde\psi}\le2\int_0^\infty\abs{\partial_\alpha^if_k}\dd z\le C$. For the second claim, $\partial_\alpha^i\tilde\psi$ is even in $v$, and $\partial_\alpha^i\tilde\psi(0)=\partial_\alpha^i\partial_v^2\tilde\psi(0)=0$ for $i\ge1$ because $\tilde\psi(0)=1$ and $\E\tilde Z^2=1$; so Taylor's theorem in $v$ and the case $k=4$ give the bound.
+\end{proof}
+
+\subsection{Sections}
+
+In this subsection we write $r$ for the exponent of the ball, to avoid a clash with $p=q/(q-1)$. Let $r>1$, let $\xi_1,\dots,\xi_n$ be independent random variables with density $e^{-\abs x^r}/(2\Gamma(1+1/r))$, and let $a$ be a unit vector. Since $\int_{a^\perp}e^{-\norm x_r^r}\dd x=\int_0^\infty e^{-s}\vol_{n-1}(a^\perp\cap s^{1/r}B_r^n)\dd s$, and the density of $\langle a,\xi\rangle$ at $0$ is $(2\Gamma(1+1/r))^{-n}\int_{a^\perp}e^{-\norm x_r^r}\dd x$, we have
+\[
+  \Gamma\Big(1+\frac{n-1}r\Big)\vol_{n-1}\big(B_r^n\cap a^\perp\big)=\Big(2\Gamma\Big(1+\frac1r\Big)\Big)^nf_{\langle a,\xi\rangle}(0),
+\]
+where $f_V$ denotes the density of a random variable $V$. For $a=e_n$ the left-hand side involves $\vol(B_r^{n-1})$, so
+\begin{equation}
+  \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}=\frac{f_{\langle a,\xi\rangle}(0)}{f_{\xi_1}(0)}.
+  \label{eq:secvol}
+\end{equation}
+With $\alpha=1/r$, $\abs{\xi_1}^r$ has the $\mathrm{Gamma}(\alpha)$ distribution, so $\xi_1$ has the law of $\varepsilon Y^\alpha$ and $\xi_1/\sqrt{\tilde m_2}$ that of $\tilde Z$. The right-hand side of \eqref{eq:secvol} does not change if each $\xi_j$ is divided by $\sqrt{\tilde m_2}$. So, with $\tilde Z_1,\dots,\tilde Z_n$ independent copies of $\tilde Z$, we let, for $a\in\R^n\setminus\{0\}$ and $\alpha\in(0,1)$,
+\begin{equation}
+  \tilde N(a,\alpha)=\frac{f_{\langle a,\tilde Z\rangle}(0)}{f_{\tilde Z}(0)}=\frac1{\pi f_{\tilde Z}(0)}\int_0^\infty\prod_{j=1}^n\tilde\psi(a_jv;\alpha)\dd v,\qquad f_{\tilde Z}(0)=\frac{\sqrt{\tilde m_2(\alpha)}}{2\Gamma(1+\alpha)}.
+  \label{eq:Nsfourier}
+\end{equation}
+The integral converges absolutely by \cref{lem:regs}, and the second expression is the Fourier inversion formula. The function $\tilde N(\cdot,\alpha)$ is positively homogeneous of degree $-1$, and $\tilde N(a,\frac12)=1$ for unit vectors $a$, because at $\alpha=\frac12$ the variable $\langle a,\tilde Z\rangle$ is standard Gaussian.
+
+\begin{proposition}
+  \label{prop:firstsec}
+  For every $n$ and every unit vector $a\in\R^n$, the function $\alpha\mapsto\tilde N(a,\alpha)$ is differentiable at $\alpha=\frac12$, and $\partial_\alpha\tilde N(a,\alpha)|_{\alpha=\frac12}=-H(a)$.
+\end{proposition}
+
+\begin{proof}
+  If $a=\pm e_j$, then $\tilde N(a,\alpha)=1$ for every $\alpha$, and $H(a)=0$. Otherwise $a$ has at least two nonzero coordinates. For $\alpha_1,\dots,\alpha_n\in[\frac13,\frac23]$ let
+  \[
+    \Theta(\alpha_1,\dots,\alpha_n)=\frac1\pi\int_0^\infty\prod_{j=1}^n\tilde\psi(a_jv;\alpha_j)\dd v,
+  \]
+  and let $a_l$ be a coordinate of largest absolute value. By \cref{lem:regs}, the derivative of the integrand in $\alpha_j$ is bounded by $C\min\{1,(a_lv)^{-2}\}$, since either $j=l$ or the factor $\tilde\psi(a_lv;\alpha_l)$ is bounded by this quantity. Hence $\Theta$ has continuous partial derivatives, obtained by differentiating under the integral sign, and $\frac{\dd}{\dd\alpha}\Theta(\alpha,\dots,\alpha)=\sum_j\partial_j\Theta(\alpha,\dots,\alpha)$.
+
+  At $\alpha_1=\dots=\alpha_n=\frac12$ we have $\prod_{i\ne j}\tilde\psi(a_iv;\frac12)=e^{-\sigma^2v^2/2}$ with $\sigma^2=1-a_j^2>0$. Write $\rho=a_j$. By \cref{lem:dgauss} with $f(z)=\cos(\rho vz)$,
+  \[
+    \partial_\alpha\tilde\psi(\rho v;\alpha)\big|_{\alpha=\frac12}=\E\big[\cos(\rho vG)\Lambda(G)\big]+\rho v\,\E\big[\sin(\rho vG)\,G\,\big(3-\Lambda(G)\big)\big].
+  \]
+  Let $k(g)=(2\pi\sigma^2)^{-1/2}e^{-\rho^2g^2/(2\sigma^2)}$, so that
+  \[
+    \frac1\pi\int_0^\infty e^{-\sigma^2v^2/2}\cos(\rho vg)\dd v=k(g),\qquad\frac1\pi\int_0^\infty\rho ve^{-\sigma^2v^2/2}\sin(\rho vg)\dd v=-k'(g)=\frac{\rho^2g}{\sigma^2}\,k(g).
+  \]
+  By Fubini's theorem,
+  \[
+    \partial_j\Theta=\E\big[k(G)\Lambda(G)\big]+\frac{\rho^2}{\sigma^2}\,\E\big[k(G)\,G^2\big(3-\Lambda(G)\big)\big].
+  \]
+  Since $1+\rho^2/\sigma^2=1/\sigma^2$, we have $\E[k(G)u(G)]=(2\pi)^{-1/2}\E u(\sigma G)$ for every function $u$ with $\E\abs{u(\sigma G)}<\infty$. With $\Lambda(\sigma g)=\Lambda(g)+\log\sigma^2$, $\E\Lambda(G)=0$ and $\E[G^2\Lambda(G)]=2$ this gives
+  \[
+    \partial_j\Theta=\frac1{\sqrt{2\pi}}\Big(\log\sigma^2+\rho^2\big(1-\log\sigma^2\big)\Big)=\frac1{\sqrt{2\pi}}\Big(a_j^2+(1-a_j^2)\log(1-a_j^2)\Big),
+  \]
+  and the sum over $j$ is $(1-H(a))/\sqrt{2\pi}$. Finally, $\Theta(\frac12,\dots,\frac12)=f_{\tilde Z}(0)|_{\alpha=\frac12}=(2\pi)^{-1/2}$, and the logarithmic derivative of $f_{\tilde Z}(0)$, which is $\frac12(3\Psi(3\alpha)-\Psi(\alpha))-\Psi(1+\alpha)$, equals $1$ at $\alpha=\frac12$. Hence $\partial_\alpha\tilde N(a,\alpha)|_{\alpha=\frac12}=(1-H(a))-1=-H(a)$.
+\end{proof}
+
+With $\alpha=1/r$, \cref{prop:firstsec} and \eqref{eq:secvol} give the formula for sections in \cref{thm:near2}(i). That the two formulas agree is consistent with polarity: for $q>1$ the polar body of $\Proj_{a^\perp}B_q^n$ in $a^\perp$ is $B_p^n\cap a^\perp$ with $p=q/(q-1)$; the volume product of a symmetric convex body is largest at ellipsoids, in particular at the Euclidean ball (the Blaschke--Santal\'o inequality), hence stationary there, and $p-2=-(q-2)+O((q-2)^2)$. So the product of the normalized volumes of $\Proj_{a^\perp}B_q^n$ and $B_p^n\cap a^\perp$ should be $1+o(q-2)$ for every $a$, as it is by (i). Our proofs do not use this.
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:near2}}{the theorem near 2}(i)}
+
+Part (i) follows from \cref{prop:first,prop:firstsec}, as explained after each of them. Combined with bounds on the second derivatives in the exponent, it identifies the extremal hyperplanes in each fixed dimension for exponents close to $2$, but only in a range that may shrink with the dimension, since the gap $H(d_n)-H(a)$ between the diagonal and a nearby unit vector $a$ is of order $\abs{a-d_n}^2/n$. \Cref{sec:uniform,sec:sections} reach ranges of exponents independent of $n$ through the bounds of Haagerup and of Ball, and the convexity of the corresponding one-variable functions.

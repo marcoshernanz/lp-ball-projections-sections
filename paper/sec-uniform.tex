@@ -1,0 +1,292 @@
+\section{Minimal projections near \texorpdfstring{$q=2$}{q = 2} in every dimension}
+\label{sec:uniform}
+
+In this section we prove \cref{thm:near2}(ii). We write $\alpha=\frac1q\in(\frac12,\alpha_2]$ with $\alpha_2=\frac{10}{19}=\frac1{1.9}$, and
+\[
+  \eta=\alpha-\tfrac12\in(0,\eta_2],\qquad\eta_2=\tfrac1{38}.
+\]
+As in \cref{sec:two}, $\psi=\psi(\cdot\,;\alpha)$ is the characteristic function of $Z=X/\sqrt{m_2}$ and $E(v)=e^{-v^2/2}$; we also write $D=\psi-E$ and $D_j=\partial_v^jD$. For $n\ge2$ let $\Delta_n=\{x\in[0,1]^n:\sum_jx_j=1\}$, $x_d=(\frac1n,\dots,\frac1n)$, and for $x\in\Delta_n$
+\begin{equation}
+  \Phi(x)=\E\Big|\sum_{j=1}^n\sqrt{x_j}\,Z_j\Big|=\frac2\pi\int_0^\infty\big(1-P_x(u)\big)\frac{\dd u}{u^2},\qquad P_x(u)=\prod_{j=1}^n\psi\big(\sqrt{x_j}\,u\big),
+  \label{eq:Phi}
+\end{equation}
+by \eqref{eq:fourier}. Since $X$ is symmetric, \eqref{eq:Nnu} gives $N_q(a)=\nu(\alpha)\Phi(x)$ for unit vectors $a$, where $x=(a_1^2,\dots,a_n^2)$, and $x=x_d$ exactly when $a$ is one of the vectors $(\pm1,\dots,\pm1)/\sqrt n$. By \eqref{eq:bn}, \cref{thm:near2}(ii) is therefore the statement that for every $n\ge3$ and every $\alpha\in(\frac12,\alpha_2]$,
+\begin{equation}
+  \Phi(x)>\Phi(x_d)\qquad\text{for every }x\in\Delta_n\setminus\{x_d\}.
+  \label{eq:unif}
+\end{equation}
+We work with Haagerup's function of $Z$, $F=F_q/\sqrt{m_2}$; by \eqref{eq:F},
+\begin{equation}
+  F(s)=\frac2{\pi\sqrt s}\int_0^\infty\big(1-\abs{\psi(v)}^s\big)\frac{\dd v}{v^2}\qquad(s\ge1).
+  \label{eq:Fz}
+\end{equation}
+At $\alpha=\frac12$ both $F$ and $\Phi$ are constant, equal to $\sqrt{2/\pi}$, so all the inequalities of this section are perturbative, with margins proportional to $\eta$. To first order they are explicit: for an even integer $s=n$ we have $F(n)=\Phi(x_d)$ (\cref{lem:refined} below), and \cref{prop:first} gives
+\[
+  F(n)=\sqrt{\frac2\pi}\,\Big(1+\eta\Big(1+(n-1)\log\Big(1-\frac1n\Big)\Big)\Big)+O(\eta^2).
+\]
+The coefficient of $\eta$, as a function of a real variable $s\ge1$ in place of $n$, is convex, with second derivative $\sqrt{2/\pi}\,s^{-2}(s-1)^{-1}$. The proof rests on two corresponding properties of $F$ itself, uniform in $\alpha$: convexity on $[2,\infty)$, and, on $[1,2]$, that $F$ lies above its tangent line at $s=3$ (\cref{prop:cvx}). Numerically, both persist down to $q\approx1.85$, but the second one fails at $q=1.8$, so this route cannot reach much below $q=1.9$. Convexity itself fails near $s=1$: numerically, at $q=1.95$, $F''<0$ near $s=1$. Heuristically, where $E$ is negligible, $\abs\psi$ is of order $\eta/v$, and these values of $v$ contribute to $F''(s)$ the negative term $-(2/(\pi\sqrt s))\int\abs\psi^s\log^2\abs\psi\,v^{-2}\dd v$, which is of order $\eta^s$ up to logarithmic factors. For $s$ close to $1$ this is of first order in $\eta$, but it is not seen by the expansion above, which is not uniform near $s=1$; numerically, it outweighs the positive terms there.
+
+\subsection{Haagerup's function and the diagonal}
+
+\begin{lemma}
+  \label{lem:refined}
+  For $x\in\Delta_n$, with $s_j=1/x_j$ and $t_-=\max\{-t,0\}$,
+  \[
+    \Phi(x)\ge\sum_{j:\,x_j>0}x_jF(s_j)+\frac4\pi\int_0^\infty P_x(u)_-\frac{\dd u}{u^2},
+  \]
+  with equality for $x=x_d$. In particular $\Phi(x_d)=F(n)+\delta_n$, where
+  \[
+    \delta_n=\frac4{\pi\sqrt n}\int_{\{\psi<0\}}\abs{\psi(v)}^n\frac{\dd v}{v^2}
+  \]
+  for odd $n$, while $\delta_n=0$ for even $n$.
+\end{lemma}
+
+\begin{proof}
+  We have $1-P_x=1-\abs{P_x}+2(P_x)_-$. As in the proof of \cref{lem:haagerup}, the arithmetic-geometric mean inequality gives $\abs{P_x(u)}\le\sum_{x_j>0}x_j\abs{\psi(\sqrt{x_j}\,u)}^{s_j}$, with equality if all the $x_j$ are equal, and the substitution $v=\sqrt{x_j}\,u$ gives
+  \[
+    \frac2\pi\int_0^\infty\big(1-\abs{\psi(\sqrt{x_j}\,u)}^{s_j}\big)\frac{\dd u}{u^2}=F(s_j).
+  \]
+  For $x=x_d$, $P_x(u)=\psi(u/\sqrt n)^n$, whose negative part is $\abs{\psi(u/\sqrt n)}^n$ where $\psi(u/\sqrt n)<0$ if $n$ is odd, and $0$ if $n$ is even; substitute $v=u/\sqrt n$.
+\end{proof}
+
+For the derivatives of $F$ let
+\begin{equation}
+  \mathcal N_1=v\psi\psi'-v^2\big(\psi\psi''-\psi'^2\big),\qquad\mathcal N_2=\psi\log\abs\psi-\frac{v\psi'}2,
+  \label{eq:N12}
+\end{equation}
+where $\psi\log\abs\psi=0$ at the zeros of $\psi$. We also need bounds for the derivatives of $\psi$ in $v$ for large $v$. They are obtained as in \cref{lem:far}, from \cref{lem:contour} and $\partial_v^j\psi=\mathrm{Re}\int_0^\infty(ie^{i\omega}t)^j\mathcal F\dd t$.
+
+\begin{lemma}
+  \label{lem:farj}
+  Let $j\in\{0,1,2,3\}$. For $v\ge6$ and $\frac12\le\alpha\le\alpha_2$, with $\lambda=v\sin\omega=v/2$,
+  \[
+    \abs{\partial_\alpha\partial_v^j\psi(v;\alpha)}\le\Lambda_{1,j}(v)=\frac{U_0+U_1\log\lambda}{\lambda^{1+j}}+\frac{W_0+W_1\log\lambda}{\lambda^{3+j}},
+  \]
+  with the constants of \cref{tab:far}. For $0\le i\le j$, $v^i\Lambda_{1,j}(v)$ is decreasing on $[6,\infty)$.
+\end{lemma}
+
+\begin{table}[htb]
+  \centering
+  \caption{The constants of \cref{lem:farj} (upper bounds over $\frac12\le\alpha\le\alpha_2$).}
+  \label{tab:far}
+  \small
+  \begin{tabular}{@{}crrrr@{}}
+    \toprule
+    $j$ & $U_0$ & $U_1$ & $W_0$ & $W_1$ \\
+    \midrule
+    \numFarTable
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proof}
+  As in the proof of \cref{lem:far}, with the extra factor $t^j$: the exponents are now $a=p-2+j\in[j,p_M-2+j]$ and $a=2p-2+j\in[2+j,2p_M-2+j]$, and $\Gamma(a+1)$ and $\mathcal J(a)\le1+\Gamma(a+2)$ are bounded by their values at the largest $a$ (for $j=0$, $\Gamma(a+1)\le1$). Here the Taylor coefficients in $\alpha$ of $\log A$, $p$ and $\log B$ are enclosed by expansions at the midpoint of $[\frac12,\alpha_2]$, which is why the constants for $j=0$ are close to those of \cref{lem:far}, although the range of $\alpha$ is larger. For $k\ge1$ and $c_0,c_1\ge0$, the derivative of $(c_0+c_1\log\lambda)\lambda^{-k}$ is $\lambda^{-k-1}\big(c_1(1-k\log\lambda)-kc_0\big)\le0$ for $\lambda\ge e$; this gives the monotonicity.
+\end{proof}
+
+Since $\partial_v^jE$ decays like a Gaussian and $\abs{D_j}\le\eta\Lambda_{1,j}$, \cref{lem:farj} gives $\abs{\psi^{(j)}(v)}\le C\,v^{-1-j}\log v$ for $v\ge6$ and $j\le3$.
+
+\begin{lemma}
+  \label{lem:Fder}
+  The function $F$ is bounded and continuously differentiable on $[1,\infty)$, twice continuously differentiable on $[2,\infty)$, and
+  \[
+    F'(s)=-\frac{F(s)}{2s}-\frac2{\pi\sqrt s}\int_0^\infty\abs\psi^s\log\abs\psi\,\frac{\dd v}{v^2},\qquad
+    \mathcal Q(s):=\frac{\pi\sqrt s}2\,F''(s)=\int_0^\infty\abs\psi^{s-2}\Big(\frac{\mathcal N_1}{4s}-\mathcal N_2^2\Big)\frac{\dd v}{v^2}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The first formula follows by differentiating $\int_0^\infty(1-\abs\psi^s)v^{-2}\dd v$ under the integral sign, which is justified because $\abs{\psi}^s\abs{\log\abs\psi}\le1/(es)$ and, near $v=0$, $\abs\psi^s\abs{\log\abs\psi}\le Cv^2$. For the second, write $F(s)=\frac2\pi\int_0^\infty\big(1-e^{s\ell(t/\sqrt s)}\big)t^{-2}\dd t$ with $\ell=\log\abs\psi$. With $v=t/\sqrt s$ we have $\partial_s\big(s\ell(v)\big)=\ell(v)-\frac12v\ell'(v)$ and $\partial_s^2\big(s\ell(v)\big)=-\big(v\ell'(v)-v^2\ell''(v)\big)/(4s)$, so
+  \[
+    \partial_s^2e^{s\ell(v)}=\abs{\psi(v)}^{s-2}\Big(\mathcal N_2(v)^2-\frac{\mathcal N_1(v)}{4s}\Big),
+  \]
+  where $\psi(v)\ne0$. The function $(s,y)\mapsto\abs y^s$ is twice continuously differentiable on $(2,\infty)\times\R$ (its second derivatives $s(s-1)\abs y^{s-2}$, $\abs y^{s-1}\operatorname{sgn}(y)(1+s\log\abs y)$ and $\abs y^s\log^2\abs y$ are continuous, also at $y=0$), and on a neighborhood of each point $(s,y)$ with $y\ne0$. The zeros of the entire function $\psi\not\equiv0$ on the real line are isolated, so the set $\mathcal Z$ of $t$ with $\psi(t/\sqrt2)=0$ is countable. For $t\notin\mathcal Z$, $s\mapsto e^{s\ell(t/\sqrt s)}=\abs{\psi(t/\sqrt s)}^s$ is therefore twice continuously differentiable on $[2,\infty)$ (one-sided at $2$), and the display holds for all $s\ge2$ by continuity, with $0^0=1$; for $t\in\mathcal Z$ this holds on $(2,\infty)$. The right-hand side of the display is bounded on compact sets because $\abs\psi^{s-2}\le1$. As $v\to0$, $\log\psi(v)=-v^2/2-\theta v^4/8+O(v^6)$, so $\mathcal N_1$ and $\mathcal N_2$ are $O(v^4)$; for large $v$ the bounds after \cref{lem:farj} apply. So the first two $s$-derivatives of the integrand are dominated by integrable functions of $t$, locally uniformly in $s\ge2$, and differentiating under the integral sign (at $s=2$ from the right, with $t$ outside the null set $\mathcal Z$) gives the formula for $\mathcal Q$, as $\dd t/t^2=\dd v/(\sqrt s\,v^2)$; $F''$ is continuous on $[2,\infty)$ by dominated convergence, since for $t\notin\mathcal Z$ the second derivative of the integrand is continuous in $s\ge2$. Finally, $1-\abs{\psi(w)}^s\le s(1-\abs{\psi(w)})\le s(1-\psi(w))\le sw^2/2$ because $\E Z^2=1$, so
+  \[
+    F(s)\le\frac2\pi\int_0^\infty\min\Big\{1,\frac{t^2}2\Big\}\frac{\dd t}{t^2}=\frac{2\sqrt2}\pi.\qedhere
+  \]
+\end{proof}
+
+\begin{proposition}
+  \label{prop:cvx}
+  For every $\alpha\in(\frac12,\alpha_2]$:
+  \begin{enumerate}[label=(\alph*)]
+    \item $s^{5/2}\mathcal Q(s)\ge\numCvxMin\,\eta$ for every $s\ge2$, and $s^{5/2}\mathcal Q(s)\ge\numCvxLoc\,\eta$ for $\frac{12}5\le s\le\frac92$;
+    \item $F(s)-F(3)-F'(3)(s-3)\ge\numTanMin\,\eta$ for every $s\in[1,2]$.
+  \end{enumerate}
+\end{proposition}
+
+The proof is computer-assisted and is described in \cref{sec:unifcomp}. Since $t^3F''(t)=\frac2\pi t^{5/2}\mathcal Q(t)$, it gives
+\begin{equation}
+  t^3F''(t)\ge c_F\,\eta\ \ (t\ge2),\qquad t^3F''(t)\ge c_I\,\eta\ \ \big(t\in I=[\tfrac{12}5,\tfrac92]\big),
+  \label{eq:cFcI}
+\end{equation}
+where $c_F=c_F(\eta)$ and $c_I=c_I(\eta)$ depend on $\eta$ only through the $\eta$-box of the computation that contains it (either box, for a common end of two boxes): they are $\frac2\pi$ times the lower bounds for $s^{5/2}\mathcal Q(s)/\eta$ that the computation certifies on that box, on $[2,\infty)$ and on the cells of $s$ that meet $I$. By (a), $c_F\ge\numCvxCF$ and $c_I\ge\numCvxCI$; \cref{prop:odd} below refers to the certified values.
+For $n\ge3$ let $\ell_n(s)=F(n)+F'(n)(s-n)$ be the tangent line of $F$ at $n$.
+
+\begin{lemma}
+  \label{lem:tangent}
+  Let $n\ge3$ and $\alpha\in(\frac12,\alpha_2]$.
+  \begin{enumerate}[label=(\roman*)]
+    \item $F$ is strictly decreasing on $[2,\infty)$, and $\abs{F'(n)}\ge c_F\eta/(2n^2)$.
+    \item $F\ge\ell_n$ on $[1,\infty)$, and $F-\ell_n\ge\numTanMin\,\eta$ on $[1,2]$.
+    \item If $s\ge2$ and $t^3F''(t)\ge c\eta$ for every $t$ between $n$ and $s$, then $F(s)-\ell_n(s)\ge c\eta(s-n)^2/(2n^2s)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  By \cref{prop:cvx}(a) and \cref{lem:Fder}, $F$ is strictly convex and bounded on $[2,\infty)$. Its derivative is nondecreasing, so it is nonpositive (otherwise $F$ would be unbounded above) and tends to a limit, which is $0$ (otherwise $F$ would be unbounded below). Hence $F'(s)=-\int_s^\infty F''<0$, and by \eqref{eq:cFcI} $\abs{F'(n)}\ge c_F\eta\int_n^\infty t^{-3}\dd t=c_F\eta/(2n^2)$. Part (iii) follows from Taylor's formula $F(s)-\ell_n(s)=\int_n^s(s-t)F''(t)\dd t$ and $\int_n^s(s-t)t^{-3}\dd t=(s-n)^2/(2n^2s)$, for $s$ on either side of $n$; in particular $F\ge\ell_n$ on $[2,\infty)$. For $s\le3$, since $\ell_n(3)\le F(3)$ and $F'(n)\ge F'(3)$ by convexity, $\ell_n(s)=\ell_n(3)+F'(n)(s-3)\le F(3)+F'(3)(s-3)$, and (ii) follows from \cref{prop:cvx}(b).
+\end{proof}
+
+For $x\in\Delta_n$ let $k(x)$ be the number of nonzero coordinates of $x$, $w=x-x_d$, and
+\[
+  \mathcal G(x)=\sum_{j:\,x_j>0}x_j\,(F-\ell_n)(s_j)\ge0.
+\]
+Since $\sum_{x_j>0}x_js_j=k(x)$ and $\sum_jx_j=1$, we have $\sum_{x_j>0}x_j\ell_n(s_j)=F(n)-\abs{F'(n)}(k(x)-n)$, so \cref{lem:refined} gives
+\begin{equation}
+  \Phi(x)-\Phi(x_d)\ge\abs{F'(n)}\big(n-k(x)\big)+\mathcal G(x)-\delta_n.
+  \label{eq:key}
+\end{equation}
+If $k(x)=n$ and $x_j\le\frac12$ for every $j$, then every $s_j\ge2$; if moreover $t^3F''(t)\ge c\eta$ for $t$ between $n$ and every $s_j$, then \cref{lem:tangent}(iii) and the identity $x_j(s_j-n)^2/(n^2s_j)=(x_j-\frac1n)^2$ give
+\begin{equation}
+  \mathcal G(x)\ge\frac{c\eta}2\,\abs w^2.
+  \label{eq:Gquad}
+\end{equation}
+
+\emph{Proof of \eqref{eq:unif} for even $n$.} Here $\delta_n=0$. Let $x\ne x_d$. If $k(x)<n$, then $\Phi(x)-\Phi(x_d)\ge c_F\eta/(2n^2)$ by \eqref{eq:key} and \cref{lem:tangent}(i). If $k(x)=n$ and $x_j\ge\frac12$ for some $j$, then $s_j\in[1,2]$ and $\mathcal G(x)\ge x_j(F-\ell_n)(s_j)>0$ by \cref{lem:tangent}(ii). Otherwise $\mathcal G(x)>0$ by \eqref{eq:Gquad} with $c=c_F$. \qed
+
+\subsection{Odd dimensions}
+
+For odd $n$ the correction $\delta_n$ is positive but very small: where $\psi<0$ we have $E<-D$, so $\abs\psi<\abs D\le\eta\sup_\alpha\abs{\partial_\alpha\psi}$, and $\delta_n$ is of order $(C\eta)^n$. By \eqref{eq:key} and \eqref{eq:Gquad}, inequality \eqref{eq:unif} can only fail in a small neighborhood of $x_d$, and there we expand $\Phi$ to third order. For $k\ge0$ and a function $f$ on $[0,\infty)$ let
+\[
+  f_{[k]}(v)=v^{2k}\,\frac{\dd^k}{\dd y^k}f\big(\sqrt y\big)\Big|_{y=v^2},
+\]
+so that $\partial_x^k\psi(\sqrt x\,u)=x^{-k}\psi_{[k]}(\sqrt x\,u)$, and
+\[
+  \psi_{[0]}=\psi,\quad\psi_{[1]}=\frac{v\psi'}2,\quad\psi_{[2]}=\frac{v^2\psi''-v\psi'}4,\quad\psi_{[3]}=\frac{v^3\psi'''-3v^2\psi''+3v\psi'}8.
+\] By \cref{lem:farj} and the expansion of $\psi$ at $0$, $\abs{\psi_{[k]}(v)}\le C\min\{v^2,v^{-1}\log(2+v)\}$ for $1\le k\le3$. Hence the derivatives of orders one to three of $P_x(u)u^{-2}$ in $x$ are dominated by $C\min\{1,u^{-2}\}$, locally uniformly in the relative interior of $\Delta_n$, and $\Phi$ is three times continuously differentiable there, with derivatives computed under the integral sign.
+
+\begin{lemma}
+  \label{lem:hess}
+  Let $n\ge3$ and $w\in\R^n$ with $\sum_jw_j=0$. Then $\mathrm D\Phi(x_d)[w]=0$ and $\mathrm D^2\Phi(x_d)[w,w]=\lambda_n\abs w^2$, where
+  \[
+    \lambda_n=\frac{n^{3/2}}{2\pi}\int_0^\infty\psi^{n-2}\mathcal N_1\frac{\dd v}{v^2}\ge\frac2\pi\Big(n^{5/2}\mathcal Q(n)-\frac{n^{3/2}}2\,C_n\Big),\qquad C_n=\int_{\{\psi<0\}}\abs\psi^{n-2}\abs{\mathcal N_1}\frac{\dd v}{v^2},
+  \]
+  and $C_n$ can be replaced by $0$ if $n$ is even.
+\end{lemma}
+
+\begin{proof}
+  By symmetry, $\nabla\Phi(x_d)$ is a multiple of $(1,\dots,1)$, which gives the first claim. At $x_d$ all the arguments $\sqrt{x_j}\,u$ equal $v=u/\sqrt n$, and since $\sum_{j\ne k}w_jw_k=-\abs w^2$,
+  \begin{align*}
+    \mathrm D^2P_{x_d}(u)[w,w]&=n^2\psi^{n-2}\Big(\sum_jw_j^2\,\psi\,\psi_{[2]}+\sum_{j\ne k}w_jw_k\,\psi_{[1]}^2\Big)\\
+    &=-n^2\abs w^2\psi^{n-2}\big(\psi_{[1]}^2-\psi\,\psi_{[2]}\big)=-\frac{n^2}4\abs w^2\psi^{n-2}\mathcal N_1,
+  \end{align*}
+  all evaluated at $v$. Integrating against $-(2/\pi)\,u^{-2}\dd u=-(2/(\pi\sqrt n))\,v^{-2}\dd v$ gives the formula for $\lambda_n$. By \cref{lem:Fder} at $s=n$, $\int_0^\infty\abs\psi^{n-2}\mathcal N_1v^{-2}\dd v=4n\big(\mathcal Q(n)+\int_0^\infty\abs\psi^{n-2}\mathcal N_2^2v^{-2}\dd v\big)\ge4n\mathcal Q(n)$, and $\psi^{n-2}$ differs from $\abs\psi^{n-2}$ only on $\{\psi<0\}$ and only for odd $n$.
+\end{proof}
+
+For the third derivative we use two representations. Let $R(y)=e^{y/2}D(\sqrt y)$, so that $\psi(\sqrt y)=e^{-y/2}(1+R(y))$, and
+\[
+  T_k(v)=v^{2k}e^{-v^2/2}R^{(k)}(v^2)=\sum_{i=0}^k\binom ki\Big(\frac{v^2}2\Big)^{k-i}D_{[i]}(v),
+\]
+that is,
+\begin{gather*}
+  T_1=\frac{v^2D}2+\frac{vD_1}2,\qquad T_2=\frac{v^4D}4+\Big(\frac{v^3}2-\frac v4\Big)D_1+\frac{v^2D_2}4,\\
+  T_3=\frac{v^6D}8+\frac{3(v^5-v^3+v)D_1}8+\frac{3(v^4-v^2)D_2}8+\frac{v^3D_3}8.
+\end{gather*}
+
+\begin{lemma}
+  \label{lem:third}
+  Let $n\ge3$, $z$ in the relative interior of $\Delta_n$, $w\in\R^n$ with $\sum_jw_j=0$, $u>0$ and $v_m=\sqrt{z_m}\,u$. For a triple $(i,j,k)$ of indices let $\mu_m$ be the number of its entries equal to $m$, and $\mathcal I=\{i,j,k\}$. Then
+  \begin{align}
+    \mathrm D^3P_z(u)[w,w,w]&=\sum_{i,j,k=1}^nw_iw_jw_k\prod_{m=1}^nz_m^{-\mu_m}\psi_{[\mu_m]}(v_m)\label{eq:Bform}\\
+    &=\sum_{i,j,k=1}^nw_iw_jw_k\prod_{m\in\mathcal I}z_m^{-\mu_m}T_{\mu_m}(v_m)\prod_{m\notin\mathcal I}\psi(v_m).\label{eq:Sform}
+  \end{align}
+  At $\alpha=\frac12$, the right-hand side of \eqref{eq:Bform} vanishes for every $z$, and every $T_k$ vanishes identically.
+\end{lemma}
+
+\begin{proof}
+  \eqref{eq:Bform} is the product rule. For \eqref{eq:Sform}, write $P_z(u)=e^{-u^2\sum_mz_m/2}\prod_m\big(1+R(z_mu^2)\big)$. The first factor does not change in the direction $w$, and $e^{-u^2\sum_mz_m/2}=\prod_me^{-v_m^2/2}$; differentiating the product and distributing these factors gives \eqref{eq:Sform}, because $u^{2k}e^{-v_m^2/2}R^{(k)}(v_m^2)=z_m^{-k}T_k(v_m)$ for ${v_m=\sqrt{z_m}\,u}$. The expansion of $T_k$ is Leibniz's rule. At $\alpha=\frac12$, $D=0$, so $T_k=0$ and $P_z(u)=e^{-u^2\sum_mz_m/2}$, whose derivatives in the direction $w$ vanish.
+\end{proof}
+
+Let $0<\varepsilon<1$, and suppose that $\abs{nz_m-1}\le\varepsilon$ for every $m$. Then $z_m^{-1}\le n/(1-\varepsilon)$, and with $u=\sqrt n\,t$ every $v_m$ lies in $V_t=[\sqrt{1-\varepsilon}\,t,\sqrt{1+\varepsilon}\,t]$. We bound the sums over triples with
+\begin{equation}
+  \sum_i\abs{w_i}^3\le W_3\abs w^3,\qquad\sum_{i\ne k}w_i^2\abs{w_k}\le W_{21}\abs w^3,\qquad\sum_{i,j,k\text{ distinct}}\abs{w_iw_jw_k}\le W_{111}\abs w^3,
+  \label{eq:wsums}
+\end{equation}
+where $(W_3,W_{21},W_{111})=(\sqrt{(n-1)/n},\sqrt n,n^{3/2})$ in general and $(\sqrt{2/3},2\sqrt{2/3},2/\sqrt6)$ for $n=3$. Indeed, $\max_i\abs{w_i}^2\le\frac{n-1}n\abs w^2$ because $\sum_iw_i=0$; the second sum is at most $\abs w^2\norm w_1\le\sqrt n\abs w^3$ and the third at most $\norm w_1^3$; for $n=3$, $\norm w_1=2\max_i\abs{w_i}$, and $\abs{w_1w_2w_3}\le\abs w^3/(3\sqrt6)$, with equality at $(1,1,-2)/\sqrt6$.
+
+Now let $M$, $b_k$, $\beta_k$, $L_0$ and $\tau_k$ be upper bounds for $\abs\psi$, $\abs{\psi_{[k]}}$, $\abs{\partial_\alpha\psi_{[k]}}$, $\abs{\partial_\alpha\psi}$ and $\abs{\partial_\alpha T_k}$, respectively, over $v\in V_t$ and $\alpha\in[\frac12,\alpha_2]$. By \cref{lem:third}, $\abs{\mathrm D^3P_z(u)[w,w,w]}$ is at most $\eta$ times the supremum over $\alpha$ of $\abs{\partial_\alpha \mathrm D^3P_z(u)[w,w,w]}$, and differentiating the products in \eqref{eq:Bform} by the product rule we get $\abs{\mathrm D^3P_z(\sqrt n\,t)[w,w,w]}\le\eta\abs w^3f_B(t)$ with
+\begin{multline*}
+  f_B=\Big(\frac n{1-\varepsilon}\Big)^3\Big[W_3\big(\beta_3M^{n-1}+(n-1)b_3L_0M^{n-2}\big)\\
+  +3W_{21}\big((\beta_2b_1+b_2\beta_1)M^{n-2}+(n-2)b_2b_1L_0M^{n-3}\big)\\
+  +W_{111}\big(3\beta_1b_1^2M^{n-3}+(n-3)b_1^3L_0M^{n-4}\big)\Big]
+\end{multline*}
+(for $n=3$ the last term vanishes).
+Similarly, \eqref{eq:Sform} and $\abs{T_k}\le\eta\tau_k$ give $\abs{\mathrm D^3P_z(\sqrt n\,t)[w,w,w]}\le\eta\abs w^3f_S(t)$ with
+\[
+  f_S=\Big(\frac n{1-\varepsilon}\Big)^3\Big[W_3\tau_3\Pi+3\eta_2W_{21}\tau_2\tau_1M^{n-2}+\eta_2^2W_{111}\tau_1^3M^{n-3}\Big],
+\]
+where $\Pi$ bounds $\prod_{m\ne i}\abs{\psi(v_m)}$: we may take $\Pi=M^{n-1}$, and for $n=3$ also
+\[
+  \Pi=e^{-(2-\varepsilon)t^2/2}\Big(1+\eta_2\sup_{V_t}L_0e^{v^2/2}\Big)^2,
+\]
+since $\abs\psi\le E(1+\abs De^{v^2/2})$ and $\sum_{m\ne i}v_m^2=(1-z_i)u^2\ge(2-\varepsilon)t^2$. In \eqref{eq:Sform} the Gaussian parts cancel exactly, which makes $f_S$ much smaller than $f_B$ for small $t$; for large $t$ the factor $e^{v^2/2}$ in $R$ makes $f_S$ useless. As $\dd u/u^2=\dd t/(\sqrt n\,t^2)$,
+\begin{equation}
+  \abs{\mathrm D^3\Phi(z)[w,w,w]}\le\eta\,c_3(n,\varepsilon)\abs w^3,\qquad c_3(n,\varepsilon)=\frac2{\pi\sqrt n}\int_0^\infty\min\{f_B(t),f_S(t)\}\frac{\dd t}{t^2}.
+  \label{eq:c3}
+\end{equation}
+Since $V_t$, the factor $n/(1-\varepsilon)$ and the bound $\Pi$ grow with $\varepsilon$, $c_3(n,\varepsilon)$ is nondecreasing in $\varepsilon$.
+
+\begin{proposition}
+  \label{prop:odd}
+  For every odd $n\ge3$ and every $\alpha\in(\frac12,\alpha_2]$, with $c_3^*=c_I$ and $c_n^*=c_F$ for $n\ge5$, $\rho_n=(2\delta_n/(c_n^*\eta))^{1/2}$ and $\varepsilon_n=(n(n-1))^{1/2}\rho_n$, the following hold:
+  \begin{enumerate}[label=(C\arabic*)]
+    \item $c_F\eta/(2n^2)>\delta_n$ and $\numTanMin\,\eta/2>\delta_n$;
+    \item if $n=3$, $c_F\eta/192>\delta_3$;
+    \item $\varepsilon_n<1$ and $3\lambda_n>\eta\,c_3(n,\varepsilon_n)\,\rho_n$.
+  \end{enumerate}
+\end{proposition}
+
+The proof is computer-assisted (\cref{sec:unifcomp}). The smallest value of $3\lambda_n/(\eta c_3\rho_n)$ that is certified is \numOddThree{} for $n=3$, \numOddFive{} for $n=5$ and \numOddSeven{} for $n=7$, all for $\eta$ close to $\frac1{40}$; for $n=3$, $\rho_3\le\numOddRthree$ and $\varepsilon_3\le\numOddEpsThree$.
+
+\emph{Proof of \eqref{eq:unif} for odd $n$.} Let $x\in\Delta_n\setminus\{x_d\}$ and $w=x-x_d$. We use \eqref{eq:key}. If $k(x)<n$, then $\Phi(x)-\Phi(x_d)\ge c_F\eta/(2n^2)-\delta_n>0$ by \cref{lem:tangent}(i) and (C1). If $k(x)=n$ and $x_j\ge\frac12$ for some $j$, then $\mathcal G(x)\ge\frac12(F-\ell_n)(s_j)\ge\numTanMin\,\eta/2>\delta_n$ by \cref{lem:tangent}(ii) and (C1). Assume now that $x_j<\frac12$ for every $j$. If $n=3$ and some $s_j\notin I$, then $\abs{w_j}\ge\min\{\frac13-\frac29,\frac5{12}-\frac13\}=\frac1{12}$, and since $\sum_iw_i=0$, $\abs w^2\ge\frac32w_j^2\ge\frac1{96}$; so \eqref{eq:Gquad} with $c=c_F$ and (C2) give $\mathcal G(x)>\delta_3$. In the remaining cases \eqref{eq:Gquad} holds with $c=c_n^*$ (for $n=3$ the segment between $3$ and each $s_j$ lies in $I$), so $\mathcal G(x)>\delta_n$ if $\abs w>\rho_n$. Finally, let $0<\abs w\le \rho_n$. For $z=x_d+\vartheta w$ with $0\le\vartheta\le1$ we have $\abs{nz_m-1}\le n\abs{w_m}\le\sqrt{n(n-1)}\,\abs w\le\varepsilon_n<1$, so $z$ is in the relative interior of $\Delta_n$, and Taylor's theorem, \cref{lem:hess} and \eqref{eq:c3} give, for some such $z$,
+\[
+  \Phi(x)-\Phi(x_d)=\frac{\lambda_n}2\abs w^2+\frac16\mathrm D^3\Phi(z)[w,w,w]\ge\frac{\abs w^2}6\big(3\lambda_n-\eta\,c_3(n,\varepsilon_n)\,\rho_n\big)>0
+\]
+by (C3). \qed
+
+\subsection{The computations}
+\label{sec:unifcomp}
+
+The three statements are checked in ball arithmetic by \texttt{cvx.py} (\cref{prop:cvx}(a)), \texttt{tangent.py} (\cref{prop:cvx}(b)) and \texttt{oddn.py} (\cref{prop:odd}). The range of $\eta$ is split into \numUnifBoxes{} boxes, $[0,1/8192]$ followed by intervals whose endpoints grow by the factor $5/4$, up to $1/38$. Every bound is proportional to $\eta$: a bound for $D$ is $\eta$ times a bound for $\partial_\alpha D$, and so on. This is what makes the box $[0,1/8192]$ possible; in it, the Taylor models described below are used only as long as $\psi$ is certified positive, and the cruder bounds beyond.
+
+\emph{The derivatives of $\psi$.} The Taylor coefficients in $\alpha$ of $D_j$ are computed from the moment series of \cref{lem:X} for $v\le\frac32$ and from \cref{lem:contour} beyond, where the $j$-th derivative in $v$ multiplies $\mathcal F$ by $(ie^{i\omega}t)^j$ and the tail bounds of \cref{lem:tails} are applied with the extra factor $t^j$ in the integrand. On an $\alpha$-box they are enclosed by an expansion of order three at the midpoint, whose remainder alone is evaluated over the box. For $v\ge400$ we use \cref{lem:farj}. Near $v=0$ we use that $\abs{\psi-E}\le\eta M_0$ on the complex disk $\abs v\le0.8$, with $M_0\le\numNearM$ from the moment series, so that $\abs{\log(\psi/E)}\le\eta C_r$ there, $C_r\le\numNearCr$. Cauchy's estimates then give $\log(\psi/E)=-\theta v^4/8+\mathcal R$ with $\abs{\mathcal R}\le\eta C_r\,y^3/(1-y)$, $y=\abs v^2/0.64$, and $\theta/\eta\in[\numThetaLo,\numThetaHi]$ by the method of \cref{lem:theta}; this controls $\mathcal N_1$, $\mathcal N_2$ and $\abs\psi^s$ on $[0,5/32]$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{convexity}
+  \caption{Lower bounds for $s^{5/2}\mathcal Q(s)/\eta$ certified on the $s$-cells of the proof of \cref{prop:cvx}(a), for three of the \numUnifBoxes{} ranges of $\eta$, labeled by the corresponding ranges of $q$ (logarithmic scale in $s$). The dashed curve is the first-order value $\sqrt{\pi/2}\,s/(s-1)$, the limit of $s^{5/2}\mathcal Q(s)/\eta$ as $\eta\to0$. The gap to it for the smallest $\eta$ is due to slack in the bounds: on each cell, $s^{5/2}$ is taken at the left end and $\mathcal Q/\eta$ is bounded below over the whole cell; the jump at $s=3$ is where the cells become longer.}
+  \label{fig:cvx}
+\end{figure}
+
+\emph{\Cref{prop:cvx}(a).} For each box, $[2,4096]$ is covered by cells in $s$ (endpoints growing by the factors $1.04$ below $3$ and $1.08$ above), and the integral for $\mathcal Q$ is split at $5/32$, $12$ and $400$. On $[5/32,12]$ we use cells of length $1/256$ to $1/32$: on each cell, the Taylor coefficients of $D_j$, $j\le2$, of orders $0$ and $1$ at the left end of the $\alpha$-box and of order $2$ over the box, each enclosed over the cell by a centered form in $v$, give a second-order Taylor model of the integrand in $\alpha$, which is combined with a centered form in $s$; this requires $\psi$ to have a constant sign on the cell, and the few cells where it does not are enclosed directly. On $[12,400]$ only $\abs{D_j}\le\eta L_j$ is used, with $L_j$ a bound for $\abs{\partial_\alpha D_j}$ on the cell, and beyond $400$ \cref{lem:farj}. For $s\ge4096$ the substitution $t=v\sqrt s$ and the bounds near $0$ give $s^{5/2}\mathcal Q(s)\ge\numCvxLarge\,\eta$, the integral over $v\ge5/32$ being smaller than $s^{5/2}\sup\abs\psi^{s-2}$ times a constant. The smallest lower bound for $s^{5/2}\mathcal Q/\eta$ is \numCvxMin{}, on the cell $[2,2.08]$ and for $0.0206\le\eta\le0.0259$ (\cref{fig:cvx}); the lower bounds on the $s$-cells are recorded, and give $c_F$, $c_I$ and the lower bounds for $\mathcal Q(n)$ used in \cref{lem:hess}.
+
+\emph{\Cref{prop:cvx}(b).} By the formula for $F'(3)$ in \cref{lem:Fder}, and since $F$ is constant at $\alpha=\frac12$,
+\[
+  F(s)-F(3)-F'(3)(s-3)=\frac2\pi\int_0^\infty\big(g_s(\abs\psi)-g_s(E)\big)\frac{\dd v}{v^2},
+\]
+where
+\[
+  g_s(y)=-\frac{y^s}{\sqrt s}+\frac{(9-s)\,y^3}{6\sqrt3}-\frac{(3-s)\,y^3\log y}{\sqrt3}.
+\]
+The scheme is that of (a), with cells of length $\frac1{32}$ in $s\in[1,2]$. Since the margin is only a few hundredths of $\eta$, the integrand itself is also enclosed by a centered form in $v$ (its value at the center of the cell plus the half-length of the cell times a bound for its $v$-derivative), and one $\alpha$-box near $\eta=\frac1{40}$ is cut into four. On the $v$-cells where the sign of $\psi$ is not certified over the $\alpha$-box with a margin larger than a fixed multiple of its variation, $g_s(\abs\psi)$ is bounded by its value at the left end of the box plus the width of the box times the Lipschitz bound $\abs{\partial_\alpha g_s(\abs\psi)}\le\sup_{[0,m]}\abs{g_s'}\,\abs{\partial_\alpha\psi}$, where $m$ bounds $\abs\psi$ on the cell.
+
+\emph{\Cref{prop:odd}.} On \numOddCells{} cells covering $[0,400]$ we compute upper bounds for $\abs{\partial_\alpha D_j}$ ($j\le3$), $\abs{\partial_\alpha T_k}$ and $\abs{\partial_\alpha D_{[k]}}$ ($k\le3$) over $\alpha\in[\frac12,\alpha_2]$, by centered forms in $v$ on four $\alpha$-boxes, and beyond $400$ we use \cref{lem:farj}. On the first $t$-cell, $[0,\frac1{16}]$, where $v\le\sqrt{1+\varepsilon}/16\le\frac18$, we use instead bounds of the form $Av^4$ from the moment series, which make the integral \eqref{eq:c3} converge at $t=0$. From these, $c_3(n,\varepsilon)$ is bounded by a sum over cells in $t$ (for $n=3$ with $f_S$ for $t\le t_1$ and $f_B$ beyond, taking the best of $t_1\in\{2,\frac52,3\}$). For instance $c_3(3,0.05)\le\numCthreeA$ and $c_3(3,0.3)\le\numCthreeB$. Then each $\alpha$-box, cut into four, is treated as follows. Let $v_*$ be the left end of the first cell on which $E-\eta L_0$ is not certified positive; then $\psi>0$ on $[0,v_*)$, and on $\{\psi<0\}$ we have $\abs\psi\le\eta L_0-E$ and $E<\eta L_0$. This bounds $\delta_n$ and also $C_n$, since by \eqref{eq:N12} $\abs{\mathcal N_1}\le\abs\psi v\abs{\psi'}+\abs\psi v^2\abs{\psi''}+v^2\psi'^2$, with $\abs{\psi^{(j)}}\le\abs{E^{(j)}}+\eta L_j$, is at most $\eta$ times an explicit function there. On the box that starts at $\eta=0$ we use $\delta_n\le\eta^nK_n$, so that the conditions divided by $\eta$ only improve as $\eta\to0$; on every box, $C_n\le\eta^{n-1}K'_n$. With these bounds, \cref{lem:hess} and the lower bounds for $\mathcal Q(n)$ from (a), the conditions (C1)--(C3) are checked for $n\le15$.
+
+For $n\ge17$ we use monotonicity in $n$. On $\{\psi<0\}$, $\abs\psi\le\mu$, where $\mu\le\numOddMu$ is computed on each box (on the box that starts at $\eta=0$ we take $\mu=\eta\sup L_0$). So $\sqrt{n+2}\,\delta_{n+2}\le\mu^2\sqrt n\,\delta_n$, which gives
+\[
+  (n+2)^2\delta_{n+2}\le\Big(1+\frac2n\Big)^{3/2}\mu^2\,n^2\delta_n,\qquad(n+2)^5\rho_{n+2}\le\Big(1+\frac2n\Big)^{19/4}\mu\,n^5\rho_n,
+\]
+and similarly $(n+2)^{3/2}C_{n+2}\le(1+\frac2n)^{3/2}(\eta\sup L_0)^2\,n^{3/2}C_n$. On every box,
+\[
+  \Big(1+\frac2{17}\Big)^{3/2}\mu^2<1,\qquad\Big(1+\frac2{17}\Big)^{19/4}\mu<1,\qquad\Big(1+\frac2{17}\Big)^{3/2}(\eta\sup L_0)^2<1,
+\]
+so $n^2\delta_n$, $n^5\rho_n$ and $n^{3/2}C_n$ decrease for $n\ge17$, and so does $n\rho_n$, which bounds $\varepsilon_n$. Hence $\lambda_n\ge(2/\pi)(m_*-17^{3/2}C_{17}/2)$ for $n\ge17$, where $m_*$ is the infimum of $s^{5/2}\mathcal Q(s)$ over $s\ge2$. For the third derivative, $W_3,W_{21},W_{111}\le n^{3/2}$, $n-k\le n$ and $M^{n-k}\le M^{13}$ for $k\le4$ give $c_3(n,0.05)\le\numOddKu\,n^5$ for $n\ge17$. So (C1)--(C3) hold for all $n\ge17$ provided that, at $n=17$, (C1) holds, $17\,\rho_{17}\le0.05$, and $3\cdot(2/\pi)(m_*-17^{3/2}C_{17}/2)>\numOddKu\cdot17^5\,\eta\,\rho_{17}$; these are checked with the bounds for $\delta_{17}$ and $C_{17}$ obtained from those for $n=15$, and the smallest margin in the last inequality is a factor of \numOddTail{}.

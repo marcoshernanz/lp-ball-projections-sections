@@ -1,0 +1,127 @@
+\section{Computations}
+\label{sec:computation}
+
+The inequalities that the proof leaves to the computer are verified in ball arithmetic with the Arb module of FLINT \citep{johansson2017arb}, except for the bounds listed in \cref{sec:double}, which are evaluated in double precision with bounds on the rounding errors. In ball arithmetic every real number is represented by a midpoint and a radius, and every operation returns a ball that contains all possible exact results. Integrals of analytic functions are computed with Arb's rigorous integrator \citep{johansson2018numerical}, except in \cref{sec:secfour}, where Gauss--Legendre rules with explicit error bounds are applied to the coefficients of Taylor models. Exponents and the other parameters that define what is certified are read as exact rationals and, where a program needs them as floating-point numbers, rounded outward. Bounds that one program passes to another are printed as decimals: a decimal with $17$ significant digits is read back as the double it was printed from, which recovers that double exactly, and a decimal with fewer digits is moved outward by one unit in its last place.
+
+\begin{table}[p]
+  \centering
+  \caption{The computer-assisted parts of the proof. Times are wall-clock times on the laptop described in \cref{sec:repro}; the runs were made at low priority, in part beside other computations, so on an idle machine they are shorter. Here $\bar a<2^{-1/2}$ is the rational number of the proof of \cref{lem:rad1}.}
+  \label{tab:runs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Statement & Program & Range & Time \\
+    \midrule
+    \cref{prop:rad}, $a_1\le\bar a$; \cref{lem:Z} & \texttt{q1\_checks.py} & $q=1$; $q\le100/99$ & \numTimeQone{} \\
+    \cref{prop:rad}, $a_1>\bar a$ & \texttt{rII} & $q=1$ & \numTimeRad \\
+    \cref{prop:ext} & \texttt{ext}, \texttt{sweep\_ext.py} & $[1.01,1.37]$ & \numTimeExt \\
+    \cref{prop:rI} & \texttt{rI}, \texttt{sweep\_rI.py} & $[1.03,1.95]$ & \numTimeRI \\
+    \cref{prop:rII} & \texttt{rII}, \texttt{sweep\_rII.py} & $[1.03,1.95]$ & \numTimeRII \\
+    \cref{prop:ng}, \cref{lem:theta,lem:far,lem:tails} & \texttt{ng.py} & $[1.95,2)$ & \numTimeNg{} \\
+    \cref{prop:cvx}(a) & \texttt{cvx.py} & $[1.9,2)$ & \numTimeCvx{} \\
+    \cref{prop:cvx}(b) & \texttt{tangent.py} & $[1.9,2)$ & \numTimeTan{} \\
+    \cref{prop:odd} & \texttt{oddn.py} & $[1.9,2)$ & \numTimeOdd{} \\
+    \cref{lem:farj}; constants of \cref{sec:unifcomp} & \texttt{consts\_unif.py} & $[1.9,2)$ & \numTimeConsts{} \\
+    \cref{prop:cvxsec}(a) & \texttt{cvx\_sec.py} & $p\in(2,5/2]$ & \numTimeCvxSec{} \\
+    \cref{prop:cvxsec}(b) & \texttt{tangent\_sec.py} & $p\in(2,5/2]$ & \numTimeTanSec{} \\
+    \cref{prop:oddsec} & \texttt{oddn\_sec.py} & $p\in(2,5/2]$ & \numTimeOddSec{} \\
+    \cref{tab:farsec}; constants of \cref{sec:seccomp} & \texttt{consts\_sec.py} & $p\in(2,5/2]$ & \numTimeConstsSec{} \\
+    \cref{prop:thr}(a), $a_2\ge0.64$ & \texttt{ext}, \texttt{sweep\_ext.py} & $[4/3,1.34]$ & \numTimeThrExt{} \\
+    \cref{prop:thr}(a), $a_2<0.64$ & \texttt{rII} & $q=4/3$ & \numTimeThrRII{} \\
+    \cref{prop:thr}(b) & \texttt{rIw} & $q=4/3$ & \numTimeThrRIw{} \\
+    \cref{thm:threshold}(ii), $n\le99$ & \texttt{rdiag}, \texttt{sweep\_diag.py} & $[1.6,1.95]$ & \numTimeDiag{} \\
+    \cref{prop:sections-rate} & \texttt{sec\_rate.py} & $p=p_0$ & \numTimeSecRate{} \\
+    \cref{prop:three-min}, $a_2\ge a_*$ & \texttt{ext3}, \texttt{sweep\_ext3.py} & $[1.34,1.9]$ & \numTimeThreeExt{} \\
+    \cref{prop:three-min}, near $d$ & \texttt{dball.py} & $[512/331,512/269]$ & \numTimeThreeBall{} \\
+    \cref{prop:three-min}, caps & \texttt{n3p}, \texttt{sweep\_caps.py} & $[1.34,1.9]$ & \numTimeThreeCaps{} \\
+    \cref{prop:three-cross} & \texttt{n3p}, \texttt{sweep\_cross3.py} & $[1.34,1.6]$ & \numTimeThreeChain{} \\
+    \cref{prop:three-cross}, $\mathcal D'$ & \texttt{crossing.py} & $[1.599192,1.599193]$ & \numTimeThreeCross{} \\
+    \cref{prop:four-min}, $a_2\ge a_*$ & \texttt{ext4}, \texttt{sweep\_ext4.py} & $[1.338,1.9]$ & \numTimeFourExt{} \\
+    \cref{prop:four-min}, near $d$ & \texttt{dball4.py} & $[512/364,512/269]$ & \numTimeFourBall{} \\
+    \cref{prop:four-min}, tetrahedra & \texttt{n4p}, \texttt{sweep\_tet4.py} & $[1.338,1.9]$ & \numTimeFourTets{} \\
+    \cref{prop:four-cross} & \texttt{n4p}, \texttt{sweep\_cross4.py} & $[1.09,1.6]$ & \numTimeFourChain{} \\
+    \cref{prop:four-cross}, $\mathcal D'$ & \texttt{crossing4.py} & $[1.463491,1.463492]$ & \numTimeFourCross{} \\
+    \cref{prop:five-min}, $a_2\ge a_*$ & \texttt{ext}, \texttt{sweep\_ext5.py} & $[1.336,1.9]$ & \numTimeFiveExt{} \\
+    \cref{prop:five-min}, near $d$ & \texttt{dball5.py} & $[512/364,512/269]$ & \numTimeFiveBall{} \\
+    \cref{prop:five-min}, simplices & \texttt{n5p}, \texttt{sweep\_simp5.py} & $[1.336,1.6015625]$ & \numTimeFiveSimp{} \\
+    \cref{prop:five-min}, $a_1>\hat a$ & \texttt{rII}, \texttt{sweep\_rII5.py} & $[1.6015625,1.9]$ & \numTimeFiveRII{} \\
+    \cref{prop:five-min}, $a_1\le\hat a$ & \texttt{route5}, \texttt{n5p}, \texttt{sweep\_route5.py} & $[1.6015625,1.9]$ & \numTimeFiveRoute{} \\
+    \cref{prop:five-cross} & \texttt{n5p}, \texttt{sweep\_cross5.py} & $[1.32,1.6]$ & \numTimeFiveChain{} \\
+    \cref{prop:five-cross}, $\mathcal D'$ & \texttt{crossing5.py} & $[1.455041,1.455042]$ & \numTimeFiveCross{} \\
+    \cref{prop:large-F}(b) & \texttt{rS}, \texttt{sweep\_rS.py} & $[4/3,1.9]$ & \numTimeLargeS{} \\
+    \cref{prop:large-F}(a), \labelcref{prop:large-odd,prop:large-cross} & \texttt{largeN.py}, \texttt{rD} & $[4/3,1.9]$ & \numTimeLargeN{} \\
+    \cref{prop:large-far} & \texttt{ext}, \texttt{rII}, \texttt{sweep\_large.py} & $[4/3,1.9]$ & \numTimeLargeFar{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}\le A$ & \texttt{rT}, \texttt{sweep\_rT.py} & $[683/512,1.9]$ & \numTimeMidT{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}>A$ & \texttt{ext}, \texttt{rII}, \texttt{sweep\_far.py} & $[683/512,1.9]$ & \numTimeMidFar{} \\
+    \cref{prop:mid-min}, odd gaps & \texttt{sweep\_odd.py} & \numMidOddRange{} & \numTimeMidOdd{} \\
+    \cref{prop:mid-cross} & \texttt{rdiag}, \texttt{crossingN.py}, \texttt{sweep\_crossmid.py} & $[1.3341,1.6]$ & \numTimeMidCross{} \\
+    \cref{prop:secthree-max} & \texttt{sec3\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecThree{} \\
+    \cref{prop:secthree-cross}; \cref{thm:secthree} & \texttt{sec3\_cross.py} & $p\in[5/2,26.3]$ & \numTimeSecThreeCross{} \\
+    \cref{prop:secfour-max} & \texttt{sec4\_sweep.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFour{} \\
+    \cref{prop:secfour-cross}; \cref{thm:secfour} & \texttt{sec4\_cross.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFourCross{} \\
+    \cref{prop:secn-max} & \texttt{bg}, \texttt{secn.py}, \texttt{secn\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecN{} \\
+    \cref{prop:secn-cross}; \cref{thm:secall} & \texttt{cross}, \texttt{cross\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecNCross{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Double precision}
+\label{sec:double}
+
+Double-precision arithmetic is used in two ways. First, where its outcome does not affect validity: the choice of grids, cells, truncation points and expansion points, and the numerical search for the certificates of \cref{sec:ext}, which are then checked rigorously. Second, for bounds evaluated in long loops: the error terms of the interpolation in the exponent (\cref{sec:rI,sec:large-comp}), the sums over cells in Region~II and in the lower bounds for $k_V$ and for the densities of $\abs V$ and $R_\chi$, the cell bounds of \cref{sec:mid}, the bounds $\tau$ and $K$ and the final inequality of \cref{lem:secfour-local}, and the odd checks, box bounds and cell inequalities of \cref{sec:secn}. These bounds are rigorous, for the following reasons.
+
+Let $u=2^{-53}$. The IEEE~754 standard \citep{ieee754} requires that each of the operations $+$, $-$, $\times$, $/$ and the square root returns the double nearest to the exact result, so the computed result is the exact one times $1+\delta$ with $\abs\delta\le u$, unless the operation overflows, underflows or is invalid. This presupposes the default environment of the standard, rounding to nearest with gradual underflow; each program verifies, when it starts and at the checks described below, that the processor is in this mode. The programs are compiled so that every operation is evaluated as written, without contraction to fused operations and without evaluation at compile time. They do not call the elementary functions of the C library, which the standard does not require to be correctly rounded: $\exp$, $\mathrm{expm1}$, $\log$, $\sin$, $\cos$, $\tan$, $\arctan$, $\arcsin$, $\cosh$, $\log\Gamma$ and powers are evaluated by MPFR \citep{fousse2007mpfr} at precision $53$ with rounding to nearest, which guarantees the same bound $\abs\delta\le u$. Each program clears the exception flags of the processor when it starts and checks, before it reports a result and again when it ends, that none of the flags for underflow, overflow, invalid operation and division by zero has been raised; otherwise the run is rejected. So in an accepted run every operation in double precision had relative error at most $u$. Quantities that may be too small for this, such as high powers of small numbers, are replaced beforehand by a fixed small positive number ($10^{-250}$, or $10^{-60}$ in the program of \cref{sec:mid}, or $10^{-25}$ for each factor of a product in the program of \cref{sec:secn}) where an upper bound is needed and by $0$ where a lower bound is needed. The Python programs that drive the C programs make every comparison that enters a proof in exact rational arithmetic or in ball arithmetic, on the exact values of the doubles involved.
+
+Every double that enters a certified inequality is a bound, upper or lower as the inequality requires, for the real number it stands for. A result obtained from such bounds by $m$ operations, of nonnegative numbers, is multiplied by a factor $1\pm\varepsilon$ in the direction of the bound, where $\varepsilon\ge(m+1)u/(1-(m+1)u)$ for the double that represents the factor (for instance the double nearest to $1-10^{-15}$ is $1-9u$); this covers the $m$ roundings and that of the multiplication by the factor. The conversion of the end of a ball to a double raises no exception, whatever its result. A conversion whose result is not a number ends the run as an exception does (a maximum or minimum of doubles would drop such a value silently); an infinite result is a valid bound in its direction. A lower bound of a positive quantity that is used as a divisor is checked to be positive and finite, and the run is rejected otherwise. A sum of $N$ nonnegative terms, accumulated in the order of the loop, has relative error at most $(N-1)u/(1-(N-1)u)$ \citep[Section~4.2]{higham2002accuracy} and is treated in the same way. A difference $X-Y$ of nonnegative numbers is bounded from its two parts, each rounded in its own direction; the subtraction is one more rounding, with an error of at most $u\abs{X-Y}\le uX$, and it is counted either in the factor of $X$ or in the factor of a later product in which the difference is a nonnegative factor. The factors range from $1\pm10^{-15}$ for single operations to $1\pm10^{-9}$ for long sums, and each program states next to each bound the count of operations that its factor covers. In Region~II, where one cell can require $10^8$ terms, the terms are added in blocks of $4096$, each block is multiplied by $1-10^{-12}$, and the at most $4\cdot10^5$ blocks are added and multiplied by $1-10^{-10}$. One step is of a different kind: \texttt{largeN.py} and \texttt{cvxL.py} read the tail bound that \texttt{rS} prints with seven significant digits and add to it, in doubles, $10^{-6}$ times its absolute value, which exceeds the rounding of the printout (at most $5\cdot10^{-7}$ relative) together with the four roundings of this step; the other printed values that they read are moved outward by at least one unit of the last printed digit, in ball arithmetic.
+
+The inner loop of Region~II evaluates about $10^{12}$ exponentials, too many for MPFR. It uses instead the following upper bound, which involves only the correctly rounded operations.
+
+\begin{lemma}
+  \label{lem:expub}
+  Let $L_1=2977044471\cdot2^{-32}$ and let $L_2$ be the double nearest to $\ln2-L_1$. Let $x$ be a double with $-600\le x\le0$, let $k\le0$ be an integer, and let, in double precision,
+  \begin{equation*}
+    r=(x-kL_1)-kL_2,\qquad P=c_0+r\bigl(c_1+r\bigl(c_2+\dots+r\,c_{13}\bigr)\bigr),\qquad E=(2^kP)(1+10^{-14}),
+  \end{equation*}
+  where $c_i$ is the double nearest to $1/i!$. If $\abs r\le0.3466$, then $e^x\le E\le(1+2\cdot10^{-14})\,e^x$.
+\end{lemma}
+
+\begin{proof}
+  Write $\rho=x-k\ln2$. We have $\abs k\le867$: for $k\le-868$ the computed difference $x-kL_1$ is at least $(868L_1-600)(1-u)>1.6$ and $-kL_2>0$, so that $r>1$. The number $L_1$ has $32$ significant bits and $\abs k<2^{10}$, so $kL_1$ is a double and is computed exactly; also $\abs{kL_2}\le2\cdot10^{-7}$. The subtraction $x-kL_1$, the product $kL_2$ and the second subtraction are each rounded once, with results of absolute value at most $0.3467$, $2\cdot10^{-7}$ and $0.3466$, and $\abs{L_1+L_2-\ln2}\le1.2\cdot10^{-26}$. Hence $\abs{r-\rho}\le0.6934\,u+867\cdot1.2\cdot10^{-26}\le8\cdot10^{-17}$. Horner's rule for a polynomial of degree $13$ returns a value within $\gamma\sum_i\abs{c_i}\abs r^i$ of the exact one, $\gamma=26u/(1-26u)$ \citep[Section~5.1]{higham2002accuracy}, and $\sum_i\abs{c_i}\abs r^i\le e^{0.3466}(1+u)\le1.4143$. The coefficients differ from $1/i!$ by a relative $u$ at most, and only for $i\ge3$, which changes the polynomial by at most $0.008\,u$, and the terms of the exponential series beyond the degree $13$ sum to at most $\abs r^{14}/(14!\,(1-\abs r/15))\le5\cdot10^{-18}$. So $\abs{P-e^r}\le4.1\cdot10^{-15}$, and with $e^r\ge0.707$ we get $P=e^r(1+\delta)$ with $\abs\delta\le5.8\cdot10^{-15}$. Since $2^kP\ge2^{-867}\cdot0.7$, the multiplication by $2^k$ is exact, and $2^kP=e^{x}e^{r-\rho}(1+\delta)$ lies between $(1-5.9\cdot10^{-15})e^x$ and $(1+5.9\cdot10^{-15})e^x$. The double nearest to $1+10^{-14}$ is $1+45\cdot2^{-52}$, which lies between $1+9.99\cdot10^{-15}$ and $1+10^{-14}$, and the last multiplication is rounded once. Therefore $E\ge(1-5.9\cdot10^{-15})(1+9.99\cdot10^{-15})(1-u)\,e^x\ge e^x$ and $E\le(1+5.9\cdot10^{-15})(1+10^{-14})(1+u)\,e^x\le(1+2\cdot10^{-14})\,e^x$.
+\end{proof}
+
+The program takes for $k$ the integer nearest to the computed product of $x$ and the double nearest to $1/\ln2$, for which $\abs r\le0.3466$ always holds, and it rejects the run otherwise; for $x<-600$ it uses the bound $e^x<10^{-260}$. The argument $x$ is itself computed, as a product of bounds with at most seven roundings, and is multiplied by $1-2\cdot10^{-15}$ before the lemma is applied, which moves it above the exact product.
+
+\subsection{The characteristic function}
+\label{sec:phi}
+
+For a rational $q\in(1,2)$ we enclose $\varphi$ and its derivatives on $[0,60]$ by Taylor models: at the centers $c_i=i/2$ we compute the coefficients $\varphi^{(j)}(c_i)/j!$ for $j<24$, and on the complex disk $\abs{z-c_i}\le0.4$ the remainder is at most
+\[
+  \sum_{j\ge24}\frac{m_j\,0.4^j}{j!}\le2\,\frac{m_{24}\,0.4^{24}}{24!},
+\]
+because $\abs{\varphi^{(j)}(c)}\le m_j$ for real $c$, and $m_{j+1}/m_j=\Gamma(\alpha+(j+1)\beta)/\Gamma(\alpha+j\beta)\le(\alpha+j\beta)^\beta$ by Wendel's inequality \citep{wendel1948note}, so that the ratio of consecutive terms is at most $\frac12$ from $j=24$ on. The coefficients are obtained in one of two ways.
+\begin{itemize}
+  \item For $c_i$ up to a threshold that depends on $q$ (about $26$ at $q=1.9$, and all centers up to $60$ at $q=1.3$), from the power series of \cref{lem:X}, re-expanded at $c_i$. The series is summed until its terms are below the working precision and their ratios are below $\frac12$, which bounds the tail; the working precision is increased by the number of bits of the largest term, to compensate for cancellation.
+  \item For larger $c_i$, from the Fourier integral $\varphi^{(j)}(c)=\mathrm{Re}\,2i^j\int_0^\infty x^je^{icx}f(x)\dd x$, where $f$ is the density of $X$. The integrand is analytic in the sector $0\le\arg x\le\omega=\pi/(3p)$ and decays at infinity there, so the ray of integration can be rotated to $x=te^{i\omega}$. On the rotated ray $\abs{e^{icx}}=e^{-ct\sin\omega}$ and $\abs{e^{-x^p}}=e^{-t^p/2}$, so the integrand decays exponentially without oscillating, and it is integrated rigorously up to a point beyond which an explicit bound for the tail is below the working precision.
+\end{itemize}
+The two methods agree to the working precision where both apply, which we use as a check. Beyond $u=60$ we use \cref{lem:decay}. At $q=1$, $\varphi=\cos$.
+
+\subsection{Integrals}
+
+The values $J_q(s)$ at the endpoints of the windows of Region~I and on the grids of \cref{prop:thr}(b) and \cref{prop:large-F}(b), the derivative $\mathcal L'(S)$ of \cref{lem:largeL}, and the contour integrals of \cref{sec:phi} and \cref{lem:contour} are computed with the integrator of \citet{johansson2018numerical}, which needs holomorphic extensions of the integrands to complex neighborhoods of the real segments. For $\abs\varphi^s$ we use $(\pm\varphi)^s$ on balls where $\mathrm{Re}\,\varphi$ has a constant sign; on balls that contain a zero of $\varphi$ no holomorphic extension is reported, and the integrator falls back to subdivision with direct enclosures of the (bounded) integrand. The interval $[0,10^{-12}]$ is handled by the crude bound $0\le1-\abs\varphi^s\le sm_2u^2/2$, and the tail beyond $u=60$ by \cref{lem:decay}. The resulting enclosures of $J_q(s)$ have radius about $10^{-6}$ for $s$ close to $2$ and much smaller for large $s$; as a check, $J_q(2)=\frac\pi2\sqrt2\,c_2(q)$. The functions $\mathcal H_q(a,b)$ of Region~II and $k_V$ of the extremal zone are instead bounded by sums over cells, as described in \cref{sec:rII,sec:ext}.
+
+The programs \texttt{q1\_checks.py}, \texttt{ng.py}, \texttt{dball.py}, \texttt{dball4.py}, \texttt{dball5.py}, \texttt{crossing.py}, \texttt{crossing4.py}, \texttt{crossing5.py}, \texttt{largeN.py}, \texttt{cvxL.py}, those of \cref{sec:unifcomp,sec:seccomp}, the programs \texttt{sec3*.py} of \cref{sec:secthree} and \texttt{sec\_rate.py} of \cref{sec:sections-rate} are written in Python with python-flint, the Python interface to FLINT, using Arb's power series (Taylor arithmetic) for the expansions in $\alpha$ and its integrator for \cref{lem:contour}, its analog for sections, and the planar integrals of \cref{sec:secthree-planar}; the other programs are written in C (\texttt{n4p} and \texttt{n5p} are \texttt{n3p} compiled for dimensions four and five; \texttt{s4}, for \cref{sec:secfour}, uses the Taylor models in the exponent described there, and so do \texttt{bg} and \texttt{cross}, for \cref{sec:secn}), and are run by Python scripts that split the work into boxes and collect the results. The series arithmetic of python-flint cuts every power series at a fixed number of terms without notice; this number is set to $16$, the longest series requested has $10$ terms, and a request for more terms than a series holds stops the program.
+
+\subsection{Uniformity in the exponent}
+
+Every statement is needed for a continuum of exponents. We use five mechanisms: interpolation in $\alpha$ between exact endpoints (Region~I, \cref{prop:large-F}(b), the bounds for $\abs\varphi$ used in \cref{sec:large-comp}, and the integrals of \cref{sec:mid-flat}), Barthe--Naor monotonicity (\cref{cor:transfer}; Region~II, \cref{prop:rad}, \cref{prop:thr}(a), \cref{thm:threshold}(i) and~(ii), the caps and chains of \cref{sec:three}, the tetrahedra and chains of \cref{sec:four}, the simplices, the zone $a_1>\hat a$, the exponents of Haagerup's bound and the chains of \cref{sec:five}, \cref{prop:large-far}, and the windows and chains of \cref{prop:mid-min,prop:mid-cross}), interval arithmetic with the exponent as a ball (\cref{prop:ext}, \cref{sec:three-ext,sec:four-ext,sec:five-ext}, and the zone $a_2\ge a_*$ of \cref{prop:large-far}), centered forms or Taylor models in the exponent (\cref{lem:theta}, the bound $K$ in the proof of \cref{prop:ng}, \cref{sec:three-ball,sec:three-cross,sec:four-ball,sec:four-cross,sec:five-ball,sec:five-cross}, the moment coefficients $c_k$ in \cref{sec:large-comp}, the tables of \cref{sec:mid-lcc}, the monotonicity in \cref{sec:mid-cross}, and \cref{sec:secthree,sec:secfour,sec:secn}), and perturbation arguments that are uniform by construction (\cref{prop:z,prop:ng,prop:cvx,prop:odd,prop:cvxsec,prop:oddsec}). Plain interval arithmetic in $q$ is avoided where the exponent enters through $\varphi$ itself, because Arb's enclosures of the Gamma function and its relatives on wide balls are pessimistic by a large factor; a centered form evaluates at the center of each subinterval and adds the half-width times a bound for the next derivative.
+
+\subsection{Reproducibility}
+\label{sec:repro}
+
+The code and the output of all runs are in the public repository
+\[
+  \text{\coderepo}
+\]
+and the programs and results described here are those of its commit \codecommit; the commits that add the sources and the PDF files of the two papers come after it. \Cref{tab:runs} lists the programs. The C programs need FLINT~3 (we used FLINT~3.6.0) and the Python programs python-flint (we used version~0.9.0). All runs were done on a laptop with an Apple M4 processor, with at most four worker processes (the log of each parallel run records their number), by one script (\texttt{run\_all.sh}) that runs the programs in an order in which each finds the logs it reads. Each log records hashes of the source files and the compiled programs that produced it and of the files that it read, so that it can be compared with the code.

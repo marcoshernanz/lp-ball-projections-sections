@@ -1,0 +1,65 @@
+\section{Proof of the dimension-free theorem}
+\label{sec:proof}
+
+The proof of \cref{thm:khinchin} is by induction on the dimension, and splits the pairs $(q,a)$ into the ranges of \cref{fig:map}. We first state the six results that cover them; they are proved in \cref{sec:one,sec:middle,sec:two}. In all of them $a\in\R^n$ is a unit vector with $a_1\ge a_2\ge\dots\ge a_n>0$, and
+\[
+  r^2=a_1^2+a_2^2,\qquad\rho^2=1-r^2=\sum_{j\ge3}a_j^2.
+\]
+We say that \emph{the induction hypothesis holds at $q$} for $n$ if $\E\abs{\sum_{j=1}^mb_jX_j}\ge\cs(q)\norm b_2$ for all $m<n$ and all $b\in\R^m$.
+
+\begin{proposition}[Near $q=1$, the extremal zone]
+  \label{prop:z}
+  Let $n\ge3$, $1<q\le\frac{100}{99}$ and $a_2\ge0.64$, and suppose that the induction hypothesis holds at $q$ for $n$. Then $\E\abs S\ge\cs(q)$.
+\end{proposition}
+
+\begin{proposition}[Near $q=1$, the rest]
+  \label{prop:rad}
+  If $a_2<0.64$, then $\E\abs{\sum_ja_j\varepsilon_j}\ge T(1.03)$.
+\end{proposition}
+
+\begin{proposition}[Extremal zone]
+  \label{prop:ext}
+  Let $n\ge3$, $1.01\le q\le1.37$ and $a_2\ge0.64$, and suppose that the induction hypothesis holds at $q$ for $n$. Then $\E\abs S\ge\cs(q)$.
+\end{proposition}
+
+\begin{proposition}[Region I]
+  \label{prop:rI}
+  For $1.03\le q\le1.95$ and $s\ge2$, $F_q(s)\ge\cs(q)$.
+\end{proposition}
+
+\begin{proposition}[Region II]
+  \label{prop:rII}
+  Let $1.03\le q\le1.95$ and $a_1>2^{-1/2}$, and if $q<1.37$ suppose also that $a_2<0.64$. Then $\E\abs S\ge\cs(q)$.
+\end{proposition}
+
+\begin{proposition}[Near $q=2$]
+  \label{prop:ng}
+  For $1.95\le q<2$ and $s\ge1$, $F_q(s)\ge g(q)$.
+\end{proposition}
+
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=\linewidth]{proof_map}
+  \caption{The ranges of exponents and of unit vectors $a$ (ordered, $a_1\ge a_2\ge\dots$) covered by the six propositions: near $q=1$ (\cref{prop:z}), Rademacher and transfer (\cref{prop:rad}), extremal zone (\cref{prop:ext}), Region~I (\cref{prop:rI}), Region~II (\cref{prop:rII}) and near $q=2$ (\cref{prop:ng}). The two zones near $q=1$ overlap on $[1.01,\frac{100}{99}]$.}
+  \label{fig:map}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:khinchin}]
+  The cases $q=1$ (Szarek's inequality) and $q=2$ were discussed after \cref{lem:constants}, so let $1<q<2$. By homogeneity, symmetry and the removal of zero coordinates, it suffices to prove $\E\abs S\ge\cs(q)$ for unit vectors with $a_1\ge\dots\ge a_n>0$, and we induct on $n$. If $n=1$, $\E\abs S=m_1\ge\cs$ by \cref{lem:constants}(v). If $n=2$, $\E\abs S=m_1\norm a_p\ge m_12^{1/p-1/2}=c_2\ge\cs$, since $\norm x_p\ge2^{1/p-1/2}\norm x_2$ in $\R^2$. Let $n\ge3$ and assume the induction hypothesis at $q$.
+  \begin{enumerate}[label=(\alph*)]
+    \item $q\le1.03$ and $a_2<0.64$. By \cref{prop:rad}, $N_1(a)\ge T(1.03)$, and \cref{cor:transfer} with $[q_-,q_+]=[1,1.03]$ gives the claim.
+    \item $q\le\frac{100}{99}$ and $a_2\ge0.64$: \cref{prop:z}.
+    \item $1.01\le q\le1.37$ and $a_2\ge0.64$: \cref{prop:ext}.
+    \item $1.03\le q\le1.95$ and $a_1\le2^{-1/2}$. Then $a_j^{-2}\ge2$ for all $j$, and \cref{lem:haagerup,prop:rI} give $\E\abs S\ge\sum_ja_j^2F_q(a_j^{-2})\ge\cs(q)\sum_ja_j^2=\cs(q)$.
+    \item $1.03\le q\le1.95$, $a_1>2^{-1/2}$, and $a_2<0.64$ if $q<1.37$: \cref{prop:rII}.
+    \item $1.95\le q<2$. Then $a_j^{-2}\ge1$, and \cref{lem:haagerup,prop:ng} give $\E\abs S\ge g(q)\ge\cs(q)$.
+  \end{enumerate}
+  Every pair $(q,a)$ with $1<q<2$ falls into one of these cases: for $q\le1.03$ by (a)--(c), for $1.03\le q<1.37$ by (c)--(e) (if $a_2<0.64$, then (d) or (e) applies), for $1.37\le q\le1.95$ by (d)--(e), and for $q\ge1.95$ by (f).
+\end{proof}
+
+\Cref{prop:z,prop:ext} are the only places where the induction hypothesis is used, through \cref{lem:two}, and \cref{prop:z,prop:ng} are the perturbative results at the two ends of the range. \Cref{prop:rad,prop:ext,prop:rI,prop:rII,prop:ng}, and the constants in the proof of \cref{prop:z}, rest on inequalities that we verify by computer, in ball arithmetic and, for some sums and bounds, in double precision with bounds on the rounding errors; \cref{sec:computation,sec:double} describe how.
+
+\begin{remark}
+  \label{rem:cuts}
+  The cut points $1.01$, $1.03$, $1.37$, $1.95$ and $0.64$ have no significance beyond convenience. The threshold $0.64$ separates the vectors that are close to $(e_1+e_2)/\sqrt2$, where the induction is needed, from the rest. Below $q=1.37$ the Region~II bound cannot handle all vectors with $a_2$ close to $2^{-1/2}$, and above $q=1.95$ the margins of \cref{prop:rI,prop:rII} are too small to be certified efficiently by the methods of \cref{sec:middle}.
+\end{remark}

@@ -1,0 +1,74 @@
+% Build: latexmk (settings in .latexmkrc; the PDF is build/main.pdf). Appearance is in preamble.tex.
+% Figures: code/figures/make_figures.py writes figures/*.pdf.
+% Numbers: code/paper_numbers.py writes numbers.tex from the logs in results/rig.
+\documentclass[11pt, a4paper]{article}
+\input{preamble}
+\input{numbers}
+\input{partone-refs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+% The environments share the counter of theorem; give each its own name for \cref.
+\crefname{conjecture}{Conjecture}{Conjectures}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\Proj}{\mathrm{Proj}}
+\newcommand{\cs}{c_{\ast}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sech}{\operatorname{sech}}
+
+\title{Maximal hyperplane sections of \texorpdfstring{$\ell_{\!p}$}{l\_p} balls}
+\runningtitle{Maximal sections of $\ell_{\!p}$ balls}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Preprint}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  We determine, in every dimension $n\ge3$, a hyperplane section of largest volume of the unit ball $B_p^n$ of $\ell_{\!p}^n$ for every $2<p<\infty$. This proves a conjecture of Eskenazis, Nayar and Tkocz: in each dimension there is a unique threshold $p'(n)$ at which the maximal section switches from the section by the hyperplane orthogonal to the main diagonal to the section by $(e_1+e_2)^\perp$. With the theorem of Brazitikos and Eskenazis for $p\ge p_0$, where $p_0\approx26.265$ is the dimension-free threshold, and earlier results of Meyer and Pajor and of Koldobsky, hyperplane sections of minimal and of maximal volume are now known for every $1<p<\infty$ in every dimension. The thresholds satisfy $p'(n)=p_0-L_s/n+o(1/n)$, where $L_s\approx195.0$ is explicit, and we locate them in low dimensions, for instance $p'(3)=4.99821559\ldots$ Hence the diagonal hyperplane gives a maximal section in every dimension exactly for $2<p\le p'(3)$. We also show that for $2<p\le5/2$ the diagonal hyperplanes are the only ones that give a maximal section, in every dimension. The proofs combine the Fourier-analytic method of Ball with Busemann's theorem and with Taylor models in the exponent for the characteristic function of the density proportional to $e^{-\abs{t}^p}$. They are computer-assisted: explicit inequalities are verified on covers of compact parameter sets, mostly in interval arithmetic and partly in floating-point arithmetic with bounds on the rounding errors. This is the second of two papers; the first treats the hyperplane projections of least volume of $B_q^n$, $1<q<2$.
+\end{abstract}
+
+{\small\noindent\textit{2020 Mathematics Subject Classification.} 52A40 (primary); 52A20, 52A38, 65G30 (secondary).\par\noindent\textit{Keywords.} Hyperplane sections, $\ell_{\!p}$ balls, computer-assisted proof, interval arithmetic.\par}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sec-intro}
+\input{sec-first}
+\input{sec-sections}
+\input{sec-thresholds}
+\input{sec-secthree}
+\input{sec-secfour}
+\input{sec-secn}
+\input{sec-computation}
+
+% This heading stays on the page where the last section ends (as in the author's other papers).
+\gdef\sectionpage{\gdef\sectionpage{\clearpage}}
+\section*{Use of AI}
+
+This work was carried out by the AI systems Claude Opus~5.5 and Claude Fable~5.2 (Anthropic), which produced the mathematical arguments, the programs and the writing under the direction of the author.
+
+\bibliography{references}
+
+\end{document}

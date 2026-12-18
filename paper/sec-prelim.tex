@@ -1,0 +1,197 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+Throughout, $1<q<2$ unless stated otherwise, and
+\[
+  p=\frac q{q-1}\in(2,\infty),\qquad\alpha=\frac1q\in\Big(\frac12,1\Big),\qquad\beta=1-\alpha=\frac1p\in\Big(0,\frac12\Big).
+\]
+All the parameters $\alpha$, $\beta$, $p$ are functions of $q$; we work with whichever is most convenient. We write $\Psi=\Gamma'/\Gamma$ for the digamma function.
+
+\subsection{The random variable \texorpdfstring{$X$}{X}}
+
+Let $Y$ have the $\mathrm{Gamma}(\alpha)$ distribution, with density $y^{\alpha-1}e^{-y}/\Gamma(\alpha)$ on $(0,\infty)$, and let $\varepsilon$ be an independent random sign. Put $X=\varepsilon Y^\beta$.
+
+\begin{lemma}
+  \label{lem:X}
+  The variable $X$ has density $\frac{p}{2\Gamma(\alpha)}\abs x^{p-2}e^{-\abs x^p}$, and for $r>-\alpha/\beta$,
+  \[
+    m_r:=\E\abs X^r=\frac{\Gamma(\alpha+r\beta)}{\Gamma(\alpha)}.
+  \]
+  In particular $m_1=1/\Gamma(\alpha)$, $m_2=\Gamma(2-\alpha)/\Gamma(\alpha)$ and $m_4=\Gamma(4-3\alpha)/\Gamma(\alpha)$. The characteristic function $\varphi(u)=\E\cos(uX)$ is the entire function $\sum_{n\ge0}(-1)^n b_nu^{2n}$, $b_n=m_{2n}/(2n)!$.
+\end{lemma}
+
+\begin{proof}
+  The substitution $y=x^p$ turns the density of $Y$ into the density
+  \[
+    \frac{p}{\Gamma(\alpha)}\,x^{\alpha p-1}e^{-x^p}=\frac p{\Gamma(\alpha)}\,x^{p-2}e^{-x^p}
+  \]
+  of $Y^\beta$ on $(0,\infty)$, since $\alpha p=p-1$. The moments are $\E Y^{r\beta}$. Since $\beta<1$, the coefficients $m_{2n}/(2n)!\le\Gamma(\alpha+2n\beta)/\Gamma(2n+1)$ (as $\Gamma(\alpha)\ge1$ for $0<\alpha\le1$) decay faster than any geometric sequence, so the power series has infinite radius of convergence.
+\end{proof}
+
+By \cref{lem:X} and the formula of \citet{barthe2002hyperplane} quoted in \eqref{eq:bn}, the random variables of the introduction are copies of $X$. The parametrization is continuous on the closed interval $q\in[1,2]$: for $q=1$, $X=\varepsilon$ is a Rademacher sign, and for $q=2$, $X=\varepsilon\sqrt Y$ with $Y\sim\mathrm{Gamma}(\frac12)$ is a centered Gaussian of variance $\frac12$. We write
+\[
+  S=S_q(a)=\sum_{j=1}^na_jX_j,\qquad N_q(a)=\Gamma(\alpha)\,\E\abs{S_q(a)},
+\]
+so that $N_q(a)=\vol(\Proj_{a^\perp}B_q^n)/\vol(B_q^{n-1})$ for unit vectors $a$ and $1\le q\le2$; for $q=1$ this is \citet[(6)]{eskenazis2024resilience}. We also use the normalized variable $Z=X/\sqrt{m_2}$, its characteristic function
+\[
+  \psi(v)=\E\cos(vZ)=\varphi\big(v/\sqrt{m_2}\big),
+\]
+and the Gaussian characteristic function $E(v)=e^{-v^2/2}$.
+
+\begin{lemma}
+  \label{lem:constants}
+  Let $c_2$, $g$ and $\cs$ be as in \eqref{eq:constants}, and $T(q)=\Gamma(\frac1q)\cs(q)$.
+  \begin{enumerate}[label=(\roman*)]
+    \item For $(a_1,a_2)\in\R^2$, $\E\abs{a_1X_1+a_2X_2}=m_1\norm{(a_1,a_2)}_p$. In particular $c_2(q)=2^{1/2-\alpha}/\Gamma(\alpha)$.
+    \item $\E\abs{X_1+\dots+X_k}/\sqrt k\to g(q)=\sqrt{2m_2/\pi}$ as $k\to\infty$.
+    \item $c_2(q)<g(q)$ for $1\le q<\frac43$, $c_2(q)>g(q)$ for $\frac43<q<2$, and $c_2(q)=g(q)$ for $q\in\{\frac43,2\}$.
+    \item $T(q)=\min\big\{2^{1/2-\alpha},\sqrt{2(1-\alpha)/\sin(\pi\alpha)}\big\}$, and $T$ is strictly increasing on $[1,2]$.
+    \item $\cs(q)\le c_2(q)\le m_1$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) For $n=2$ the hyperplane $a^\perp$ is the line spanned by $a'=(-a_2,a_1)$, and the projection of $B_q^2$ onto it is a segment of length $2\max_{x\in B_q^2}\langle x,a'\rangle/\norm{a'}_2=2\norm{a}_p$ for unit $a$. Since $\vol(B_q^1)=2$, \eqref{eq:bn} gives $\Gamma(\alpha)\E\abs{a_1X_1+a_2X_2}=\norm a_p$ for unit $a$, and both sides are $1$-homogeneous.
+
+  (ii) By the central limit theorem $(X_1+\dots+X_k)/\sqrt k$ converges in distribution to a centered Gaussian with variance $m_2$, whose first absolute moment is $\sqrt{2m_2/\pi}$, and the convergence of first moments follows from the bounded second moments.
+
+  (iv) By the reflection formula, $\Gamma(\alpha)^2m_2=\Gamma(\alpha)\Gamma(2-\alpha)=(1-\alpha)\Gamma(\alpha)\Gamma(1-\alpha)=\pi(1-\alpha)/\sin(\pi\alpha)$, so $\Gamma(\alpha)g=\sqrt{2(1-\alpha)/\sin(\pi\alpha)}$. Both $2^{1/2-\alpha}$ and $x/\sin(\pi x)$, $x=1-\alpha\in(0,\frac12)$, are increasing in $q$; for the second, $\sin(\pi x)/x$ is decreasing on $(0,1)$ by concavity of the sine. At the endpoints $q=1$ and $q=2$ the claim follows by continuity.
+
+  (iii) By (iv), $r(\alpha)=2\log(c_2/g)=(1-2\alpha)\log2-\log(2(1-\alpha))+\log\sin(\pi\alpha)$ for $\alpha\in[\frac12,1)$, and $r(1)=\lim_{\alpha\to1}r(\alpha)=\log(\pi/4)$ (at $q=1$, $c_2=2^{-1/2}$ and $g=\sqrt{2/\pi}$). Then $r(1/2)=r(3/4)=0$, the latter because $\sin(3\pi/4)=2^{-1/2}$, and $r''(\alpha)=(1-\alpha)^{-2}-\pi^2/\sin^2(\pi\alpha)<0$ because $\sin(\pi\alpha)<\pi(1-\alpha)$, as $\sin(\pi\alpha)=\sin(\pi(1-\alpha))$. A strictly concave function vanishing at $1/2$ and $3/4$ is positive between them and negative on $(3/4,1]$.
+
+  (v) $2^{1/2-\alpha}\le1$.
+\end{proof}
+
+At $q=1$, \cref{thm:khinchin} reads $\E\abs{\sum a_j\varepsilon_j}\ge2^{-1/2}\norm a_2$, which is Szarek's inequality \citep{szarek1976best}, and at $q=2$ it is an identity. \Cref{thm:main} follows from \cref{thm:khinchin}: by \eqref{eq:bn} and \cref{lem:constants}, the right-hand side of \eqref{eq:thmA} is $\vol(B_q^{n-1})\Gamma(\alpha)c_2(q)$, that of \eqref{eq:thmB} is $\Gamma(\alpha)g(q)$, and $\cs=c_2$ for $q\le\frac43$, $\cs=g$ for $q\ge\frac43$. Sharpness in \cref{thm:khinchin} is (i) and (ii) of \cref{lem:constants}.
+
+\subsection{Monotonicity in \texorpdfstring{$q$}{q}}
+
+\begin{lemma}[{\citet[Theorem~3]{barthe2002hyperplane}}]
+  \label{lem:bn}
+  For every $n$ and every unit vector $a\in\R^n$, the function $q\mapsto N_q(a)$ is nondecreasing on $[1,2]$.
+\end{lemma}
+
+\Citet{barthe2002hyperplane} state this for $q\in[1,\infty]$; see also \citet{jakimiuk2026simplex} for an extension to $L_p$-projection bodies. Combined with \cref{lem:constants}(iv) it gives the following transfer principle, used repeatedly.
+
+\begin{corollary}
+  \label{cor:transfer}
+  Let $1\le q_-<q_+\le2$ and let $a$ be a unit vector with $N_{q_-}(a)\ge T(q_+)$. Then $\E\abs{S_q(a)}\ge\cs(q)$ for every $q\in[q_-,q_+]$.
+\end{corollary}
+
+\begin{proof}
+  For $q\in[q_-,q_+]$, $\Gamma(\frac1q)\E\abs{S_q(a)}=N_q(a)\ge N_{q_-}(a)\ge T(q_+)\ge T(q)=\Gamma(\frac1q)\cs(q)$.
+\end{proof}
+
+\subsection{Lower bounds for \texorpdfstring{$\E\abs S$}{E|S|}}
+
+For an integrable random variable $V$,
+\[
+  \E\abs V=\frac2\pi\int_0^\infty\big(1-\mathrm{Re}\,\E e^{itV}\big)\frac{\dd t}{t^2},\qquad\text{since}\qquad\abs x=\frac2\pi\int_0^\infty\big(1-\cos(tx)\big)\frac{\dd t}{t^2}.
+\]
+In particular
+\begin{equation}
+  \E\abs S=\frac2\pi\int_0^\infty\Big(1-\prod_{j=1}^n\varphi(a_jt)\Big)\frac{\dd t}{t^2}.
+  \label{eq:fourier}
+\end{equation}
+For $s>0$ define
+\begin{equation}
+  \begin{split}
+    F_q(s)&=\frac2\pi\int_0^\infty\Big(1-\abs{\varphi(t/\sqrt s)}^s\Big)\frac{\dd t}{t^2}=\frac2{\pi\sqrt s}\int_0^\infty\big(1-\abs{\varphi(u)}^s\big)\frac{\dd u}{u^2}\\
+    &=\frac{2\sqrt{m_2}}{\pi\sqrt s}\int_0^\infty\big(1-\abs{\psi(v)}^s\big)\frac{\dd v}{v^2}.
+  \end{split}
+  \label{eq:F}
+\end{equation}
+Since $\varphi^2$ is the characteristic function of $X_1-X_2$, $F_q(2)=\E\abs{X_1-X_2}/\sqrt2=c_2(q)$. The following is Haagerup's argument \citep{haagerup1981best}.
+
+\begin{lemma}[Haagerup's bound]
+  \label{lem:haagerup}
+  For every unit vector $a$ with nonzero coordinates,
+  \[
+    \E\abs S\ge\sum_ja_j^2F_q(a_j^{-2}).
+  \]
+\end{lemma}
+
+\begin{proof}
+  In \eqref{eq:fourier}, by the weighted arithmetic-geometric mean inequality,
+  \[
+    \prod_j\varphi(a_jt)\le\prod_j\big(\abs{\varphi(a_jt)}^{1/a_j^2}\big)^{a_j^2}\le\sum_ja_j^2\abs{\varphi(a_jt)}^{1/a_j^2},
+  \]
+  and $\int_0^\infty(1-\abs{\varphi(a_jt)}^{1/a_j^2})t^{-2}\dd t=\frac\pi2F_q(a_j^{-2})$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:H}
+  Let $a$ be a unit vector with $a_1,\dots,a_n>0$, $n\ge2$ (not necessarily ordered), and $\sigma^2=1-a_1^2$. Then
+  \[
+    \E\abs S\ge\sum_{j\ge2}\frac{a_j^2}{\sigma^2}\mathcal H_q(a_1,a_j),\qquad \mathcal H_q(x,y)=\frac2\pi\int_0^\infty\Big(1-\abs{\varphi(xt)}\,\abs{\varphi(yt)}^{(1-x^2)/y^2}\Big)\frac{\dd t}{t^2}.
+  \]
+  Moreover $\E\abs S\ge a_1m_1$.
+\end{lemma}
+
+\begin{proof}
+  As in \cref{lem:haagerup}, $\prod_{j\ge2}\abs{\varphi(a_jt)}\le\sigma^{-2}\sum_{j\ge2}a_j^2\abs{\varphi(a_jt)}^{\sigma^2/a_j^2}$; multiply by $\abs{\varphi(a_1t)}$ and integrate. For the second claim, if $U$ and $V$ are independent and symmetric then $\E\abs{U+V}=\E\max\{\abs U,\abs V\}$, because $\abs{x+y}+\abs{x-y}=2\max\{\abs x,\abs y\}$; take $U=a_1X_1$.
+\end{proof}
+
+\begin{lemma}[Two coordinates]
+  \label{lem:two}
+  Let $n\ge3$, $U=a_1X_1+a_2X_2$, $W=\sum_{j\ge3}a_jX_j$ and $k_U(z)=\E(z-\abs U)_+$. Then $k_U$ is convex and nondecreasing on $[0,\infty)$, and
+  \[
+    \E\abs S=m_1\norm{(a_1,a_2)}_p+\E k_U(\abs W)\ge m_1\norm{(a_1,a_2)}_p+k_U(\E\abs W).
+  \]
+\end{lemma}
+
+\begin{proof}
+  $\E\abs{U+W}=\E\max\{\abs U,\abs W\}=\E\abs U+\E(\abs W-\abs U)_+$, then \cref{lem:constants}(i) and Jensen's inequality.
+\end{proof}
+
+\subsection{The envelope lemma}
+
+The next lemma transfers \citet[Proposition~9]{brazitikos2026dimension} from the density $e^{-\abs x^p}$ to the density of $X$. Let
+\begin{equation}
+  \theta=\theta(q)=1-\frac{m_4}{3m_2^2},\qquad Q_\theta(v)=\Big(1-\frac{\theta v^2}2\Big)_+^{1/\theta}.
+  \label{eq:theta}
+\end{equation}
+
+\begin{lemma}[Envelope]
+  \label{lem:envelope}
+  For $1<q<2$ one has $0<\theta<1$, and for $0\le v\le\sqrt2$,
+  \[
+    1-\frac{v^2}2\le\psi(v)\le Q_\theta(v)\le e^{-v^2/2}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The lower bound follows from $\cos x\ge1-x^2/2$ and $\E Z^2=1$, and the last inequality from $\log(1-x)\le-x$. For the middle one, let $b_n=m_{2n}/(2n)!$ be the coefficients of \cref{lem:X} and $\rho_n=nb_n/b_{n-1}$ for $n\ge1$. With $m_{2n}=\Gamma(1+(2n-1)\beta)/\Gamma(\alpha)$ and $\Gamma(1+x)=x\Gamma(x)$,
+  \begin{align*}
+    \rho_n&=\frac{\Gamma(1+(2n-1)\beta)}{2(2n-1)\Gamma(1+(2n-3)\beta)}=\frac\beta2\,\frac{\Gamma((2n-1)\beta)}{\Gamma((2n-1)\beta+1-2\beta)}\\
+    &=\frac{\beta}{2\Gamma(1-2\beta)}\int_0^1t^{(2n-1)\beta-1}(1-t)^{-2\beta}\dd t,
+  \end{align*}
+  by the Beta integral, which converges because $2\beta<1$. Substituting $t=y^{p/2}$,
+  \begin{equation}
+    \rho_n=\int_0^1y^{n-1}\dd\mu(y),\qquad\dd\mu(y)=\frac{y^{-1/2}\big(1-y^{p/2}\big)^{-2/p}}{4\Gamma(1-2/p)}\dd y,
+    \label{eq:moments}
+  \end{equation}
+  and $\mu$ is a finite positive measure on $[0,1]$, absolutely continuous, since $2/p<1$. Put $c=b_1=\rho_1=m_2/2$. Then $\rho_2/\rho_1=2b_2/b_1^2=m_4/(3m_2^2)$, so $\theta=1-\rho_2/\rho_1=\int(1-y)\dd\mu/\int\dd\mu\in(0,1)$.
+
+  From here the proof of \citet[Proposition~9]{brazitikos2026dimension} applies verbatim; we recall it. Write $Q(u)=(1-\theta cu^2)^{1/\theta}$, so that $\psi(v)\le Q_\theta(v)$ is $\varphi(u)\le Q(u)$ for $u=v/\sqrt{m_2}$, and $v\le\sqrt2$ is $cu^2\le1$. Since $\varphi(0)=Q(0)=1$ it suffices that $\varphi/Q$ is nonincreasing on $[0,c^{-1/2}]$, that is, that
+  \[
+    \zeta(u)=(1-\theta cu^2)\varphi'(u)+2cu\varphi(u)\le0\qquad\text{for }0\le u\le c^{-1/2}.
+  \]
+  Expanding, $\zeta(u)=2u\sum_{n\ge0}(-1)^n\kappa_nu^{2n}$ with $\kappa_n=cb_n-\theta cnb_n-(n+1)b_{n+1}$, and $\kappa_0=\kappa_1=0$. Dividing by $b_n$ and using $c=\rho_1$, $\theta c=\rho_1-\rho_2$,
+  \[
+    \frac{\kappa_n}{b_n}=-\big(\rho_{n+1}-n\rho_2+(n-1)\rho_1\big)=-\int_0^1P_n(y)\dd\mu(y),\qquad P_n(y)=y^n-1-n(y-1)\ge0,
+  \]
+  so $\kappa_n\le0$. Grouping the absolutely convergent series in pairs,
+  \[
+    \frac{\zeta(u)}{2u}=\sum_{n\ge0}\big(\kappa_{2n}-\kappa_{2n+1}u^2\big)u^{4n},
+  \]
+  and since $\kappa_{2n+1}\le0$ it suffices to show $\kappa_{2n}-\kappa_{2n+1}/c\le0$ for $n\ge1$. Since $(2n+1)b_{2n+1}=\rho_{2n+1}b_{2n}$,
+  \[
+    \kappa_{2n}-\frac{\kappa_{2n+1}}c=-b_{2n}\int_0^1\Big(P_{2n}(y)-\frac{\rho_{2n+1}}{(2n+1)c}P_{2n+1}(y)\Big)\dd\mu(y).
+  \]
+  \citet[(54)--(57)]{brazitikos2026dimension} show that $P_{m+1}/P_m$ is increasing on $(0,1)$, so that $P_{2n+1}\le(2n+1)P_{2n}/(2n-1)$ there. As $\rho_{2n+1}=\int y^{2n}\dd\mu\le\rho_1=c$, the integrand is at least $P_{2n}(y)\,(2n-\nobreak2)/(2n-\nobreak1)\ge0$.
+\end{proof}
+
+\begin{remark}
+  Numerically, $\psi\le Q_\theta$ holds on all of $[0,\infty)$ for $q\ge1.5$, and $\psi$ is negative for large $v$ when $\frac43<q<2$: its leading asymptotic term is a negative multiple of $v^{1-p}$. We do not use these facts, except in the quantitative form of \cref{sec:two}.
+\end{remark}

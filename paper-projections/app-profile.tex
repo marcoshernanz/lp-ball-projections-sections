@@ -1,0 +1,37 @@
+\section{The first-order profile at the Gaussian}
+\label{app:profile}
+
+In this appendix we prove \cref{lem:psi1}. We use the normalized variable $Z=X/\sqrt{m_2}$ of \cref{sec:prelim}. Write $X=\varepsilon Y^\beta$ with $Y\sim\mathrm{Gamma}(\alpha)$ and $\Xi=\log Y-\Psi(\alpha)$; $\partial_\alpha$ of the density $y^{\alpha-1}e^{-y}/\Gamma(\alpha)$ is $\Xi$ times the density. Since $\abs Z=Y^{1-\alpha}/\sqrt{m_2(\alpha)}$,
+\[
+  \partial_\alpha\abs Z=-\abs Z\,\big(\log Y+c(\alpha)\big),\qquad c(\alpha)=\tfrac12\partial_\alpha\log m_2(\alpha)=-\tfrac12\big(\Psi(2-\alpha)+\Psi(\alpha)\big),
+\]
+and differentiating $\psi(v;\alpha)=\int\cos(vy^{1-\alpha}/\sqrt{m_2})\,y^{\alpha-1}e^{-y}\dd y/\Gamma(\alpha)$ under the integral sign gives
+\begin{equation}
+  \partial_\alpha\psi(v;\alpha)=\E\big[\cos(v\abs Z)\,\Xi\big]+\E\big[v\abs Z\sin(v\abs Z)\,(\log Y+c(\alpha))\big].
+  \label{eq:dpsi}
+\end{equation}
+At $\alpha=\frac12$, $Y=G^2/2$ with $G$ standard Gaussian, $m_2=\frac12$, $\abs Z=\abs G$, $\Psi(\frac12)=-\gamma-2\log2$ and $\Psi(\frac32)=\Psi(\frac12)+2$, where $\gamma$ is Euler's constant. Hence
+\[
+  \Xi=2\log\abs G+\log2+\gamma=:\Lambda,\qquad\log Y+c(\tfrac12)=\Lambda-1.
+\]
+Let $\Upsilon(v)=\E[\cos(vG)\Lambda]$. Since $\E[vG\sin(vG)h(G)]=-v\frac{\dd}{\dd v}\E[\cos(vG)h(G)]$ for even $h$, and $\E\cos(vG)=E(v)$, \eqref{eq:dpsi} becomes
+\[
+  \psi_1(v)=\Upsilon(v)-v\Upsilon'(v)-v^2E(v).
+\]
+To compute $\Upsilon$, recall that for $t>-\frac12$,
+\[
+  \E\big[\cos(vG)\abs G^{2t}\big]=\sum_{k\ge0}\frac{(-1)^kv^{2k}}{(2k)!}\,\E\abs G^{2k+2t}=M(t)\,{}_1F_1\big(t+\tfrac12;\tfrac12;-x\big),
+\]
+where $M(t)=\E\abs G^{2t}=2^t\Gamma(t+\frac12)/\Gamma(\frac12)$ and $x=v^2/2$, using $(2k)!=4^kk!(\frac12)_k$ and $\Gamma(k+t+\frac12)=\Gamma(t+\frac12)(t+\frac12)_k$. Differentiating at $t=0$, and using $M'(0)=\log2+\Psi(\frac12)=-\log2-\gamma$,
+\[
+  \Upsilon(v)=\partial_a\,{}_1F_1(a;\tfrac12;-x)\big|_{a=\frac12}=-e^{-x}\,\partial_b\,{}_1F_1(b;\tfrac12;x)\big|_{b=0},
+\]
+by Kummer's transformation ${}_1F_1(a;\frac12;-x)=e^{-x}{}_1F_1(\frac12-a;\frac12;x)$. Since $\partial_b(b)_k|_{b=0}=(k-1)!$ for $k\ge1$,
+\[
+  \Upsilon(v)=-e^{-x}S(x),\qquad S(x)=\sum_{k\ge1}\frac{x^k}{k\,(\frac12)_k},\qquad S'(x)=\frac1x\big({}_1F_1(1;\tfrac12;x)-1\big)=\sqrt{\frac\pi x}\,e^x\,\mathrm{erf}\sqrt x,
+\]
+the last identity being the classical ${}_1F_1(1;\frac12;x)=1+\sqrt{\pi x}\,e^x\mathrm{erf}\sqrt x$. In particular $\Sigma(x)=e^{-x}S(x)=\int_0^xe^{-x}S'(t)\dd t$ is the integral in \cref{lem:psi1}. Finally $v\Upsilon'(v)=2x\frac{\dd\Upsilon}{\dd x}=2x\big(\Sigma(x)-e^{-x}S'(x)\big)$, and
+\[
+  \psi_1(v)=-\Sigma(x)-2x\big(\Sigma(x)-e^{-x}S'(x)\big)-2xe^{-x}=-\Big[\Sigma(x)+2x\Big(e^{-x}+\Sigma(x)-\sqrt{\frac\pi x}\,\mathrm{erf}\sqrt x\Big)\Big].
+\]
+For the asymptotics, write $f(t)=e^{-t}S'(t)=\sqrt{\pi/t}\,\mathrm{erf}\sqrt t$, so that $\Sigma(x)=\int_0^xe^{-(x-t)}f(t)\dd t$. Integrating by parts twice, $\Sigma(x)=f(x)-f'(x)+O(x^{-5/2})=\sqrt{\pi/x}\,\big(1+1/(2x)+O(x^{-2})\big)$ as $x\to\infty$, while $\sqrt{\pi/x}\,\mathrm{erf}\sqrt x=\sqrt{\pi/x}+O(e^{-x})$. Hence the bracket equals $\sqrt{\pi/x}\,(1+O(x^{-1}))+2x\sqrt{\pi/x}\,\big(1/(2x)+O(x^{-2})\big)=2\sqrt{\pi/x}\,(1+O(x^{-1}))$, that is, $\psi_1(v)=-(2\sqrt{2\pi}/v)(1+O(v^{-2}))$. \qed

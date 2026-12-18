@@ -1,0 +1,132 @@
+\section{Dimension four}
+\label{sec:four}
+
+In this section we prove \cref{thm:four}. Throughout, $n=4$,
+\[
+  \begin{gathered}
+    d=\frac{(1,1,1,1)}2,\qquad e_{12}=\frac{e_1+e_2}{\sqrt2},\\
+    \mathcal D(q)=N_q(d)-2^{1/2-1/q},\qquad T_4(q)=\min\big\{2^{1/2-1/q},N_q(d)\big\}.
+  \end{gathered}
+\]
+As in \cref{sec:three}, $\mathcal D(q)$ is the difference of the normalized volumes of the projections onto $d^\perp$ and $e_{12}^\perp$, and $T_4$ is nondecreasing in $q$.
+
+\begin{proposition}
+  \label{prop:four-min}
+  For every $q\in[1.338,1.9]$ and every unit vector $a\in\R^4$, $N_q(a)\ge T_4(q)$.
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:four-cross}
+  The function $\mathcal D$ is positive on $[1,1.463491]$, negative on $[1.463492,2)$, and strictly decreasing on $[1.463491,1.463492]$. Moreover, $\mathcal D(1.463491398)>0>\mathcal D(1.463491399)$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:four}]
+  As in the proof of \cref{thm:three}, with \cref{prop:four-min,prop:four-cross} in place of \cref{prop:three-min,prop:three-cross}: by \cref{thm:threshold}(i), the projection onto $e_{12}^\perp$ has minimal volume for $1\le q\le4/3+1/200$, and $4/3+1/200>1.338$; by \cref{thm:near2}(ii), the projection onto $d^\perp$ has minimal volume for $1.9\le q<2$. The zero $q_*$ of $\mathcal D$ satisfies $1.463491398<q_*<1.463491399$, and $q_0(4)=q_*$.
+\end{proof}
+
+The proof of \cref{prop:four-min} follows that of \cref{prop:three-min}: we treat a neighborhood of $e_{12}$ and a neighborhood of $d$ by local arguments, and cover the rest of the fundamental domain
+\[
+  F=\big\{a\in S^3:a_1\ge a_2\ge a_3\ge a_4\ge0\big\},
+\]
+the spherical tetrahedron with vertices $e_1$, $e_{12}$, $d_3=(1,1,1,0)/\sqrt3$ and $d$, by small spherical tetrahedra. Since $F$ is three-dimensional, covering it by the caps of \cref{sec:three-caps}, each with its own gradient, would be costly; instead, we bound $N_q$ on a tetrahedron by the gradients at its vertices (\cref{lem:vertex}), which are shared by neighboring tetrahedra.
+
+\subsection{The zone near \texorpdfstring{$e_{12}$}{e12}}
+\label{sec:four-ext}
+
+Let $Q=[q_-,q_+]\subset(1,2)$, $N^+\ge N_{q_+}(d)$, $\kappa=\min\{1,N^+/2^{1/2-1/q_-}\}$ and $a_*\ge0.62$, as in \cref{sec:three-ext}. We certify
+\begin{equation}
+  \E\abs{S_q(a)}\ge\kappa\,c_2(q)\qquad\text{for all }q\in Q\text{ and }a\in F\text{ with }a_2\ge a_*,
+  \label{eq:ext4}
+\end{equation}
+which implies $N_q(a)\ge T_4(q)$ on the same set, as in \cref{sec:three-ext}. Write
+\[
+  a=(r\cos\vartheta,r\sin\vartheta,\rho\cos\chi,\rho\sin\chi),\qquad r=\sqrt{1-\rho^2},\qquad\vartheta\in\big[\arcsin a_*,\tfrac\pi4\big],\quad\chi\in\big[0,\tfrac\pi4\big],
+\]
+so that $a_3X_3+a_4X_4=\rho X_\chi$ with $X_\chi=\cos\chi\,X_3+\sin\chi\,X_4$, and, with the notation of \cref{sec:three-ext},
+\[
+  \E\abs S=c_2\,r\nu+r\,\E k_V(\tau R_\chi),\qquad\tau=\frac\rho r,\quad R_\chi=\abs{X_\chi}.
+\]
+Everything in \cref{sec:three-ext} applies with $R$ replaced by $R_\chi$, uniformly over boxes of $\chi$, once we have lower bounds for the density of $R_\chi$ and for $\E[R_\chi^2;\,R_\chi\le x]$. Because of the independent signs of $X_3$ and $X_4$, $R_\chi$ has, with probability $\frac12$ each, the law of $\cos\chi R_3+\sin\chi R_4$ and that of $\abs{\cos\chi R_3-\sin\chi R_4}$, where $R_j=\abs{X_j}$. This is the structure of $\abs V$ in \cref{sec:ext}, with $\chi$ in place of $\vartheta$, and we bound the density of $R_\chi$ on the cells of a grid by the same lower Riemann sums, integrating over the values of $R_4$ (with $\vartheta=\frac\pi2-\chi$, $R_1=R_4$ and $R_2=R_3$, the two laws are those of $D_+$ and $\abs{D_-}$ in \cref{sec:ext}, and the densities of $D_\pm$ at $y$ are $\frac1{\cos\chi}\int_0^\infty f_R(x)f_R(\pm\frac{y-x\sin\chi}{\cos\chi})\dd x$, the density of $\abs{D_-}$ at $y>0$ being at least that of $D_-$; also $\cos\chi\ge\frac1{\sqrt2}$). If $g_i$ is a lower bound for the density of $R_\chi$ on $[t_i,t_{i+1}]$ for all $\chi$ in a box, then
+\[
+  \E k_V(\tau R_\chi)\ge\sum_{i<m}k_{\mathrm{lo}}(\tau't_i)\,(t_{i+1}-t_i)\,g_i\qquad(0\le\tau'\le\tau)
+\]
+for a finite grid $0=t_0<\dots<t_m$, since $k_V\ge0$ is nondecreasing and $k_{\mathrm{lo}}\le k_V$. For the second bound, $\E X_\chi^2=m_2$ and, by Minkowski's inequality, $\norm{X_\chi}_{12}\le(\cos\chi+\sin\chi)\norm{X_3}_{12}\le\sqrt2\norm{X_3}_{12}$, so that $\E[R_\chi^2;\,R_\chi\le x]\ge m_2-2^6\,\E R^{12}/x^{10}$.
+
+\emph{Computation.} We cover $[1.338,1.9]$ by the \numFourExtQ{} intervals $Q=[\frac k{512},\frac{k+1}{512}]$, $685\le k\le972$, with $N^+$ an upper bound for $N_{q_+}(d)$ computed as in \cref{sec:four-cross}, and for each $Q$ we take the smallest $a_*$ in the list $0.62,0.64,0.66,0.67,0.68,\dots$ for which \eqref{eq:ext4} is certified with $64$ or $128$ intervals of $\chi$. The ranges of $\vartheta$ and $\rho$ are treated as in \cref{sec:three-ext}, and the grid $t_i$ has step $0.002$ on $[0,4]$; \numFourExtBoxes{} boxes of $(\vartheta,\chi,\rho)$ are examined in total. The value $a_*=0.62$ suffices up to $q=\numFourAstarLow$, and the largest value needed is $a_*=\numFourAstarMax$.
+
+\subsection{The neighborhood of the diagonal}
+\label{sec:four-ball}
+
+With $\psi$ and $M$ as in \cref{sec:three-ball}, let
+\begin{gather*}
+  I_0=\int_0^\infty\big(1-\psi^4\big)\frac{\dd w}{w^2},\qquad I_1=\int_0^\infty\big(\psi''\psi^3-\psi'^2\psi^2\big)\dd w,\\
+  I_3=\int_0^\infty w\big(\psi'''\psi^3-3\psi''\psi'\psi^2+2\psi'^3\psi\big)\dd w,\qquad
+  \lambda=-\frac4\pi I_1-\frac1\pi I_0,\qquad K_3=-\frac8\pi I_3.
+\end{gather*}
+
+\begin{lemma}
+  \label{lem:dball4}
+  Let $0<s_0<\pi/6$, so that the unit vectors $a\in\R^4$ with $\angle(a,d)\le s_0$ have positive coordinates, and let $C_4$ be such that $\abs{\mathrm D^4M(a)[v,v,v,v]}\le C_4$ for all such $a$ and all unit vectors $v\in\R^4$. Then for every unit vector $a$ with $s=\angle(a,d)\le s_0$,
+  \[
+    M(a)-M(d)\ge s^2\,G(s_0),\qquad G(s_0)=\frac\lambda2-\frac{\abs{K_3}\,s_0}{6\sqrt3}-\frac{(C_4-\E\abs Z/2)_+\,s_0^2}{24}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  As in the proof of \cref{lem:dball}, now with the substitution $t=2w$, which gives $M(d)=\frac1\pi I_0$, $\mathrm D^2M(d)[u,u]=-\frac4\pi I_1$ and $\mathrm D^3M(d)[u,u,u]=K_3\sum_iu_i^3$ for unit vectors $u\perp d$. Under the constraints $\sum_iu_i=0$, $\sum_iu_i^2=1$, the maximum of $\abs{\sum_iu_i^3}$ is $1/\sqrt3$, attained at the permutations of $\pm(3,-1,-1,-1)/\sqrt{12}$: at a critical point the coordinates take at most two values, and if $k$ of them are equal the sum of cubes is $\pm(4-2k)/\sqrt{4k(4-k)}$. Finally, $M(a)\ge\E\abs Z\max_k\abs{a_k}\ge\E\abs Z/2$.
+\end{proof}
+
+As in \cref{sec:three-ball}, $\sum_\beta\frac{4!}{\beta!}\abs{v^\beta}=(\sum_k\abs{v_k})^4\le16$ for unit $v\in\R^4$, the sum over the $35$ multi-indices $\beta\in\N^4$ with $\abs\beta=4$. If $\angle(a,d)\le s_0$, then $a=\cos s\,d+\sin s\,u$ with $s\le s_0$ and $u\perp d$ a unit vector, whose three smallest coordinates are at least $-\frac{\sqrt3}2$, $-\frac12$ and $-\frac1{\sqrt{12}}$; since the largest coordinate of $a$ is at least $\frac12$, the coordinates of $a$ in increasing order are at least
+\[
+  \bar a_1=\frac{\cos s_0}2-\frac{\sqrt3}2\sin s_0,\qquad\bar a_2=\frac{\cos s_0-\sin s_0}2,\qquad\bar a_3=\frac{\cos s_0}2-\frac{\sin s_0}{\sqrt{12}},\qquad\bar a_4=\frac12,
+\]
+and with nonincreasing majorants $\bar P_j\ge\abs{\psi^{(j)}}$,
+\[
+  \abs{\mathrm D^4M(a)[v,v,v,v]}\le\frac{32}\pi\max_\beta\int_0^\infty t^2\prod_{k=1}^4\bar P_{\beta_k}(\bar a_kt)\dd t,
+\]
+and any upper bound for the right-hand side can serve as $C_4$.
+
+\emph{Computation.} We cover $\alpha\in[\frac{269}{512},\frac{364}{512}]$, that is $q\in[\frac{512}{364},\frac{512}{269}]\supset[1.4066,1.9033]$, by \numFourBallQ{} intervals of length $\frac1{512}$, and proceed as in \cref{sec:three-ball}, with $s_0\in\{0.22,0.21,\dots,0.04\}$. Here $p$ reaches $3.46$, and \cref{lem:contour} is used with $\omega=\frac\pi8$ for $\alpha\le\frac{332}{512}$ ($p\le2.85$) and with $\omega=\frac\pi{10}$ beyond, so that $p\omega\le1.12<\frac\pi2$. The integrands of $I_1$ and $I_3$, and the part $\psi^4/w^2$ of that of $I_0$, decay like $w^{-(4p-2)}$, which gives the tails beyond $40$; on $[0,\frac18]$, the integrand of $I_0$ is $(1-\psi^4)/w^2=\sum_{k=1}^4(-1)^{k-1}\binom4kw^{2k-2}\big((1-\psi)/w^2\big)^k$, a nondecreasing function of $1-\psi\in[0,1]$. For the radii used, the Riemann sums for $C_4$ have fewer than $\numFourCfourTerms$ terms. The radii obtained are $s_0\in[\numFourSzeroMin,\numFourSzeroMax]$; near $q_0(4)$, $s_0=\numFourSzeroCross$. On the whole range, $\lambda>0$: unlike in dimension three, $d$ is a strict local minimum of $N_q$ on the sphere for every $q\in[\frac{512}{364},\frac{512}{269}]$.
+
+\subsection{Tetrahedra}
+\label{sec:four-tet}
+
+\Cref{lem:cap} and its proof hold in every dimension. Averaging its first claim over several centers gives a bound on a polyhedral cone.
+
+\begin{lemma}
+  \label{lem:vertex}
+  Let $1<q<2$, let $v_1,\dots,v_m\in\R^n$ with $\abs{v_i}\le1$, let $y^{(1)},\dots,y^{(l)}$ be the vectors $y$ of \cref{lem:cap} for some centers $c_1,\dots,c_l\in S^{n-1}$, let $\mu$ be a probability vector, $\bar y=\sum_j\mu_jy^{(j)}$ and $\sigma=\min_i\langle\bar y,v_i\rangle$. If $\sigma\ge0$, then $N_q(a)\ge\sigma$ for every unit vector $a$ of the form $a=\sum_i\gamma_iv_i$ with $\gamma_i\ge0$.
+\end{lemma}
+
+\begin{proof}
+  By \cref{lem:cap}, $N_q(a)\ge\langle y^{(j)},a\rangle$ for every $j$, hence $N_q(a)\ge\langle\bar y,a\rangle=\sum_i\gamma_i\langle\bar y,v_i\rangle\ge\sigma\sum_i\gamma_i$, and $\sum_i\gamma_i\ge\sum_i\gamma_i\abs{v_i}\ge\abs a=1$.
+\end{proof}
+
+We use \cref{lem:vertex} with the four vertices of a spherical tetrahedron as the points $v_i$ and as the centers $c_j$. If $\mu$ is uniform, then $\bar y$ agrees with the gradient $y$ at the normalized sum $c$ of the vertices up to second order in the size of the tetrahedron, and heuristically the bound is then about as good as the bound of \cref{lem:cap} on the smallest cap around $c$ that contains the tetrahedron; in practice it is often better, because only the vertices enter. The best $\mu$ is an optimal mixed strategy of the $4\times4$ matrix game with payoffs $\langle y^{(j)},v_i\rangle$.
+
+\begin{proof}[Proof of \cref{prop:four-min}]
+  Let $Q=[q_-,q_+]$ be one of the intervals of \cref{sec:four-ext}, with its $a_*$, and let $s_0$ be the smallest radius obtained in \cref{sec:four-ball} on the $\alpha$-intervals that meet $[1/q_+,1/q_-]$ (if they cover it; otherwise $s_0=0$). For an exponent $q'$ let $T^+(q')$ be the smaller of the upper ends of the enclosures of $2^{1/2-1/q'}$ and $N_{q'}(d)$. We cover $F$ by spherical tetrahedra, the intersections of $S^3$ with the cones spanned by four vectors, each with a subinterval $[q',q'']$ of $Q$, starting from $F$ with $Q$. A tetrahedron is discarded if its vertices satisfy $a_2\ge a_*$, or if they are within angle $s_0$ of $d$ (with a margin of $10^{-12}$; both sets are caps, so the tetrahedron lies in the same set). Otherwise we compute, with the program \texttt{n4p} (the four-dimensional version of \texttt{n3p}) at the exponent $q'$, enclosures of the vectors $y$ of \cref{lem:cap} at its vertices, once for each vertex and exponent, and evaluate the bound $\sigma$ of \cref{lem:vertex} in exact rational arithmetic, with the lower ends of the enclosures (the vertices have nonnegative coordinates) and with $\mu$ uniform or, if this is not enough, with an optimal $\mu$ computed in floating point. Since the vertices are computed in floating point, we apply the lemma to the vertices divided by $1+2^{-40}$, which bounds their norms, and use $\sigma_-=\sigma-10^{-12}\abs{\bar y}_1$, a bound that holds within angle $10^{-12}$ of the tetrahedron; as in the proof of \cref{prop:three-min}, these margins absorb the rounding errors. Then:
+  \begin{itemize}
+    \item if $\sigma_-\ge T^+(q'')$, the tetrahedron is accepted on $[q',q'']$;
+    \item otherwise, if $[q',q'']$ is longer than $\abs Q/32$, the smallest of the values $N_{q'}(v_j)=\langle y^{(j)},v_j\rangle$ at the vertices exceeds $T^+(q')$, and either it is below $T^+(q'')$ (so that no subdivision of the tetrahedron can succeed on $[q',q'']$) or the margin it leaves is small compared with the looseness of the bound and with $T^+(q'')-T^+(q')$, then the tetrahedron is considered again on each half of $[q',q'']$;
+    \item otherwise it is split in two at the normalized midpoint of its longest edge (the cones over the two halves cover the cone over the tetrahedron), up to $36$ times. The midpoint is computed in floating point, with relative error at most $6u<7\cdot10^{-16}$ in each coordinate, where $u=2^{-53}$ (\cref{sec:double}) (the rounding of the sum, those of the norm, and that of the division). A unit vector $x=\sum_v\lambda_vv$ of the cone over the tetrahedron, with $\lambda_v\ge0$, has $\sum_v\lambda_v\le\sum_ix_i\le2$, because the vertices have nonnegative coordinates and norm one; if $\lambda_A\ge\lambda_B$ on the edge $AB$ that is split, then $x=(\lambda_A-\lambda_B)A+\lambda_B(A+B)+\dots$, and replacing the midpoint by the computed one moves $x$ by at most $2\cdot7\cdot10^{-16}$ into the cone over one half. So the two cones cover the cone over the tetrahedron up to points within angle $1.5\cdot10^{-15}$ of one of them; after at most $36$ splits, every point of $F$ lies within angle $5.4\cdot10^{-14}$ of a tetrahedron that is discarded or accepted, and the margins of $10^{-12}$ above absorb this.
+  \end{itemize}
+  The second case occurs mostly near $q=1.9$, where the loss $N_{q''}(d)-N_{q'}(d)$ caused by the length of the interval is comparable to the margin $N_{q'}(a)-N_{q'}(d)$ just outside the neighborhood of $d$. The choices between the cases only affect the efficiency.
+
+  For $q\in Q$ and $a\in F$: if $a_2\ge a_*$, then $N_q(a)\ge T_4(q)$ by \cref{sec:four-ext}; if $\angle(a,d)\le s_0$, then $N_q(a)\ge N_q(d)\ge T_4(q)$ by \cref{lem:dball4}; otherwise $a$ lies in a tetrahedron accepted on an interval $[q',q'']\ni\nobreak q$, and $N_q(a)\ge N_{q'}(a)\ge T^+(q'')\ge T_4(q'')\ge T_4(q)$ by \cref{lem:bn,lem:vertex}. In total \numFourTets{} tetrahedra are accepted, at most \numFourTetsMax{} for one interval $Q$, with \numFourGrads{} gradient evaluations; the intervals of exponents are halved \numFourQsplit{} times, and the smallest margin of an accepted tetrahedron is \numFourTetWorst{}.
+\end{proof}
+
+\subsection{The crossing}
+\label{sec:four-cross}
+
+\begin{proof}[Proof of \cref{prop:four-cross}]
+  For $1\le q\le1.09$, $N_q(d)\ge N_1(d)=\E\abs{\varepsilon_1+\dots+\varepsilon_4}/2=\frac34$, while $2^{1/2-1/q}\le2^{1/2-1/1.09}<0.7488$. For $1.6\le q<2$, $\mathcal D(q)<0$ by \cref{thm:threshold}(ii). As in the proof of \cref{prop:three-cross}, we cover $[1.09,1.463491]$ by \numFourChainPos{} intervals on which $\mathcal D>0$ and $[1.463492,1.6]$ by \numFourChainNeg{} on which $\mathcal D<0$, enclosing $N_q(d)$ with \texttt{n4p}; the same enclosures give $\mathcal D(1.463491398)\in[{\numFourHposLo},{\numFourHposHi}]$ and $\mathcal D(1.463491399)\in[{\numFourHnegLo},{\numFourHnegHi}]$.
+
+  On $J=[1/1.463492,1/1.463491]$ we have $N_q(d)=\Gamma(\alpha)\sqrt{m_2}\,M(d)$ with $M(d)=\frac1\pi I_0$, so
+  \[
+    \frac{\dd\mathcal D}{\dd\alpha}=\big(\Gamma(\alpha)\sqrt{m_2}\big)'M(d)+\Gamma(\alpha)\sqrt{m_2}\,\frac1\pi I_0'+2^{1/2-\alpha}\log2,\qquad I_0'=-4\int_0^\infty\psi^3\,\partial_\alpha\psi\,\frac{\dd w}{w^2},
+  \]
+  and we enclose $I_0'$ as in the proof of \cref{prop:three-cross}, with $\omega=\frac\pi{10}$ and $(1-w^2/2)^3\le\psi^3\le1$ on $[0,\frac18]$. The result is $I_0'\in[\numFourIpLo,\numFourIpHi]$ and $\mathrm d\mathcal D/\mathrm d\alpha\in[\numFourHpLo,\numFourHpHi]$ on $J$.
+\end{proof}
+
+In dimension four the crossing happens earlier than in dimension three, $q_0(4)<q_0(3)$; at $q_0(4)$ the function $\mathcal D$ has slope about $-\numFourSlope$, against $-0.049$ for $n=3$. The number of tetrahedra needed for an interval of exponents peaks near $q=1.338$ and near $q_0(4)$, where the margins are smallest, and grows toward $q=1.9$, where all the volumes approach each other.

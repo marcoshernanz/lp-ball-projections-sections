@@ -1,0 +1,166 @@
+\section{Large dimensions}
+\label{sec:large}
+
+In this section we prove \cref{thm:large}. Throughout, $\frac43\le q\le1.9$, $F=F_q$ is Haagerup's function \eqref{eq:F}, and
+\[
+  \begin{gathered}
+    N_0=\numLargeN,\qquad s_1=\numLargeSone,\qquad s_{\min}=0.64^{-2},\\
+    d_n=\frac{(1,\dots,1)}{\sqrt n},\qquad T_L(q)=\min\big\{2^{1/2-1/q},N_q(d_{N_0})\big\}.
+  \end{gathered}
+\]
+For $n\ge3$ let $\ell_n(s)=F(n)+F'(n)(s-n)$ be the tangent line of $F$ at $n$, and let $L(s)=F(N_0)+(F(N_0)-F(N_0-1))(s-N_0)$ be the secant through $N_0-1$ and $N_0$. As in \cref{sec:uniform}, for $x$ in the simplex $\Delta_n$ we write $\Phi(x)=\E\abs{\sum_j\sqrt{x_j}X_j}$, now for $X=X^{(q)}$ itself rather than its normalization, $P_x(u)=\prod_j\varphi(\sqrt{x_j}\,u)$ and $x_d=(\frac1n,\dots,\frac1n)$; so $\Phi(x)=\E\abs{S_q(a)}$ for $x=(a_1^2,\dots,a_n^2)$, and \cref{lem:refined} holds verbatim, with
+\[
+  \E\abs{S_q(d_n)}=\Phi(x_d)=F(n)+\delta_n,\qquad\delta_n=\frac4{\pi\sqrt n}\int_{\{\varphi<0\}}\abs{\varphi(u)}^n\frac{\dd u}{u^2}
+\]
+for odd $n$, while $\delta_n=0$ for even $n$. The proof rests on four propositions, proved with the computer as described in \cref{sec:large-comp}.
+
+\begin{proposition}
+  \label{prop:large-F}
+  For every $q\in[\frac43,1.9]$ there are $c(q)\ge\numLargeCmin$ and $m(q)\ge\numLargeSecMin$ such that
+  \begin{enumerate}[label=(\alph*)]
+    \item $F$ is twice continuously differentiable on $[s_1,\infty)$, and $s^3F''(s)\ge c(q)$ for $s\ge s_1$;
+    \item $F(s)-L(s)\ge m(q)$ for $s_{\min}\le s\le s_1$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:large-far}
+  For every $q\in[\frac43,1.9]$, every $n\ge2$ and every unit vector $a\in\R^n$ with $\max_j\abs{a_j}>0.64$, $N_q(a)\ge T_L(q)$.
+\end{proposition}
+
+For odd $n$ we need, besides $\delta_n$, a bound for the second derivative of the function
+\[
+  \tilde R_n(x)=\frac4\pi\int_{U_n}\big(-P_x(u)\big)\frac{\dd u}{u^2},\qquad U_n=\big\{u>0:\varphi(u/\sqrt n)<0\big\},
+\]
+near $x_d$. For $0<\varepsilon<1$ let $\Delta_n^\varepsilon=\{x\in\Delta_n:\abs{nx_j-1}\le\varepsilon\text{ for all }j\}$, and let $H_n(\varepsilon)$ be the supremum of $-\mathrm D^2\tilde R_n(z)[w,w]/\abs w^2$ over $z\in\Delta_n^\varepsilon$ and $w\ne0$ with $\sum_jw_j=0$ (only this side of the second derivative enters the proofs; the bounds below are bounds for $\abs{\mathrm D^2\tilde R_n}$).
+
+\begin{proposition}
+  \label{prop:large-odd}
+  Let $q\in[\frac43,1.9]$, $c=c(q)$, $m=m(q)$ and $\varepsilon=\numLargeEps$. For every odd $n\ge N_0+1$,
+  \[
+    \delta_n<\frac c{2(N_0+1)^2},\qquad\delta_n<\frac c{2n^2},\qquad\delta_n<\frac m{s_1},\qquad n\Big(\frac{2\delta_n}c\Big)^{1/2}\le\varepsilon,\qquad H_n(\varepsilon)<c.
+  \]
+\end{proposition}
+
+\begin{proposition}
+  \label{prop:large-cross}
+  For every $n\ge N_0$, the function $k_n(q)=\E\abs{S_q(d_n)}-c_2(q)$ is strictly decreasing on $[4/3+1/(50n),\,4/3+32/(15n-216)]$.
+\end{proposition}
+
+\subsection{Proof of \texorpdfstring{\cref*{thm:large}}{the theorem for large n}}
+
+\begin{lemma}
+  \label{lem:large-tangent}
+  Let $q\in[\frac43,1.9]$ and $n\ge N_0$, and let $c$ and $m$ be as in \cref{prop:large-F}.
+  \begin{enumerate}[label=(\roman*)]
+    \item $F$ is strictly decreasing on $[s_1,\infty)$, and $\abs{F'(n)}\ge c/(2n^2)$.
+    \item $F(s)-\ell_n(s)\ge\frac c2\cdot\frac{(s-n)^2}{n^2s}$ for $s\ge s_1$.
+    \item $F(s)-\ell_n(s)\ge m$ for $s_{\min}\le s\le s_1$; in particular $F\ge\ell_n$ on $[s_{\min},\infty)$.
+    \item $\E\abs{S_q(d_n)}\le\E\abs{S_q(d_{N_0})}$, that is, $N_q(d_n)\le N_q(d_{N_0})$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Parts (i) and (ii) follow from \cref{prop:large-F}(a) as in the proof of \cref{lem:tangent}, since $F$ is bounded. For (iii), $F$ is convex on $[N_0-1,N_0]\subset[s_1,\infty)$, so the slope of $L$ is at most $F'(N_0)$ and $L\ge\ell_{N_0}$ on $(-\infty,N_0]$; and $\partial_n\ell_n(s)=F''(n)(s-n)\le0$ for $s\le n$, so $\ell_{N_0}\ge\ell_n$ on $(-\infty,N_0]$. With \cref{prop:large-F}(b), $F-\ell_n\ge F-L\ge m$ on $[s_{\min},s_1]$. For (iv), $N_0$ is even, so $\E\abs{S_q(d_{N_0})}=F(N_0)$. If $n$ is even, $\E\abs{S_q(d_n)}=F(n)\le F(N_0)$ by (i). If $n$ is odd, then $n\ge N_0+1$ and, by (i), $F(N_0)-F(n)\ge F(N_0)-F(N_0+1)\ge\abs{F'(N_0+1)}\ge c/(2(N_0+1)^2)>\delta_n$ by \cref{prop:large-odd}, as $\abs{F'}$ is decreasing on $[s_1,\infty)$.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:large-min}
+  For every $n\ge N_0$, every $q\in[\frac43,1.9]$ and every unit vector $a\in\R^n$,
+  \[
+    N_q(a)\ge\min\big\{2^{1/2-1/q},N_q(d_n)\big\}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  If $\max_j\abs{a_j}>0.64$, this follows from \cref{prop:large-far} and \cref{lem:large-tangent}(iv). Let now $\abs{a_j}\le0.64$ for all $j$, let $x=(a_1^2,\dots,a_n^2)\ne x_d$, $w=x-x_d$, $k$ the number of nonzero coordinates of $x$ and $s_j=1/x_j\ge s_{\min}$ for $x_j>0$. Since $\sum_{x_j>0}x_js_j=k$, \cref{lem:refined} and \cref{lem:large-tangent}(iii) give, as in \eqref{eq:key},
+  \begin{equation}
+    \Phi(x)\ge F(n)+\abs{F'(n)}(n-k)+\mathcal G(x)+\frac4\pi\int_0^\infty P_x(u)_-\frac{\dd u}{u^2},
+    \label{eq:large-key}
+  \end{equation}
+  where $\mathcal G(x)=\sum_{x_j>0}x_j(F-\ell_n)(s_j)\ge0$.
+  If $n$ is even, $\Phi(x)\ge F(n)=\Phi(x_d)$, and we are done. Let $n$ be odd, so that $\Phi(x_d)=F(n)+\delta_n$; we show $\Phi(x)>\Phi(x_d)$. If $k<n$, then $\Phi(x)-\Phi(x_d)\ge c/(2n^2)-\delta_n>0$ by \cref{lem:large-tangent}(i) and \cref{prop:large-odd}. If $k=n$ and $s_j<s_1$ for some $j$, then $\mathcal G(x)\ge x_jm>m/s_1>\delta_n$ by \cref{lem:large-tangent}(iii). Let now $s_j\ge s_1$ for all $j$. By \cref{lem:large-tangent}(ii) and the identity $x_j(s_j-n)^2/(n^2s_j)=(x_j-\frac1n)^2$, $\mathcal G(x)\ge\frac c2\abs w^2$, so $\Phi(x)>\Phi(x_d)$ if $\abs w>\rho_n=(2\delta_n/c)^{1/2}$. Finally, let $0<\abs w\le \rho_n$. For $z=x_d+\vartheta w$, $0\le\vartheta\le1$, we have $\abs{nz_j-1}\le n\abs w\le n\rho_n\le\varepsilon$ by \cref{prop:large-odd}, so the segment $[x_d,x]$ lies in $\Delta_n^\varepsilon$. Since $t_-\ge-t$, the integral in \eqref{eq:large-key} is at least $\tilde R_n(x)$. The function $\tilde R_n$ is smooth on $\Delta_n^\varepsilon$ (the derivatives in $x$ of the integrand are bounded by an integrable function of $u$, see \cref{sec:large-comp}), $\tilde R_n(x_d)=\delta_n$, and $\mathrm D\tilde R_n(x_d)[w]=0$, because $\tilde R_n$ is invariant under permutations of the coordinates and $\sum_jw_j=0$. By Taylor's theorem, $\tilde R_n(x)\ge\delta_n-\frac12H_n(\varepsilon)\abs w^2$, and
+  \[
+    \Phi(x)-\Phi(x_d)\ge\frac c2\abs w^2-\frac12H_n(\varepsilon)\abs w^2>0
+  \]
+  by \cref{prop:large-odd}. In all cases $N_q(a)=\Gamma(\frac1q)\Phi(x)\ge\Gamma(\frac1q)\Phi(x_d)=N_q(d_n)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:large}]
+  Let $n\ge N_0$ and $\mathcal D_n(q)=N_q(d_n)-2^{1/2-1/q}=\Gamma(\frac1q)k_n(q)$, where $k_n$ is as in \cref{prop:large-cross}; let $Q_n=[q_n^-,q_n^+]$ with $q_n^-=4/3+1/(50n)$ and $q_n^+=4/3+32/(15n-216)$, so that $q_n^+\le4/3+16/87<1.6$. In the proof of \cref{thm:threshold}(i) we showed $\E\abs{S_q(a)}>c_2(q)$ for every unit vector $a$ with $\max_j\abs{a_j}<0.64$ and $\frac43\le q\le q_n^-$; in particular $k_n(q_n^-)>0$. By \cref{thm:threshold}(ii), $\mathcal D_n<0$ on $(q_n^+,2)$, so $k_n(q_n^+)\le0$ by continuity. By \cref{prop:large-cross}, $k_n$ has exactly one zero $q_*$ in $Q_n$, and $k_n>0$ on $[q_n^-,q_*)$, $k_n<0$ on $(q_*,q_n^+]$. Hence $\mathcal D_n>0$ on $[\frac43,q_*)$ and $\mathcal D_n<0$ on $(q_*,2)$.
+
+  Now we identify the minimal projections. For $1\le q\le q_n^-$ the projection onto $(e_1+e_2)^\perp$ has minimal volume, by \cref{thm:threshold}(i) (for $q\le\frac43$ by \cref{thm:main}(A)). For $q_n^-\le q\le1.9$, \cref{prop:large-min} and \eqref{eq:bn} show that the minimal normalized volume is $\min\{2^{1/2-1/q},N_q(d_n)\}$, the smaller of the normalized volumes of the projections onto $(e_1+e_2)^\perp$ and $d_n^\perp$; by the sign of $\mathcal D_n$, it is the first for $q\le q_*$ and the second for $q\ge q_*$. For $1.9\le q<2$ the projection onto $d_n^\perp$ is minimal by \cref{thm:near2}(ii), and for $q=2$ all projections have the same volume. So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and the two volumes differ for $q\in[\frac43,2)\setminus\{q_*\}$; since $q_*>q_n^-\ge\frac43$, \cref{lem:unique}(i) shows that $q_*$ is the only threshold and that $q_*=q_0(n)$.
+\end{proof}
+
+\subsection{The zone \texorpdfstring{$\max_j\abs{a_j}>0.64$}{max |a\_j| > 0.64}}
+\label{sec:large-far}
+
+\Cref{prop:large-far} is proved like \cref{prop:ext,prop:rII}, with the target $T_L$ in place of $\Gamma(\frac1q)\cs(q)$. Let $Q=[q_-,q_+]$ be an interval of exponents, let $N^+$ be an upper bound for $N_{q_+}(d_{N_0})$, computed with the Fourier formula as in the proof of \cref{thm:threshold}(ii), and let $\kappa=\min\{1,N^+/2^{1/2-1/q_-}\}$ and $\tau\ge\min\{2^{1/2-1/q_+},N^+\}/\Gamma(1/q_-)$. Each of the two inequalities
+\[
+  \E\abs{S_q(a)}\ge\kappa\,c_2(q)\ \text{ for all }q\in Q,\qquad\E\abs{S_{q_-}(a)}\ge\tau,
+\]
+implies $N_q(a)\ge T_L(q)$ for all $q\in Q$: the first as in \cref{sec:three-ext}, the second by \cref{lem:bn}, as in the proof of \cref{cor:transfer}, since $T_L$ is nondecreasing. We may assume $a_1\ge a_2\ge\dots\ge a_n\ge0$, and we split the vectors with $a_1>0.64$ by a threshold $a_*\in\{0.64,0.66,0.67,0.68\}$.
+\begin{itemize}
+  \item $a_2\ge a_*$. We certify the first inequality with the certificates \eqref{eq:cert} of \cref{sec:ext}, with $\kappa$ as above. The induction hypothesis is used there only through $\E R_W\ge\rho\,\cs$, which now holds by \cref{thm:khinchin} applied to $(a_j)_{j\ge3}$; the computation is otherwise unchanged, and is done uniformly over $q\in Q$.
+  \item $a_2<a_*$. We certify the second inequality with \cref{lem:H}, as in \cref{sec:rII}: if $a_1\ge A_0=\tau/m_1(q_-)$, then $\E\abs S\ge a_1m_1\ge\tau$, and otherwise it suffices that $\mathcal H_{q_-}(a,b)\ge\tau$ for $0.64<a\le A_0$ and $0<b\le\min\{a_*,\sqrt{1-a^2}\}$ (\cref{lem:H} does not need $a_1>2^{-1/2}$).
+\end{itemize}
+
+\subsection{The computations}
+\label{sec:large-comp}
+
+\emph{\Cref{prop:large-F}(a).} We use the notation of \cref{sec:uniform}: $\psi(v)=\varphi(v/\sqrt{m_2})$, $E(v)=e^{-v^2/2}$ and $F=\sqrt{m_2}F_\psi$ with $F_\psi$ as in \eqref{eq:Fz}. The proof of \cref{lem:Fder} applies for $s\ge4$ and every $q\in(1,2)$, with $\abs{\psi'}\le\E\abs Z\le1$, $\abs{\psi''}\le\E Z^2=1$ and $\abs{\psi(v)}\le D\sqrt{m_2}/v$ (\cref{lem:decay}, with the constant $D$ defined there) in place of \cref{lem:farj}; it gives $(\pi\sqrt s/2)F_\psi''(s)=\mathcal Q(s)=\int_0^\infty\abs\psi^s\big(\frac As-B^2\big)\frac{\dd v}{v^2}$, where, with $\ell=\log\abs\psi$, $A=v(\ell'-v\ell'')/4$ and $B=\ell-v\ell'/2$ (so that $\mathcal N_1=4\psi^2A$ and $\mathcal N_2=\psi B$). We split the integral at $v_c=\numLargeVc$. On $[0,v_c]$ we write $\psi=E(1+\xi)$, where $\xi(v)=e^{v^2/2}(\psi(v)-E(v))=\sum_{j\ge2}d_jy^j$, $y=v^2$, is entire; its coefficients $d_j=\sum_{k\le j}c_k/(2^{j-k}(j-k)!)$ come from the coefficients $c_k=(-1)^k(m_{2k}/m_2^k-(2k-1)!!)/(2k)!$ of $\psi-E$ (\cref{lem:X}), and for $j>40$ we use $\abs{d_j}\le2\cdot1.0004^j/j!$. This follows from $m_{2k}/(m_2^k(2k)!)\le0.5004^k/k!$, which is clear for $k=1$ and holds for $k\ge2$ and $\alpha\in[\frac12,\frac34]$ because $m_{2k}/m_2^k=\Gamma(\alpha+2k(1-\alpha))\Gamma(\alpha)^{k-1}/\Gamma(2-\alpha)^k$, $\Gamma(\alpha+2k(1-\alpha))\le\Gamma(k+\frac12)$ (as $\frac74\le\alpha+2k(1-\alpha)\le k+\frac12$), $\Gamma(\alpha)\le\sqrt\pi$ and $\Gamma(2-\alpha)\ge0.8856$, from $(2k-1)!!/(2k)!=1/(2^kk!)$, and from $\abs{x-x'}\le\max\{x,x'\}$ for $x,x'\ge0$. With $\zeta=\log(1+\xi)$ as a function of $y$,
+\[
+  A=-y^2\zeta''(y)=v^4a,\qquad B=\zeta-y\zeta'(y)=v^4b,\qquad\zeta=-v^4r,
+\]
+where $a$, $b$ and $r$ are explicit in terms of $\xi$, $\xi'$, $\xi''$ and $\log(1+\xi)/\xi$. If $a\ge a_->0$, $0\le r\le\bar r$ and $\abs b\le\bar b$ on $[0,v_c]$, then $\abs\psi^s=E^se^{-srv^4}\ge E^s(1-s\bar rv^4)$ there, and the Gaussian integrals $\int_0^\infty v^{2k}E^s\dd v=(2k-1)!!\sqrt{\pi/2}\,s^{-k-1/2}$ give
+\[
+  \frac{s^{5/2}}{\sqrt{\pi/2}}\int_0^{v_c}\abs\psi^s\Big(\frac As-B^2\Big)\frac{\dd v}{v^2}\ge a_-\Big(1-\frac{15\bar r}s\Big)-\frac{a_-s^{3/2}}{\sqrt{\pi/2}}\int_{v_c}^\infty v^2E^s\dd v-\frac{15\bar b^2}s.
+\]
+Each term on the right is nondecreasing in $s$ (for the second, substitute $w=\sqrt s\,v$), and so is the bound computed from $\int_{v_c}^\infty v^2E^s\dd v\le(v_c/s+1/(s^2v_c))e^{-sv_c^2/2}$, since $(\sqrt x+1/\sqrt x)e^{-x/2}$ decreases in $x=sv_c^2$; so the bound at $s_1$ holds for all $s\ge s_1$. On $[v_c,\infty)$, $\abs{\psi}^s\abs{A/s-B^2}v^{-2}\le\bar\psi^{s-2}\big((\bar\psi/v+\bar\psi+1)/(4s)+2h(\bar\psi)/v^2+\frac12\big)$, where $\bar\psi$ bounds $\abs\psi$ and $h(x)=x^2\log^2x$ for $x\le e^{-1}$, $h=e^{-2}$ beyond; we bound $\bar\psi$ with the tables of \cref{sec:rI} and \cref{lem:decay}, and since $\bar\psi\le e^{-5/(2s_1)}$ on $[v_c,\infty)$, $s^{5/2}\bar\psi^{s-2}$ is nonincreasing in $s\ge s_1$, so the tail bound at $s_1$ holds for all $s\ge s_1$. Beyond the tables, that is for $v\ge40.2\sqrt{m_2}$, we take $\bar\psi(v)=D\sqrt{m_2}/v$ (\cref{lem:decay}) and bound the factor in parentheses by $1$; that this factor is at most $1$ there and that $D/40.2\le e^{-5/(2s_1)}$ is checked by \texttt{largeN.py}, in ball arithmetic, from the upper bound for $D$ and the lower bound for $m_2$ on the window that \texttt{rS} certifies and prints. Altogether $s^{5/2}\mathcal Q(s)/\sqrt{\pi/2}\ge\kappa_F$ for $s\ge s_1$, where $\kappa_F$ is the difference of the two bounds, and $s^3F''(s)=\sqrt{m_2}\,\frac2\pi s^{5/2}\mathcal Q(s)\ge g\kappa_F=:c$. The quantities $a_-$, $\bar r$, $\bar b$ are computed on $130$ cells of $[0,v_c]$, uniformly over a window of exponents, from enclosures of the $c_k$, $k\le40$; also $r\ge0$ and $1+\xi>0$ are checked on $[0,v_c]$.
+
+\emph{\Cref{prop:large-F}(b).} As in \cref{sec:rI}, with $J_q(s)=\frac\pi2\sqrt sF(s)$, the claim is that
+\[
+  \begin{gathered}
+    \Delta(s)=J_q(s)-\sqrt s\big(\chi_0(s)J_q(N_0)+\chi_1(s)J_q(N_0-1)\big)\ge0,\\
+    \chi_0(s)=\frac{1+s-N_0}{\sqrt{N_0}},\qquad\chi_1(s)=\frac{N_0-s}{\sqrt{N_0-1}},
+  \end{gathered}
+\]
+and $F-L=2\Delta/(\pi\sqrt s)\ge2\Delta/(\pi\sqrt{s_1})$ on $[s_{\min},s_1]$. On a window of exponents we compute $\Delta$ at the two ends on a grid of $s$ (steps $0.2$ up to $6$, $0.5$ up to $12$, $0.25$ up to $s_1$), interpolate in $\alpha$ with \eqref{eq:interp} and the bound for $\partial_\alpha^2J_q$ of \cref{sec:rI} (applied also to $J_q(N_0)$ and $J_q(N_0-1)$), and pass between grid points with the concavity of $J_q$ in $s$: the subtracted term is $\theta_1\sqrt s+\theta_3s^{3/2}$, whose second derivative is at most $\abs{\theta_1}/(4s^{3/2})+3\abs{\theta_3}/(4\sqrt s)$ in absolute value. The smallest values of $\Delta$ occur at $s=s_1$.
+
+\emph{\Cref{prop:large-odd}.} Bounds for $\delta_n$ and $H_n(\varepsilon)$ use only the tables of upper bounds $\bar\varphi$ for $\abs\varphi$ over a window (\cref{sec:rI}) and \cref{lem:decay}. Since $1+\xi>0$ on $[0,v_c]$, with $\xi$ as in the proof of \cref{prop:large-F}(a), $\varphi>0$ on $[0,u_0]$ with $u_0=v_c/\sqrt{m_2}$, so
+\[
+  \delta_n\le\bar\delta_n:=\frac4{\pi\sqrt n}\int_{u_0}^\infty\bar\varphi(u)^n\frac{\dd u}{u^2},\qquad\sqrt{n+2}\,\bar\delta_{n+2}\le\mu^2\sqrt n\,\bar\delta_n,\qquad\mu=\sup_{u\ge u_0}\bar\varphi(u).
+\]
+For $H_n$, let $z\in\Delta_n^\varepsilon$ and $u=\sqrt n\,t$; then all the arguments $v_j=\sqrt{z_j}\,u$ lie in $V_t=[\sqrt{1-\varepsilon}\,t,\sqrt{1+\varepsilon}\,t]$, and $z_j^{-1}\le n/(1-\varepsilon)$. Since $\partial_x\varphi(\sqrt xu)=v\varphi'(v)/(2x)$ and $\partial_x^2\varphi(\sqrt xu)=(v^2\varphi''(v)-v\varphi'(v))/(4x^2)$ at $v=\sqrt xu$, with $\abs{\varphi'}\le\sqrt{m_2}$ and $\abs{\varphi''}\le m_2$, and $\sum_{j\ne k}\abs{w_jw_k}\le(n-1)\abs w^2$,
+\[
+  \abs{\mathrm D^2P_z(u)[w,w]}\le\Big(\frac n{1-\varepsilon}\Big)^2\abs w^2\big(b_2(t)M(t)^{n-1}+(n-1)b_1(t)^2M(t)^{n-2}\big),
+\]
+where $b_1=\sqrt{(1+\varepsilon)m_2}\,t/2$, $b_2=\big((1+\varepsilon)m_2t^2+\sqrt{(1+\varepsilon)m_2}\,t\big)/4$ and $M(t)=\sup_{V_t}\abs\varphi$. As $U_n/\sqrt n\subset[u_0,\infty)$, this gives
+\[
+  H_n(\varepsilon)\le\bar H_n:=\frac4\pi\Big(\frac n{1-\varepsilon}\Big)^2\frac1{\sqrt n}\int_{u_0}^\infty\big(b_2M^{n-1}+(n-1)b_1^2M^{n-2}\big)\frac{\dd t}{t^2},
+\]
+and the same bounds, with $M(t)\le D/(\sqrt{1-\varepsilon}\,t)$, justify the differentiation under the integral sign. With $M_*=\sup_{u\ge\sqrt{1-\varepsilon}u_0}\bar\varphi(u)\ge M(t)$, $\bar H_{n+2}\le(1+2/n)^{3/2}\,((n+1)/(n-1))\,M_*^2\bar H_n$. (Here $\bar H_n$ is defined with the exact $M(t)$; only at $n=N_0+1$ is it bounded above numerically, with upper bounds for $M$ on cells of $t$.) On each window we check the five inequalities of \cref{prop:large-odd} for $n=N_0+1$ with $\bar\delta_n$ and $\bar H_n$, and
+\[
+  \Big(1+\frac2{N_0+1}\Big)^{3/2}\mu^2<1,\qquad\Big(1+\frac2{N_0+1}\Big)^{3/2}\frac{N_0+2}{N_0}M_*^2<1.
+\]
+Then $n^2\bar\delta_n$ and $\bar H_n$ are nonincreasing in odd $n\ge N_0+1$, and so are $\bar\delta_n$ and $n(2\bar\delta_n/c)^{1/2}$, which proves the proposition for every odd $n\ge N_0+1$.
+
+\emph{\Cref{prop:large-cross}.} In terms of $\alpha=1/q$, $k_n$ is to be shown strictly increasing. With $Z$, $\psi$ and $E$ as above, $\E\abs{S_q(d_n)}=\sqrt{m_2}(F_\psi(n)+\delta_n^\psi)$, where $\delta_n^\psi=\delta_n/\sqrt{m_2}$, and $F_\psi(n)=\sqrt{2/\pi}+X_n$ with $X_n=(2/(\pi\sqrt n))\int_0^\infty(E^n-\abs\psi^n)\,v^{-2}\dd v$. Hence
+\[
+  k_n=-(c_2-g)+\sqrt{m_2}\,\big(X_n+\delta_n^\psi\big),
+\]
+and it suffices that
+\begin{equation}
+  -\frac{\dd}{\dd\alpha}(c_2-g)>\Big\lvert\frac{\dd\sqrt{m_2}}{\dd\alpha}\Big\rvert\,\big(\abs{X_n}+\delta_n^\psi\big)+\sqrt{m_2}\,\Big(\abs{\partial_\alpha X_n}+\abs{\partial_\alpha\delta_n^\psi}\Big).
+  \label{eq:large-cross}
+\end{equation}
+On $[0,v_c]$ we have $\psi=E(1+\xi)$ with $-1<\xi\le0$, $\abs{\psi}^n\ge E^n(1-n\bar rv^4)$, and $\abs{\partial_\alpha\psi}=E\abs{\partial_\alpha\xi}\le E\bar Bv^4$, where $\bar B$ bounds $\abs{\sum_j\partial_\alpha d_j\,y^{j-2}}$ on $[0,v_c^2]$; the $\alpha$-derivatives of the $c_k$ are enclosed as in \cref{sec:computation}, and for $j>40$ we use $\abs{\partial_\alpha d_j}\le j(2\log(j+1/2)+2.2)\,1.0004^j/j!$, which follows in the same way from $\abs{\partial_\alpha\log(m_{2k}/m_2^k)}\le(2k-1)\log(k+1/2)+1.97(k-1)+0.23k$ (the three terms bound the contributions of the three Gamma factors, by the monotonicity of the digamma function). On $[v_c,\infty)$, $\abs\psi\le\min\{\lambda,D\sqrt{m_2}/v\}$ with $\lambda=\sup_{v\ge v_c}\abs\psi$, and $\abs{\partial_\alpha\psi}\le a_0+a_1v$ by \cref{lem:dalpha}, where $a_0=2\Psi'(\alpha)^{1/2}$ and $a_1=\E[Y^\beta\abs{\log Y}]/\sqrt{m_2}+\abs{\partial_\alpha\log m_2}/2$ (the second term comes from the scaling $v=\sqrt{m_2}u$, as $\abs{u\varphi'(u)}\le u\sqrt{m_2}$). With the Gaussian integrals as above, this gives
+\[
+  \begin{gathered}
+    -\frac{2\lambda^n}{\pi\sqrt n\,v_c}\le X_n\le\sqrt{\frac2\pi}\,\frac{\bar r}n+\frac{2e^{-nv_c^2/2}}{\pi\sqrt n\,v_c},\qquad\delta_n^\psi\le\frac{4\lambda^n}{\pi\sqrt n\,v_c},\\
+    \abs{\partial_\alpha X_n}\le\sqrt{\frac2\pi}\,\frac{\bar B}n+\frac{2\sqrt n}\pi I_n,\qquad\abs{\partial_\alpha\delta_n^\psi}\le\frac{4\sqrt n}\pi I_n,
+  \end{gathered}
+\]
+where $I_n=\int_{v_c}^\infty\min\{\lambda,D\sqrt{m_2}/v\}^{n-1}(a_0+a_1v)\frac{\dd v}{v^2}$ is explicit. Since $t\mapsto\abs t^n$ and $t\mapsto(t_-)^n$ are continuously differentiable for $n\ge2$, these bounds also show, by dominated convergence, that $X_n$ and $\delta_n^\psi$ are continuously differentiable in $\alpha$ with the derivatives taken under the integral sign. The resulting bound for the right-hand side of \eqref{eq:large-cross} is nonincreasing in $n\ge N_0$, as $\lambda<0.9<\sqrt{N_0/(N_0+1)}$, so it suffices to check \eqref{eq:large-cross} for $n=N_0$, on windows covering $[4/3,q_{N_0}^+]$, which contains $Q_n$ for every $n\ge N_0$ (with $Q_n$ and $q_n^+$ as in the proof of \cref{thm:large}). Numerically, the left-hand side decreases from $0.18$ at $q=\frac43$ to $0.046$ at $q=1.52$, while the right-hand side stays near $0.01$.
+
+\emph{The runs.} \Cref{prop:large-F,prop:large-odd,prop:large-cross} are checked by \texttt{rS} and \texttt{largeN.py} (which calls \texttt{cvxL.py} and \texttt{rD}) on \numLargeWin{} windows of exponents covering $[\frac43,1.9]$, of width at most $\frac1{256}$ (smaller below $q=\frac{343}{256}$ and above $q=\frac{471}{256}$). The smallest values are $\kappa_F\ge\numLargeKappaMin$, $c\ge\numLargeCmin$ and $m\ge\numLargeSecMin$; the largest $\bar\delta_{N_0+1}$ is \numLargeDeltaMax{}, at $q=\frac43$, while $m$ is smallest near $q=\numLargeSecMinQ$. Since the inequalities are checked window by window, what matters is the smallest ratio between the two sides of each inequality of \cref{prop:large-odd}: it is \numLargeOddEpsMargin{} for $n(2\delta_n/c)^{1/2}\le\varepsilon$ and \numLargeOddMargin{} for $H_n<c$, both at $q=\frac43$, where $\varphi$ has its largest negative values, and larger for the other inequalities. For \eqref{eq:large-cross} we use the first \numLargeCrossWin{} windows, which cover $[4/3,391/256]\supset[4/3,q_{N_0}^+]$; on them the left-hand side is at least \numLargeGammaMin, the right-hand side at most \numLargeCrossCmax, and the smallest ratio between the two is \numLargeCrossRatio. \Cref{prop:large-far} is checked on the \numLargeBoxes{} intervals $Q=[\frac k{512},\frac{k+1}{512}]$ (the first one starting at $\frac43$) covering $[\frac43,1.9]$, with $N^+$ computed as in the proof of \cref{thm:threshold}(ii); the threshold $a_*=0.64$ suffices up to $q=\numLargeAstarLow$, and the largest value needed is $a_*=\numLargeAstarMax$.

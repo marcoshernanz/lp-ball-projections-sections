@@ -1,0 +1,1138 @@
+blocks of paper/: 590; verbatim only in Part I: 371; only in Part II: 145; in both: 14; in neither: 60
+blocks of Part I: 420, not verbatim in paper/: 35
+blocks of Part II: 227, not verbatim in paper/: 68
+labeled statements of paper/: 115; identical (with proof) only in Part I: 76; only in Part II: 28; identical in both: 0; changed: 11; in neither: 0
+statements changed, duplicated or new:
+  lem:dgauss: I: STATEMENT CHANGED, PROOF CHANGED; II: STATEMENT CHANGED, PROOF CHANGED
+  thm:near2: I: STATEMENT CHANGED; II: STATEMENT CHANGED
+  thm:mid: I: statement identical, PROOF CHANGED
+  cor:dimfree: I: STATEMENT CHANGED, PROOF CHANGED; II: STATEMENT CHANGED, PROOF CHANGED
+  prop:secfour-cross: II: statement identical, PROOF CHANGED
+  prop:secn-cross: II: statement identical, PROOF CHANGED
+  prop:secthree-cross: II: statement identical, PROOF CHANGED
+  lem:Gder: II: statement identical, PROOF CHANGED
+  lem:tangentsec: II: statement identical, PROOF CHANGED
+  rem:sections-threshold: II: STATEMENT CHANGED
+  lem:unique: I: STATEMENT CHANGED, PROOF CHANGED; II: STATEMENT CHANGED, PROOF CHANGED
+
+==============================================================================================================
+BLOCKS OF paper/ IN NEITHER PAPER (changed or cut)
+==============================================================================================================
+--- [main.tex]
+\title{Minimal projections and maximal sections of \texorpdfstring{$\ell_{\!p}$}{l\_p} balls}
+\runningtitle{Projections and sections of $\ell_{\!p}$ balls}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Preprint}}
+
+--- [main.tex]
+\begin{abstract}
+  We determine, in every dimension $n\ge3$, a hyperplane projection of least volume of the unit ball $B_q^n$ of $\ell_{\!q}^n$ for every $1<q<2$, and a hyperplane section of largest volume of $B_p^n$ for every $2<p<\infty$. This proves two conjectures of Eskenazis, Nayar and Tkocz: in each dimension there is a unique threshold at which the extremal hyperplane switches between $(e_1+e_2)^\perp$ and the hyperplane orthogonal to the main diagonal. With earlier results of Barthe and Naor, Meyer and Pajor, and Koldobsky, a hyperplane of extremal volume is now known in each of the eight cases (projections or sections, minimum or maximum, exponent below or above $2$) in every dimension. The thresholds satisfy $q_0(n)=4/3+L/n+o(1/n)$ and $p'(n)=p_0-L_s/n+o(1/n)$, where $p_0\approx26.265$ is the dimension-free threshold of Brazitikos and Eskenazis and $L\approx0.457$ and $L_s\approx195.0$ are explicit, and we locate them in low dimensions, for instance $q_0(3)=1.59919298\ldots$ and $p'(3)=4.99821559\ldots$. Hence the diagonal hyperplane gives a minimal projection in every dimension exactly for $q_0(3)\le q<2$, and a maximal section in every dimension exactly for $2<p\le p'(3)$. We also prove the sharp $L_1$--$L_2$ Khinchin inequality for the variables $\varepsilon Y^{1-1/q}$, $Y\sim\mathrm{Gamma}(1/q)$, whose dimension-free threshold is exactly $4/3$; it gives the minimal projections for $q\le4/3$ in all dimensions at once, and was obtained independently in recent preprints of Eriksson. We show that for $1.9\le q<2$ and $2<p\le5/2$ the diagonal hyperplanes are the only extremal ones in every dimension. The proofs combine the Fourier-analytic method of Haagerup and Ball with an induction on the dimension and the monotonicity theorem of Barthe and Naor. They are computer-assisted: explicit inequalities are verified on covers of compact parameter sets, mostly in interval arithmetic and partly in floating-point arithmetic with bounds on the rounding errors.
+\end{abstract}
+
+--- [main.tex]
+{\small\noindent\textit{2020 Mathematics Subject Classification.} 52A40 (primary); 52A20, 52A38, 60E15, 65G30 (secondary).\par\noindent\textit{Keywords.} Hyperplane projections, hyperplane sections, $\ell_{\!p}$ balls, Khinchin inequality, computer-assisted proof, interval arithmetic.\par}
+
+--- [main.tex]
+\input{sec-intro}
+\input{sec-prelim}
+\input{sec-proof}
+\input{sec-one}
+\input{sec-middle}
+\input{sec-two}
+\input{sec-first}
+\input{sec-uniform}
+\input{sec-sections}
+\input{sec-threshold}
+\input{sec-three}
+\input{sec-four}
+\input{sec-five}
+\input{sec-large}
+\input{sec-mid}
+\input{sec-secthree}
+\input{sec-secfour}
+\input{sec-secn}
+\input{sec-computation}
+
+--- [sec-computation.tex]
+\begin{table}[p]
+  \centering
+  \caption{The computer-assisted parts of the proof. Times are wall-clock times on the laptop described in \cref{sec:repro}; the runs were made at low priority, in part beside other computations, so on an idle machine they are shorter. Here $\bar a<2^{-1/2}$ is the rational number of the proof of \cref{lem:rad1}.}
+  \label{tab:runs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Statement & Program & Range & Time \\
+    \midrule
+    \cref{prop:rad}, $a_1\le\bar a$; \cref{lem:Z} & \texttt{q1\_checks.py} & $q=1$; $q\le100/99$ & \numTimeQone{} \\
+    \cref{prop:rad}, $a_1>\bar a$ & \texttt{rII} & $q=1$ & \numTimeRad \\
+    \cref{prop:ext} & \texttt{ext}, \texttt{sweep\_ext.py} & $[1.01,1.37]$ & \numTimeExt \\
+    \cref{prop:rI} & \texttt{rI}, \texttt{sweep\_rI.py} & $[1.03,1.95]$ & \numTimeRI \\
+    \cref{prop:rII} & \texttt{rII}, \texttt{sweep\_rII.py} & $[1.03,1.95]$ & \numTimeRII \\
+    \cref{prop:ng}, \cref{lem:theta,lem:far,lem:tails} & \texttt{ng.py} & $[1.95,2)$ & \numTimeNg{} \\
+    \cref{prop:cvx}(a) & \texttt{cvx.py} & $[1.9,2)$ & \numTimeCvx{} \\
+    \cref{prop:cvx}(b) & \texttt{tangent.py} & $[1.9,2)$ & \numTimeTan{} \\
+    \cref{prop:odd} & \texttt{oddn.py} & $[1.9,2)$ & \numTimeOdd{} \\
+    \cref{lem:farj}; constants of \cref{sec:unifcomp} & \texttt{consts\_unif.py} & $[1.9,2)$ & \numTimeConsts{} \\
+    \cref{prop:cvxsec}(a) & \texttt{cvx\_sec.py} & $p\in(2,5/2]$ & \numTimeCvxSec{} \\
+    \cref{prop:cvxsec}(b) & \texttt{tangent\_sec.py} & $p\in(2,5/2]$ & \numTimeTanSec{} \\
+    \cref{prop:oddsec} & \texttt{oddn\_sec.py} & $p\in(2,5/2]$ & \numTimeOddSec{} \\
+    \cref{tab:farsec}; constants of \cref{sec:seccomp} & \texttt{consts\_sec.py} & $p\in(2,5/2]$ & \numTimeConstsSec{} \\
+    \cref{prop:thr}(a), $a_2\ge0.64$ & \texttt{ext}, \texttt{sweep\_ext.py} & $[4/3,1.34]$ & \numTimeThrExt{} \\
+    \cref{prop:thr}(a), $a_2<0.64$ & \texttt{rII} & $q=4/3$ & \numTimeThrRII{} \\
+    \cref{prop:thr}(b) & \texttt{rIw} & $q=4/3$ & \numTimeThrRIw{} \\
+    \cref{thm:threshold}(ii), $n\le99$ & \texttt{rdiag}, \texttt{sweep\_diag.py} & $[1.6,1.95]$ & \numTimeDiag{} \\
+    \cref{prop:sections-rate} & \texttt{sec\_rate.py} & $p=p_0$ & \numTimeSecRate{} \\
+    \cref{prop:three-min}, $a_2\ge a_*$ & \texttt{ext3}, \texttt{sweep\_ext3.py} & $[1.34,1.9]$ & \numTimeThreeExt{} \\
+    \cref{prop:three-min}, near $d$ & \texttt{dball.py} & $[512/331,512/269]$ & \numTimeThreeBall{} \\
+    \cref{prop:three-min}, caps & \texttt{n3p}, \texttt{sweep\_caps.py} & $[1.34,1.9]$ & \numTimeThreeCaps{} \\
+    \cref{prop:three-cross} & \texttt{n3p}, \texttt{sweep\_cross3.py} & $[1.34,1.6]$ & \numTimeThreeChain{} \\
+    \cref{prop:three-cross}, $\mathcal D'$ & \texttt{crossing.py} & $[1.599192,1.599193]$ & \numTimeThreeCross{} \\
+    \cref{prop:four-min}, $a_2\ge a_*$ & \texttt{ext4}, \texttt{sweep\_ext4.py} & $[1.338,1.9]$ & \numTimeFourExt{} \\
+    \cref{prop:four-min}, near $d$ & \texttt{dball4.py} & $[512/364,512/269]$ & \numTimeFourBall{} \\
+    \cref{prop:four-min}, tetrahedra & \texttt{n4p}, \texttt{sweep\_tet4.py} & $[1.338,1.9]$ & \numTimeFourTets{} \\
+    \cref{prop:four-cross} & \texttt{n4p}, \texttt{sweep\_cross4.py} & $[1.09,1.6]$ & \numTimeFourChain{} \\
+    \cref{prop:four-cross}, $\mathcal D'$ & \texttt{crossing4.py} & $[1.463491,1.463492]$ & \numTimeFourCross{} \\
+    \cref{prop:five-min}, $a_2\ge a_*$ & \texttt{ext}, \texttt{sweep\_ext5.py} & $[1.336,1.9]$ & \numTimeFiveExt{} \\
+    \cref{prop:five-min}, near $d$ & \texttt{dball5.py} & $[512/364,512/269]$ & \numTimeFiveBall{} \\
+    \cref{prop:five-min}, simplices & \texttt{n5p}, \texttt{sweep\_simp5.py} & $[1.336,1.6015625]$ & \numTimeFiveSimp{} \\
+    \cref{prop:five-min}, $a_1>\hat a$ & \texttt{rII}, \texttt{sweep\_rII5.py} & $[1.6015625,1.9]$ & \numTimeFiveRII{} \\
+    \cref{prop:five-min}, $a_1\le\hat a$ & \texttt{route5}, \texttt{n5p}, \texttt{sweep\_route5.py} & $[1.6015625,1.9]$ & \numTimeFiveRoute{} \\
+    \cref{prop:five-cross} & \texttt{n5p}, \texttt{sweep\_cross5.py} & $[1.32,1.6]$ & \numTimeFiveChain{} \\
+    \cref{prop:five-cross}, $\mathcal D'$ & \texttt{crossing5.py} & $[1.455041,1.455042]$ & \numTimeFiveCross{} \\
+    \cref{prop:large-F}(b) & \texttt{rS}, \texttt{sweep\_rS.py} & $[4/3,1.9]$ & \numTimeLargeS{} \\
+    \cref{prop:large-F}(a), \labelcref{prop:large-odd,prop:large-cross} & \texttt{largeN.py}, \texttt{rD} & $[4/3,1.9]$ & \numTimeLargeN{} \\
+    \cref{prop:large-far} & \texttt{ext}, \texttt{rII}, \texttt{sweep\_large.py} & $[4/3,1.9]$ & \numTimeLargeFar{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}\le A$ & \texttt{rT}, \texttt{sweep\_rT.py} & $[683/512,1.9]$ & \numTimeMidT{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}>A$ & \texttt{ext}, \texttt{rII}, \texttt{sweep\_far.py} & $[683/512,1.9]$ & \numTimeMidFar{} \\
+    \cref{prop:mid-min}, odd gaps & \texttt{sweep\_odd.py} & \numMidOddRange{} & \numTimeMidOdd{} \\
+    \cref{prop:mid-cross} & \texttt{rdiag}, \texttt{crossingN.py}, \texttt{sweep\_crossmid.py} & $[1.3341,1.6]$ & \numTimeMidCross{} \\
+    \cref{prop:secthree-max} & \texttt{sec3\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecThree{} \\
+    \cref{prop:secthree-cross}; \cref{thm:secthree} & \texttt{sec3\_cross.py} & $p\in[5/2,26.3]$ & \numTimeSecThreeCross{} \\
+    \cref{prop:secfour-max} & \texttt{sec4\_sweep.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFour{} \\
+    \cref{prop:secfour-cross}; \cref{thm:secfour} & \texttt{sec4\_cross.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFourCross{} \\
+    \cref{prop:secn-max} & \texttt{bg}, \texttt{secn.py}, \texttt{secn\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecN{} \\
+    \cref{prop:secn-cross}; \cref{thm:secall} & \texttt{cross}, \texttt{cross\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecNCross{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+--- [sec-computation.tex]
+Double-precision arithmetic is used in two ways. First, where its outcome does not affect validity: the choice of grids, cells, truncation points and expansion points, and the numerical search for the certificates of \cref{sec:ext}, which are then checked rigorously. Second, for bounds evaluated in long loops: the error terms of the interpolation in the exponent (\cref{sec:rI,sec:large-comp}), the sums over cells in Region~II and in the lower bounds for $k_V$ and for the densities of $\abs V$ and $R_\chi$, the cell bounds of \cref{sec:mid}, the bounds $\tau$ and $K$ and the final inequality of \cref{lem:secfour-local}, and the odd checks, box bounds and cell inequalities of \cref{sec:secn}. These bounds are rigorous, for the following reasons.
+
+--- [sec-computation.tex]
+Let $u=2^{-53}$. The IEEE~754 standard \citep{ieee754} requires that each of the operations $+$, $-$, $\times$, $/$ and the square root returns the double nearest to the exact result, so the computed result is the exact one times $1+\delta$ with $\abs\delta\le u$, unless the operation overflows, underflows or is invalid. This presupposes the default environment of the standard, rounding to nearest with gradual underflow; each program verifies, when it starts and at the checks described below, that the processor is in this mode. The programs are compiled so that every operation is evaluated as written, without contraction to fused operations and without evaluation at compile time. They do not call the elementary functions of the C library, which the standard does not require to be correctly rounded: $\exp$, $\mathrm{expm1}$, $\log$, $\sin$, $\cos$, $\tan$, $\arctan$, $\arcsin$, $\cosh$, $\log\Gamma$ and powers are evaluated by MPFR \citep{fousse2007mpfr} at precision $53$ with rounding to nearest, which guarantees the same bound $\abs\delta\le u$. Each program clears the exception flags of the processor when it starts and checks, before it reports a result and again when it ends, that none of the flags for underflow, overflow, invalid operation and division by zero has been raised; otherwise the run is rejected. So in an accepted run every operation in double precision had relative error at most $u$. Quantities that may be too small for this, such as high powers of small numbers, are replaced beforehand by a fixed small positive number ($10^{-250}$, or $10^{-60}$ in the program of \cref{sec:mid}, or $10^{-25}$ for each factor of a product in the program of \cref{sec:secn}) where an upper bound is needed and by $0$ where a lower bound is needed. The Python programs that drive the C programs make every comparison that enters a proof in exact rational arithmetic or in ball arithmetic, on the exact values of the doubles involved.
+
+--- [sec-computation.tex]
+The programs \texttt{q1\_checks.py}, \texttt{ng.py}, \texttt{dball.py}, \texttt{dball4.py}, \texttt{dball5.py}, \texttt{crossing.py}, \texttt{crossing4.py}, \texttt{crossing5.py}, \texttt{largeN.py}, \texttt{cvxL.py}, those of \cref{sec:unifcomp,sec:seccomp}, the programs \texttt{sec3*.py} of \cref{sec:secthree} and \texttt{sec\_rate.py} of \cref{sec:sections-rate} are written in Python with python-flint, the Python interface to FLINT, using Arb's power series (Taylor arithmetic) for the expansions in $\alpha$ and its integrator for \cref{lem:contour}, its analog for sections, and the planar integrals of \cref{sec:secthree-planar}; the other programs are written in C (\texttt{n4p} and \texttt{n5p} are \texttt{n3p} compiled for dimensions four and five; \texttt{s4}, for \cref{sec:secfour}, uses the Taylor models in the exponent described there, and so do \texttt{bg} and \texttt{cross}, for \cref{sec:secn}), and are run by Python scripts that split the work into boxes and collect the results. The series arithmetic of python-flint cuts every power series at a fixed number of terms without notice; this number is set to $16$, the longest series requested has $10$ terms, and a request for more terms than a series holds stops the program.
+
+--- [sec-computation.tex]
+Every statement is needed for a continuum of exponents. We use five mechanisms: interpolation in $\alpha$ between exact endpoints (Region~I, \cref{prop:large-F}(b), the bounds for $\abs\varphi$ used in \cref{sec:large-comp}, and the integrals of \cref{sec:mid-flat}), Barthe--Naor monotonicity (\cref{cor:transfer}; Region~II, \cref{prop:rad}, \cref{prop:thr}(a), \cref{thm:threshold}(i) and~(ii), the caps and chains of \cref{sec:three}, the tetrahedra and chains of \cref{sec:four}, the simplices, the zone $a_1>\hat a$, the exponents of Haagerup's bound and the chains of \cref{sec:five}, \cref{prop:large-far}, and the windows and chains of \cref{prop:mid-min,prop:mid-cross}), interval arithmetic with the exponent as a ball (\cref{prop:ext}, \cref{sec:three-ext,sec:four-ext,sec:five-ext}, and the zone $a_2\ge a_*$ of \cref{prop:large-far}), centered forms or Taylor models in the exponent (\cref{lem:theta}, the bound $K$ in the proof of \cref{prop:ng}, \cref{sec:three-ball,sec:three-cross,sec:four-ball,sec:four-cross,sec:five-ball,sec:five-cross}, the moment coefficients $c_k$ in \cref{sec:large-comp}, the tables of \cref{sec:mid-lcc}, the monotonicity in \cref{sec:mid-cross}, and \cref{sec:secthree,sec:secfour,sec:secn}), and perturbation arguments that are uniform by construction (\cref{prop:z,prop:ng,prop:cvx,prop:odd,prop:cvxsec,prop:oddsec}). Plain interval arithmetic in $q$ is avoided where the exponent enters through $\varphi$ itself, because Arb's enclosures of the Gamma function and its relatives on wide balls are pessimistic by a large factor; a centered form evaluates at the center of each subinterval and adds the half-width times a bound for the next derivative.
+
+--- [sec-computation.tex]
+The code and the output of all runs are in the public repository
+\[
+  \text{\coderepo}
+\]
+and the programs and results described here are those of its commit \codecommit; the commits that add the sources and the PDF files of the two papers come after it. \Cref{tab:runs} lists the programs. The C programs need FLINT~3 (we used FLINT~3.6.0) and the Python programs python-flint (we used version~0.9.0). All runs were done on a laptop with an Apple M4 processor, with at most four worker processes (the log of each parallel run records their number), by one script (\texttt{run\_all.sh}) that runs the programs in an order in which each finds the logs it reads. Each log records hashes of the source files and the compiled programs that produced it and of the files that it read, so that it can be compared with the code.
+
+--- [sec-first.tex]
+In this section we prove part (i) of \cref{thm:near2} and collect the facts about sections that \cref{sec:sections} uses; parts (ii) and (iii) are proved in \cref{sec:uniform,sec:sections}. The definitions of $Y$, $X=\varepsilon Y^{1-\alpha}$ and $Z=X/\sqrt{m_2}$ in \cref{sec:prelim}, and \cref{lem:X}, make sense for every $\alpha\in(0,1)$, and we use them in this generality. We write $N(a,\alpha)=N_{1/\alpha}(a)=\Gamma(\alpha)\E\abs{\sum_ja_jX_j}$ for $a\in\R^n$, so that
+\begin{equation}
+  N(a,\alpha)=\nu(\alpha)\,\E\Big|\sum_{j=1}^na_jZ_j\Big|,\qquad\nu(\alpha)=\Gamma(\alpha)\sqrt{m_2}=\big(\Gamma(\alpha)\Gamma(2-\alpha)\big)^{1/2}.
+  \label{eq:Nnu}
+\end{equation}
+At $\alpha=\frac12$, $Z$ is a standard Gaussian variable $G$, $\nu(\frac12)=\sqrt{\pi/2}$ and $N(a,\frac12)=\abs a$. As in \cref{app:profile}, let $\gamma$ be Euler's constant and
+\[
+  \Lambda(g)=2\log\abs g+\log2+\gamma,\qquad\text{so that }\E\Lambda(G)=0\text{ and }\E\big[G^2\Lambda(G)\big]=2.
+\]
+For sections we also use, with $\varepsilon$ and $Y$ as before,
+\[
+  \tilde Z=\frac{\varepsilon Y^\alpha}{\sqrt{\tilde m_2}},\qquad\tilde m_2(\alpha)=\E Y^{2\alpha}=\frac{\Gamma(3\alpha)}{\Gamma(\alpha)},\qquad\tilde\psi(v;\alpha)=\E\cos(v\tilde Z).
+\]
+At $\alpha=\frac12$, $\tilde Z$ is a standard Gaussian variable as well.
+
+--- [sec-first.tex]
+\begin{lemma}
+  \label{lem:dgauss}
+  Let $f\colon\R\to\R$ be continuously differentiable with $f'$ bounded. Then $\alpha\mapsto\E f(Z)$ and $\alpha\mapsto\E f(\tilde Z)$ are continuously differentiable on $(0,1)$, and
+  \begin{align*}
+    \frac{\dd}{\dd\alpha}\E f(Z)\Big|_{\alpha=\frac12}&=\E\big[f(G)\Lambda(G)\big]+\E\big[f'(G)\,G\,\big(1-\Lambda(G)\big)\big],\\
+    \frac{\dd}{\dd\alpha}\E f(\tilde Z)\Big|_{\alpha=\frac12}&=\E\big[f(G)\Lambda(G)\big]-\E\big[f'(G)\,G\,\big(3-\Lambda(G)\big)\big].
+  \end{align*}
+\end{lemma}
+
+--- [sec-first.tex]
+\begin{proof}
+  Let $\bar f(z)=\frac12(f(z)+f(-z))$. Then
+  \[
+    \E f(Z)=\frac1{\Gamma(\alpha)}\int_0^\infty\bar f(z)\,y^{\alpha-1}e^{-y}\dd y,\qquad z=\frac{y^{1-\alpha}}{\sqrt{m_2(\alpha)}},
+  \]
+  and $\partial_\alpha z=-z(\log y+c(\alpha))$ with $c$ as in \cref{app:profile}. The $\alpha$-derivative of the integrand is
+  \[
+    \Big(\bar f(z)\big(\log y-\Psi(\alpha)\big)-\bar f'(z)\,z\,\big(\log y+c(\alpha)\big)\Big)\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}.
+  \]
+  For $\alpha$ in a compact interval $[\alpha',\alpha'']\subset(0,1)$ we have $z\le C(1+y)$ and $\abs{\bar f(z)}\le\abs{f(0)}+z\sup\abs{f'}$, so this is at most $C(1+y)(1+\abs{\log y})(1+y^{\alpha'-1})e^{-y}$, which is integrable. Hence we may differentiate under the integral sign, and the derivative, $\E[f(Z)\Xi]-\E[f'(Z)Z(\log Y+c(\alpha))]$ with $\Xi={\log Y-\Psi(\alpha)}$, is continuous in $\alpha$. At $\alpha=\frac12$, $Z$ has the law of $G$, $\Xi=\Lambda(Z)$ and $\log Y+c(\frac12)=\Lambda(Z)-1$, by the identities of \cref{app:profile}. For $\tilde Z$ the same argument applies with $z=y^\alpha/\sqrt{\tilde m_2(\alpha)}$, for which $\partial_\alpha z=z(\log y-\tilde c(\alpha))$ with $\tilde c(\alpha)=\frac12\partial_\alpha\log\tilde m_2(\alpha)=\frac12(3\Psi(3\alpha)-\Psi(\alpha))$. At $\alpha=\frac12$, $\tilde c(\frac12)=\Psi(\frac12)+3$, so that $\log Y-\tilde c(\frac12)=\Xi-3=\Lambda(\tilde Z)-3$.
+\end{proof}
+
+--- [sec-first.tex]
+For sections we need the following bounds for the characteristic function $\tilde\psi$ of $\tilde Z$.
+
+--- [sec-first.tex]
+In this subsection we write $r$ for the exponent of the ball, to avoid a clash with $p=q/(q-1)$. Let $r>1$, let $\xi_1,\dots,\xi_n$ be independent random variables with density $e^{-\abs x^r}/(2\Gamma(1+1/r))$, and let $a$ be a unit vector. Since $\int_{a^\perp}e^{-\norm x_r^r}\dd x=\int_0^\infty e^{-s}\vol_{n-1}(a^\perp\cap s^{1/r}B_r^n)\dd s$, and the density of $\langle a,\xi\rangle$ at $0$ is $(2\Gamma(1+1/r))^{-n}\int_{a^\perp}e^{-\norm x_r^r}\dd x$, we have
+\[
+  \Gamma\Big(1+\frac{n-1}r\Big)\vol_{n-1}\big(B_r^n\cap a^\perp\big)=\Big(2\Gamma\Big(1+\frac1r\Big)\Big)^nf_{\langle a,\xi\rangle}(0),
+\]
+where $f_V$ denotes the density of a random variable $V$. For $a=e_n$ the left-hand side involves $\vol(B_r^{n-1})$, so
+\begin{equation}
+  \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}=\frac{f_{\langle a,\xi\rangle}(0)}{f_{\xi_1}(0)}.
+  \label{eq:secvol}
+\end{equation}
+With $\alpha=1/r$, $\abs{\xi_1}^r$ has the $\mathrm{Gamma}(\alpha)$ distribution, so $\xi_1$ has the law of $\varepsilon Y^\alpha$ and $\xi_1/\sqrt{\tilde m_2}$ that of $\tilde Z$. The right-hand side of \eqref{eq:secvol} does not change if each $\xi_j$ is divided by $\sqrt{\tilde m_2}$. So, with $\tilde Z_1,\dots,\tilde Z_n$ independent copies of $\tilde Z$, we let, for $a\in\R^n\setminus\{0\}$ and $\alpha\in(0,1)$,
+\begin{equation}
+  \tilde N(a,\alpha)=\frac{f_{\langle a,\tilde Z\rangle}(0)}{f_{\tilde Z}(0)}=\frac1{\pi f_{\tilde Z}(0)}\int_0^\infty\prod_{j=1}^n\tilde\psi(a_jv;\alpha)\dd v,\qquad f_{\tilde Z}(0)=\frac{\sqrt{\tilde m_2(\alpha)}}{2\Gamma(1+\alpha)}.
+  \label{eq:Nsfourier}
+\end{equation}
+The integral converges absolutely by \cref{lem:regs}, and the second expression is the Fourier inversion formula. The function $\tilde N(\cdot,\alpha)$ is positively homogeneous of degree $-1$, and $\tilde N(a,\frac12)=1$ for unit vectors $a$, because at $\alpha=\frac12$ the variable $\langle a,\tilde Z\rangle$ is standard Gaussian.
+
+--- [sec-first.tex]
+With $\alpha=1/r$, \cref{prop:firstsec} and \eqref{eq:secvol} give the formula for sections in \cref{thm:near2}(i). That the two formulas agree is consistent with polarity: for $q>1$ the polar body of $\Proj_{a^\perp}B_q^n$ in $a^\perp$ is $B_p^n\cap a^\perp$ with $p=q/(q-1)$; the volume product of a symmetric convex body is largest at ellipsoids, in particular at the Euclidean ball (the Blaschke--Santal\'o inequality), hence stationary there, and $p-2=-(q-2)+O((q-2)^2)$. So the product of the normalized volumes of $\Proj_{a^\perp}B_q^n$ and $B_p^n\cap a^\perp$ should be $1+o(q-2)$ for every $a$, as it is by (i). Our proofs do not use this.
+
+--- [sec-first.tex]
+Part (i) follows from \cref{prop:first,prop:firstsec}, as explained after each of them. Combined with bounds on the second derivatives in the exponent, it identifies the extremal hyperplanes in each fixed dimension for exponents close to $2$, but only in a range that may shrink with the dimension, since the gap $H(d_n)-H(a)$ between the diagonal and a nearby unit vector $a$ is of order $\abs{a-d_n}^2/n$. \Cref{sec:uniform,sec:sections} reach ranges of exponents independent of $n$ through the bounds of Haagerup and of Ball, and the convexity of the corresponding one-variable functions.
+
+--- [sec-intro.tex]
+The twin question for sections asks for the maximal hyperplane sections of $B_p^n$, $p>2$ (when we discuss sections, $p$ is the exponent of the ball, not the conjugate exponent of $q$). There, Ball's hyperplane $(e_1+e_2)^\perp$ is maximal for $p\ge10^{15}$ \citep{eskenazis2024resilience}. \citet{koenig2025maximal} showed that for $p\ge p_0$ below, if $p$ is not too close to an even integer, it gives the largest section among all hyperplanes except possibly those whose normal vector has its largest coordinate in the short interval $[2^{-1/2},2^{1/p-1/2}]$, and for $20<p<p_0$, again away from the even integers, he bounded the normalized volumes of the sections by the hyperplanes whose normal vectors have all coordinates at most $1/\sqrt2$ in modulus, or one of modulus at least $1/\sqrt2+1/(3p)+1/150$, by the limit of the normalized volumes of the diagonal sections. \citet{brazitikos2026dimension} recently found the sharp dimension-free threshold: for $p\ge p_0\approx26.265$ Ball's hyperplane is maximal in every dimension, while for $2<p<p_0$ the normalized volume of every section is at most that limit. The maximality of Ball's hyperplane for $p\ge p_0$ in every dimension is also contained in two recent preprints of Eriksson, for $p\ge100$ and for $p_0\le p\le100$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. Here $p_0$ is the unique root in $(2,\infty)$ of an equation found by \citet{oleszkiewicz2003comparison} (see \citep[(4)]{brazitikos2026dimension}, and \citep[Lemma~2.3]{koenig2025maximal} for the uniqueness). \Citet{eskenazis2024resilience} also formulated the following conjecture for sections, a more precise version of Conjecture~2 of the survey of \citet{nayar2023extremal}. We write $p'(n)$ for its threshold, which they denote $p_0(n)$, since $p_0$ denotes the dimension-free threshold.
+
+--- [sec-intro.tex]
+As for projections, for $n\ge3$ we let $p'(n)$ be the smallest $r>2$ such that the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$; it exists by \cref{rem:sections-threshold}, and if \cref{conj:sec} holds in dimension $n$, its threshold is this number. \Citet[end of Section~2]{koenig2025maximal} conjectured that for $2<p<p_0$ a maximal section is always given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in relatively small dimensions, and that for $2<p<4.3$ the diagonal hyperplane gives a maximal section in every dimension.
+
+--- [sec-intro.tex]
+\paragraph{Near the Euclidean ball.} All hyperplane projections and sections of $B_2^n$ have the same volume, so for exponents close to $2$ their comparison is decided, to first order, by the derivatives of the normalized volumes at $2$. We find them in closed form, and they coincide, as polarity suggests (see \cref{sec:first}). We then go beyond first order, and determine the minimal projections for all $q\in[1.9,2)$ and the maximal sections for all $p\in(2,\frac52]$, in every dimension at once.
+
+--- [sec-intro.tex]
+\begin{theorem}
+  \label{thm:near2}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item For every $n$ and every unit vector $a\in\R^n$, as $r\to2$,
+    \begin{align*}
+      \frac{\vol\big(\Proj_{a^\perp}B_r^n\big)}{\vol\big(B_r^{n-1}\big)}&=1+\frac{r-2}4\,H(a)+o(r-2),\\
+      \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}&=1+\frac{r-2}4\,H(a)+o(r-2),
+    \end{align*}
+    where $H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2)$, with $0\log0=0$.
+    \item For every $n\ge3$ and every $q\in[1.9,2)$, the projections of $B_q^n$ of minimal volume are exactly the projections onto the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+    \item For every $n\ge3$ and every $p\in(2,\frac52]$, the hyperplane sections of $B_p^n$ of maximal volume are exactly the sections by the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+  \end{enumerate}
+\end{theorem}
+
+--- [sec-intro.tex]
+The function $h(x)=-(1-x)\log(1-x)$ is strictly concave on $[0,1]$ and vanishes at $0$ and $1$, so among unit vectors $H(a)=\sum_jh(a_j^2)$ vanishes exactly at $\pm e_j$ and is largest exactly at the vectors $(\pm1,\dots,\pm1)/\sqrt n$, where it equals $-(n-1)\log(1-\frac1n)$. By (i), the ratio of the normalized volumes at $(e_1+\dots+e_n)/\sqrt n$ and at $(e_1+e_2)/\sqrt2$ has the derivative $\frac14\big(-(n-1)\log(1-\frac1n)-\log2\big)$ at the exponent $2$, which tends to $\frac14(1-\log2)$ as $n\to\infty$; this agrees with the derivative at $2$ of the limit of that ratio, which \citet[Remarks after Theorems~1.1 and~1.2]{koenig2024hyperplane} computed for sections and for projections. Thus (i) predicts the extremal hyperplanes near the exponent $2$: for projections of $B_q^n$ and for sections of $B_p^n$ alike, the coordinate hyperplanes give the largest volume and the diagonal ones the smallest below $2$, and the other way around above $2$. Of these eight statements (coordinate or diagonal hyperplanes, largest or smallest volume, exponents below or above $2$, for projections and for sections), six are known for all exponents on the relevant side of $2$ and in every dimension: for projections, all but the minimality of the diagonal projections for $q<2$ are due to \citet{barthe2002hyperplane}; for sections, the extremality of the coordinate sections follows from the monotonicity theorem of \citet{meyer1988sections}, and the minimality of the diagonal sections for $p<2$ is due to \citet{koldobsky1998application} (see the survey of \citet{nayar2023extremal}). The remaining two are the parts near $2$ of \cref{conj:ent,conj:sec}. Parts (ii) and (iii) prove both on ranges of exponents independent of the dimension. With \cref{thm:main}(A), the minimal projections of $B_q^n$ are thus determined by arguments that do not depend on the dimension for every $q\in[1,\frac43]\cup[1.9,2)$; the range $\frac43<q<1.9$, which contains the thresholds $q_0(n)$, is treated in each dimension separately (\cref{thm:three,thm:four,thm:five,thm:mid,thm:large} below). Likewise, with Theorem~1(A) of \citet{brazitikos2026dimension}, a section of $B_p^n$ of maximal volume is known in every dimension $n\ge3$ for every $p\in(2,\frac52]\cup[p_0,\infty)$. To our knowledge, for $2<p<p_0$ and $n\ge3$ the maximal sections had so far been identified only in the asymptotic sense of Theorem~1(B) of \citet{brazitikos2026dimension}; we determine a maximal section for every $p>2$ in every dimension $n\ge3$ (\cref{thm:secthree,thm:secfour,thm:secall} below). Since $H((e_1+e_2)/\sqrt2)=\log2$ is smaller than $-(n-1)\log(1-\frac1n)$ for $n\ge3$, with a gap of at least $\log\frac98$, part (i) also explains why $(e_1+e_2)^\perp$ is not minimal near $q=2$; that it is not minimal for any $q\in[1.6,2)$, in any dimension, is \cref{thm:threshold}(ii).
+
+--- [sec-intro.tex]
+Parts (ii) and (iii) are proved in the same way. For (ii) we use Haagerup's bound $\E\abs{\sum_ja_jX_j}\ge\sum_ja_j^2F_q(a_j^{-2})$ for unit vectors $a$ (with $F_q$ as in \eqref{eq:F} below), which is an equality at the diagonal vectors when $n$ is even, and two properties of $F_q$ that we prove for all $q\in[1.9,2)$ at once: $F_q$ is convex on $[2,\infty)$, with an explicit lower bound for $s^3F_q''(s)$, and on $[1,2]$ it lies above its tangent line at $s=3$. Convexity fails near $s=1$, which is why the tangent line is needed there. For odd $n$, Haagerup's bound misses the value at the diagonal by an amount of order $(C(2-q))^n$, and we compensate for it by an expansion to third order at the diagonal (\cref{sec:uniform}). For (iii) we use the bound for sections that goes back to Ball's proof of the cube slicing theorem (see \citep[Lemma~4]{brazitikos2026dimension}), which implies $\int_0^\infty\prod_j\tilde\psi(a_jv)\dd v\le\sum_{a_j\ne0}a_j^2G_p(a_j^{-2})$, where $\tilde\psi$ is the characteristic function of the density proportional to $e^{-\abs z^p}$, normalized to variance $1$, and $G_p(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v$. We prove that for all $p\in(2,\frac52]$ at once, $G_p$ is concave on $[2,\infty)$ and lies below its tangent line at $s=3$ on $[\frac54,2]$ (\cref{sec:sections}). The vectors with a coordinate $a_j^2\ge\frac45$, for which the tangent condition would be needed near $s=1$, are treated with a bound of \citet{barthe2001extremal}: $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})\le e^{(1/2-1/p)H(a)}$, which by (i) is sharp to first order at every $a$.
+
+--- [sec-intro.tex]
+\begin{proof}[Proof of \cref{thm:conj}, given \cref{thm:threshold,thm:three,thm:four,thm:five,thm:large,thm:mid}]
+  Let $n\ge3$. One of \cref{thm:three,thm:four,thm:five} (for $n=3,4,5$), \cref{thm:mid} (for $6\le n\le25$) and \cref{thm:large} (for $n\ge26$) gives a number in $(\frac43,2)$ such that the projection onto $(e_1+e_2)^\perp$ has minimal volume up to it, the diagonal projection has minimal volume from it on, and for $\frac43\le q<2$ the two projections have the same volume only there. By \cref{lem:unique}(i) this number is $q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}; so the conjecture holds in dimension $n$. The bound $q_0(n)<1.6$ is \cref{thm:threshold}(ii). The strict inequality $q_0(n)>\frac43+\frac1{50n}$ is part of \cref{thm:large} for $n\ge26$, and for $n\le25$ it follows from the values of $q_0(n)$ in \cref{thm:three,thm:four,thm:five} and \cref{tab:q0}, all of which exceed $1.35$. The limit is \cref{thm:threshold}(iii).
+\end{proof}
+
+--- [sec-intro.tex]
+\paragraph{Sections in every dimension.} By \cref{thm:near2}(iii) and Theorem~1(A) of \citet{brazitikos2026dimension}, only the exponents $\frac52<p<p_0$ remain open in \cref{conj:sec}, in each dimension. The argument for the last claim of \cref{thm:threshold}(ii), with Theorem~1(A) of \citet{brazitikos2026dimension} and Theorem~1.1 of \citet{koenig2024hyperplane}, shows that $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$ (\cref{rem:sections-threshold}), and the analog of \cref{thm:threshold}(iii) holds as well: $\limsup_{n\to\infty}n(p_0-p'(n))\le L_s=\numSecRateL\ldots$ (\cref{prop:sections-rate}), where $L_s$ is the ratio of the corresponding first-order quantities for sections at $p_0$. We settle the exponents $\frac52<p<p_0$ in every dimension, first for $n=3$ and $n=4$, and then for all $n\ge5$ at once; in particular $n(p_0-p'(n))\to L_s$.
+
+--- [sec-intro.tex]
+For $n\ge5$ the two candidate sections are compared only for $p\le26.3$; since $p'(n)<p_0<26.3$, this suffices for the uniqueness of the threshold (\cref{lem:unique}). For instance, $\numSecNFiveLo<p'(5)<\numSecNFiveHi$ and $\numSecNTenLo<p'(10)<\numSecNTenHi$. We follow the route of part (iii) of \cref{thm:near2}, now on $[\frac52,26.3]$ and with the dimension entering only through the classes $n=5,\dots,9$ and $n\ge10$ (\cref{sec:secn}). We enclose the characteristic function $\phi_p$ by the same Taylor models in the exponent as for $n=4$. Ball's function $G_p$ is concave on $[s_c,\infty)$ with $s_c\le\numSecNsqMax$, by a bound for its second derivative on cells and, for large $s$, by an expansion of $\log\phi_p$ at the origin. This and tangent lines below $s_c$ give the maximality of the diagonal section among the vectors with all coordinates small; for odd $n$ the loss of negative mass of $\phi_p^n$ away from the diagonal is controlled through the second derivative of $x\mapsto\log\abs{\phi_p(\sqrt x\,v)}$ on the lobes where $\phi_p$ is negative, and compensated by the quadratic growth of the gap between $G_p$ and its tangent lines. The vectors with a large coordinate are treated with Barthe's bound, and the intermediate ones with a bound in which the two largest coordinates enter exactly and the rest only through its total mass; near $(e_1+e_2)/\sqrt2$, where this bound loses its margin, an expansion in that mass shows that Ball's section is a local maximum uniformly in $n$, for $p\ge\numSecNEtwelveFrom$. Finally, the uniqueness of the crossing in every dimension follows from Taylor models of the diagonal sections and their derivatives in $p$ for $n<\numSecNSB$ and, for $n\ge\numSecNSB$, from a bound for the derivative in $p$ that is uniform in $n$.
+
+--- [sec-intro.tex]
+\Cref{fig:secthresholds} shows these thresholds against their limit; as for projections, they approach it slowly. With \cref{thm:conj} and the results of \citet{barthe2002hyperplane}, \citet{meyer1988sections} and \citet{koldobsky1998application} recalled after \cref{thm:near2}, \cref{thm:secall} completes the answer to the question of extremal hyperplanes for $B_p^n$, $1<p<\infty$, $p\ne2$, in every dimension $n\ge3$: in each of the eight cases (projections or sections, minimal or maximal volume, $p<2$ or $p>2$) a hyperplane of extremal volume is now known. The ranges of exponents in which the diagonal hyperplanes are extremal are the smallest in dimension three ($q_0(n)$ is largest, and $p'(n)$ smallest, at $n=3$), which gives the following dimension-free statement.
+
+--- [sec-intro.tex]
+\begin{corollary}
+  \label{cor:dimfree}
+  Let $1\le q<2$ and $p>2$.
+  \begin{enumerate}[label=(\roman*)]
+    \item The projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\le\frac43$, and the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\ge q_0(3)=1.59919298\ldots$
+    \item The section of $B_p^n$ by $(e_1+e_2)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\ge p_0=26.265\ldots$, and the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\le p'(3)=4.99821559\ldots$
+  \end{enumerate}
+\end{corollary}
+
+--- [sec-intro.tex]
+\begin{proof}
+  (i) The first claim for $q\le\frac43$ is \cref{thm:main}(A); for $\frac43<q<2$ we have $q_0(n)<q$ for large $n$ by \cref{thm:threshold}(iii), and then the diagonal projection is smaller by \cref{thm:conj}. For the second claim, $q_0(n)<q_0(3)$ for every $n\ge4$: by \cref{thm:four,thm:five} and \cref{tab:q0} for $n\le25$, and by \cref{thm:threshold}(ii) for $n\ge26$, as $\frac43+\frac{32}{15\cdot26-216}<1.52$. So for $q\ge q_0(3)$ the diagonal projection is minimal in every dimension by \cref{thm:conj}; for $1<q<q_0(3)$ it is larger than the projection onto $(e_1+e_2)^\perp$ in dimension three by \cref{thm:three}, and so it is for $q=1$, where the normalized volumes are $\E\abs{\varepsilon_1+\varepsilon_2+\varepsilon_3}/\sqrt3=\sqrt3/2$ and $\E\abs{\varepsilon_1+\varepsilon_2}/\sqrt2=1/\sqrt2$. (ii) For $p\ge p_0$ the first claim is Theorem~1(A) of \citet{brazitikos2026dimension}; for $2<p<p_0$ we have $p<p'(n)$ for large $n$, as $p'(n)\to p_0$, and then the diagonal section is larger by \cref{thm:secall}. For the second claim, $p'(3)<p'(4)<p'(n)$ for every $n\ge5$, since $p'(n)>\numSecNFiveLo$ for $5\le n\le\numSecNSBm$ and $p'(n)>\numSecNLargeLo$ for $n\ge\numSecNSB$ (\cref{thm:secall,prop:secn-cross}). So for $p\le p'(3)$ the diagonal section is maximal in every dimension, and for $p>p'(3)$ it is smaller than Ball's section in dimension three, by \cref{thm:secthree}.
+\end{proof}
+
+--- [sec-intro.tex]
+Two of the four dimension-free thresholds, $\frac43$ and $p_0$, are attained only as $n\to\infty$; the other two are attained in dimension three. \Cref{thm:secall,cor:dimfree} confirm the two conjectures of \citet{koenig2025maximal} recalled above: for $2<p<p_0$ a maximal section is given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in the dimensions $n$ with $p'(n)\le p$, which are finitely many since $p'(n)\to p_0$; and the diagonal hyperplane gives a maximal section in every dimension exactly for $2<p\le p'(3)$, where $p'(3)=4.998\ldots$ takes the place of the constant $4.3$ of the conjecture.
+
+--- [sec-intro.tex]
+\paragraph{Organization.} \Cref{sec:prelim} collects the facts about $X$, the lower bounds for $\E\abs S$ that we use, and the envelope lemma. \Cref{sec:proof} proves \cref{thm:khinchin}, and hence \cref{thm:main}, assuming six propositions that cover the different ranges of $q$ and of $a$. They are proved in \cref{sec:one} ($q$ close to $1$), \cref{sec:middle} (the bulk of the range) and \cref{sec:two} ($q$ close to $2$). \Cref{sec:first} proves part (i) of \cref{thm:near2}, \cref{sec:uniform} part (ii) and \cref{sec:sections} part (iii); \cref{sec:threshold} proves \cref{thm:threshold}, \cref{sec:three,sec:four,sec:five,sec:large,sec:mid} prove \cref{thm:three,thm:four,thm:five,thm:large,thm:mid}, from which \cref{thm:conj} follows as shown above, \cref{sec:secthree,sec:secfour,sec:secn} prove \cref{thm:secthree,thm:secfour,thm:secall}, and \cref{sec:computation} explains how the numerical inequalities are certified.
+
+--- [sec-large.tex]
+  Now we identify the minimal projections. For $1\le q\le q_n^-$ the projection onto $(e_1+e_2)^\perp$ has minimal volume, by \cref{thm:threshold}(i) (for $q\le\frac43$ by \cref{thm:main}(A)). For $q_n^-\le q\le1.9$, \cref{prop:large-min} and \eqref{eq:bn} show that the minimal normalized volume is $\min\{2^{1/2-1/q},N_q(d_n)\}$, the smaller of the normalized volumes of the projections onto $(e_1+e_2)^\perp$ and $d_n^\perp$; by the sign of $\mathcal D_n$, it is the first for $q\le q_*$ and the second for $q\ge q_*$. For $1.9\le q<2$ the projection onto $d_n^\perp$ is minimal by \cref{thm:near2}(ii), and for $q=2$ all projections have the same volume. So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and the two volumes differ for $q\in[\frac43,2)\setminus\{q_*\}$; since $q_*>q_n^-\ge\frac43$, \cref{lem:unique}(i) shows that $q_*$ is the only threshold and that $q_*=q_0(n)$.
+\end{proof}
+
+--- [sec-mid.tex]
+\begin{proof}[Proof of \cref{thm:mid}]
+  As in the proof of \cref{thm:large}. Since $683/512<4/3+1/1250\le4/3+1/(50n)$, the projection onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le\frac{683}{512}$ by \cref{thm:threshold}(i), and $1.3341\le4/3+1/(50n)$, so the proof of \cref{thm:threshold}(i) gives $\mathcal D_n>0$ on $[\frac43,1.3341]$; by \cref{thm:threshold}(ii), $\mathcal D_n<0$ on $[1.6,2)$. With \cref{prop:mid-cross}, $\mathcal D_n$ has exactly one zero $q_*$ in $[\frac43,2)$, it lies in the interval of \cref{tab:q0}, and $\mathcal D_n>0$ on $[\frac43,q_*)$, $\mathcal D_n<0$ on $(q_*,2)$. For $\frac{683}{512}\le q\le\nobreak1.9$, \cref{prop:mid-min} and \eqref{eq:bn} show that the minimal normalized volume is $T_n(q)$, attained by $(e_1+e_2)^\perp$ for $q\le q_*$ and by $d^\perp$ for $q\ge q_*$; for $1.9\le q<2$ the projection onto $d^\perp$ is minimal by \cref{thm:near2}(ii). So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and since $q_*>1.3341>\frac43$, \cref{lem:unique}(i) shows that $q_*$ is the only threshold and that $q_*$ is the number $q_0(n)$ defined after \cref{conj:ent}.
+\end{proof}
+
+--- [sec-mid.tex]
+On a window $Q$ we verify the hypotheses of (i) (\emph{mode A}; for odd $n$ see below) or of (ii) with $F(n)-\tau\ge c_2$ (\emph{mode B}, which gives $N_q(a)\ge2^{1/2-1/q}$ and is used below $q_0(n)$), for all $q\in Q$ at once, with $A(n,Q)$ from the list $0.50,0.52,0.54,0.55,0.56,\dots,0.64,0.66,0.68,0.70$: mode B, if it succeeds, with the largest value for which it succeeds, and otherwise mode A with the largest value for which that succeeds. (Mode B gives $N_q(d_n)\ge2^{1/2-1/q}$, as $1/\sqrt n<A$, so it can succeed only on windows below $q_0(n)$.) In terms of
+\[
+  G(s)=\frac\pi2\sqrt s\,F(s)=\int_0^\infty\big(1-\abs\varphi^s\big)\frac{\dd u}{u^2},\qquad I_k(s)=\int_0^\infty\abs\varphi^s\log^k\abs\varphi\,\frac{\dd u}{u^2},
+\]
+we have $G'=-I_1$, $G''=-I_2$, $I_k'=I_{k+1}$, and
+\begin{gather*}
+  \mathcal Q(s)=\frac\pi2s^{5/2}F''(s)=\frac34G(s)+sI_1(s)-s^2I_2(s),\\
+  \mathcal Q'=\frac14I_1-sI_2-s^2I_3,\qquad\mathcal Q''=-\frac34I_2-3sI_3-s^2I_4;
+\end{gather*}
+$I_k$ has the sign $(-1)^k$ and $\abs{I_k}$ is nonincreasing in $s$. All these integrals are computed at the two ends of $Q$ and interpolated in $\alpha$ with \eqref{eq:interp}, with the bounds for $\partial_\alpha^2$ of \cref{sec:rI} (for $y^s\abs{\log y}^k$ in place of $y^s$), on $[0,30]$; beyond, $\abs\varphi\le D/u$ (\cref{lem:decay}) and $y^s\abs{\log y}^k\le(k/e)^ky^{s-1}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Convexity.} On cells $[s_a,s_a+\frac14]$ covering $[\max\{3,n-3\},36]$ we bound $\mathcal Q$ from below by the larger of the two Taylor bounds from the ends of the cell, $\mathcal Q(s_a)+\mathcal Q'(s_a)h-\frac12Q_2h^2$ and the analogous one from $s_a+\frac14$, where $Q_2=\frac34\abs{I_2(s_a)}+3s_b\abs{I_3(s_a)}+s_b^2\abs{I_4(s_a)}\ge\abs{\mathcal Q''}$ on the cell; both are concave in $h$, so their minima over each of $32$ subintervals are attained at the ends. This gives lower bounds $f_i$ for $F''$ on the cells.
+  \item \emph{Mode A.} On the largest union $[s^\flat,s^\sharp]$ of consecutive cells around $n$ with $f_i>0$, $F\ge\ell_n$ by convexity (we require that it contain $[n-\eta,n+\eta]$, with $\eta=1$ for $n\le8$, $\eta=2$ for $9\le n\le16$ and $\eta=3$ for $n\ge17$). For $n\ge20$ we also use that $F-\ell_n\ge\frac{c_L}2(s-n)^2/(n^2s)\ge0$ on $[20,\infty)$, where $c_L$ is a lower bound for the constant $c(q)$ of \cref{prop:large-F}(a): the proof of \cref{lem:large-tangent}(ii) needs only $s^3F''\ge c$ on $[s_1,\infty)$, $s_1=20$, and $n,s\ge s_1$. The secants $S_\pm$ through $n,n\pm1$ satisfy $S_--\ell_n\ge\kappa_-(n-s)$ for $s\le n$ and $S_+-\ell_n\ge\kappa_+(s-n)$ for $s\ge n$, with $\kappa_\pm$ half the minimum of $f_i$ on $[n,n\pm1]$. On a grid of $s$ outside $[s^\flat,s^\sharp]$, up to $s=60$, we bound $F-S_\pm$ from below at the grid points and in between with the concavity of $G$, as in the proof of \cref{prop:large-F}(b). Beyond $s=60$, $F\ge g$, because $F$ is convex on $[20,\infty)$ by \cref{prop:large-F}(a), bounded, and tends to $g$ (as in \cref{sec:five}), and $\ell_n(s)\le F(n)+\sigma_R(s-n)$ with $\sigma_R=F(n+1)-F(n)<0$, so that $F-\ell_n\ge g-F(n)+\abs{\sigma_R}(s-n)$, which is nondecreasing.
+  \item \emph{Mode B.} The same with $L_0(s)=F(n)+\sigma_C(s-n)$, $\sigma_C=\frac12(F(n+1)-F(n-1))<0$, in place of $\ell_n$ and the secants, and without convexity; $\tau$ is the largest deficit of $F-L_0$ on $[A^{-2},\infty)$.
+\end{enumerate}
+
+--- [sec-secfour.tex]
+\begin{proof}[Proof of \cref{thm:secfour}]
+  We argue as in the proof of \cref{thm:secthree}. For $2<p\le\frac52$, by \cref{thm:near2}(iii), the maximal sections are exactly those by the hyperplanes $a^\perp$ with $a\in\{-1,1\}^4$, so $\mathcal E(p)>0$. For $p\ge26.3$ the section by $e_{12}^\perp$ is maximal by Theorem~1(A) of \citet{brazitikos2026dimension}, as $p_0<26.3$ (see the proof of \cref{thm:secthree}), and $\mathcal E(p)<0$: by the theorem of \citet{meyer1988sections}, $V_p(d)/\vol_3(B_p^3)$ is at most its limit $\vol_3(B_\infty^4\cap d^\perp)/\vol_3(B_\infty^3)=\frac43$ (the section of the cube $[-1,1]^4$ by $d^\perp$ has volume $16\cdot\frac23$, where $\frac23$ is the density at $0$ of $\frac12(U_1+\dots+U_4)$ for independent random variables $U_i$ uniform on $[-1,1]$), while $V_p(e_{12})/\vol_3(B_p^3)=2^{1/2-1/p}\ge2^{1/2-1/26.3}>\frac43+\numSecFourMP$. For $\frac52\le p\le26.3$, by symmetry and \cref{prop:secfour-max}, the maximal sections are exactly the images of the section by $d^\perp$ under permutations and changes of sign of the coordinates if $\mathcal E(p)>0$, those of the section by $e_{12}^\perp$ if $\mathcal E(p)<0$, and both if $\mathcal E(p)=0$. With \cref{prop:secfour-cross}, $\mathcal E$ has exactly one zero $p_*$ in $(2,\infty)$, $\mathcal E>0$ on $(2,p_*)$ and $\mathcal E<0$ on $(p_*,\infty)$, and $\numSecFourPflat<p_*<\numSecFourPsharp$. This is \cref{thm:secfour} with $p'(4)=p_*$, and the maximal sections for $p\le26.3$, including $p=p_*$, are those described above.
+\end{proof}
+
+--- [sec-secn.tex]
+\begin{proof}[Proof of \cref{thm:secall}]
+  Let $n\ge5$ and let $p'(n)$ be as in \cref{prop:secn-cross}. For $2<p\le\frac52$ the diagonal sections are maximal by \cref{thm:near2}(iii), and they are the only maximal ones. For $\frac52\le p\le p'(n)$ we have $V_n\ge1$, so $\Phi\le V_n$ on $\Delta_n$ by \cref{prop:secn-max}, and the section by $d_n^\perp$ is maximal; for $p'(n)\le p\le26.3$ we have $V_n\le1$ and $\Phi\le1$, so Ball's section is maximal. If $p\ne p'(n)$, then $V_n\ne1$, and by the strict inequality of \cref{prop:secn-max} the maximum of $\Phi$ is attained only at the permutations of $x_d$ (if $V_n>1$) or of $e$ (if $V_n<1$); as $x=(a_1^2,\dots,a_n^2)$, these are the unit vectors $a$ with all $\abs{a_j}=1/\sqrt n$, or with two coordinates $\pm1/\sqrt2$ and the others $0$. If $p=p'(n)$, then $V_n=1$ and the maximum is attained exactly at the permutations of $x_d$ and of $e$. For $p\ge26.3$ Ball's section is maximal by Theorem~1(A) of \citet{brazitikos2026dimension}, since $p_0<26.3$. On $(2,\frac52]$ the diagonal sections are the only maximal ones, so $V_n>1$ there, and by \cref{prop:secn-cross} the two sections have the same volume for $2<p\le26.3$ only at $p'(n)$. So \cref{conj:sec} holds in dimension $n$ with the threshold of \cref{prop:secn-cross}; since this threshold lies in $(2,26.3)$, \cref{lem:unique}(ii) shows that it is the only one and that it is the number $p'(n)$ defined after \cref{conj:sec}. As it holds in every dimension $n\ge3$ (by \cref{thm:secthree,thm:secfour} for $n=3,4$), \cref{prop:sections-rate} gives $n(p_0-p'(n))\to L_s$, and \cref{rem:sections-threshold} gives $p'(n)>p_0-650/n$ for $n\ge31$. Finally, $p'(3)<p'(4)<\numSecNFiveLo<p'(5)$ by \cref{thm:secthree,thm:secfour}, and the remaining claims are those of \cref{prop:secn-cross}.
+\end{proof}
+
+--- [sec-secn.tex]
+By \cref{lem:Gder}, which applies to $\phi$ up to the factor $\kappa_p$ and a change of scale, and for every exponent $p>2$ (its proof uses only \cref{lem:regs}, which holds on compact ranges of exponents),
+\begin{equation}
+  \mathcal Q(s):=-\frac{G''(s)}{\sqrt s}=\kappa_p\int_0^\infty\abs\phi^{s-2}\Big(\frac{\mathcal N_1}{4s}-\mathcal N_2^2\Big)\dd v,
+  \label{eq:secn-Q}
+\end{equation}
+with $\mathcal N_1$ and $\mathcal N_2$ as in \eqref{eq:N12}, for $\phi$. For $s\ge5$ let $\ell_s(t)=G(s)+G'(s)(t-s)$ be the tangent line of $G$ at $s$.
+
+--- [sec-secthree.tex]
+In this section we prove \cref{thm:secthree}. Throughout, $p>2$ is the exponent of the ball, $d$ and $e_{12}$ are as in \cref{sec:three}, $F=\{a\in S^2:a_1\ge a_2\ge a_3\ge0\}$, and
+\[
+  V_p(a)=\vol_2\big(B_p^3\cap a^\perp\big)\quad(a\in S^2),\qquad\mathcal E(p)=V_p(d)-V_p(e_{12}).
+\]
+The section by $e_{12}^\perp$ is the image of $B_p^2$ under a linear map of determinant $2^{1/2-1/p}$, so $V_p(e_{12})=2^{1/2-1/p}\vol_2(B_p^2)$, but $V_p(d)$ has no closed form. In dimension three we do not need the Fourier-analytic machinery of the previous sections: a section is a planar convex body, and its area is a one-dimensional integral of an elementary function, which can be enclosed in ball arithmetic together with its derivatives in the normal vector and in $p$. The proof has two parts.
+
+--- [sec-secthree.tex]
+\begin{proof}[Proof of \cref{thm:secthree}]
+  For $2<p\le\frac52$, \cref{thm:near2}(iii) says that the maximal sections are exactly the sections by the hyperplanes orthogonal to $(\pm1,\pm1,\pm1)$; in particular $\mathcal E(p)>0$. For $\frac52\le p\le26.3$: $V_p$ is invariant under permutations and sign changes of the coordinates, which map every unit vector into $F$, so by \cref{prop:secthree-max} the maximal sections are exactly the images of the section by $d^\perp$ if $\mathcal E(p)>0$, those of the section by $e_{12}^\perp$ if $\mathcal E(p)<0$, and both if $\mathcal E(p)=0$. For $p\ge26.3$, Theorem~1(A) of \citet{brazitikos2026dimension} shows that the section by $e_{12}^\perp$ is maximal, because $p\ge p_0$ for their threshold $p_0$: it is the only zero in $(2,\infty)$ of $\omega(p)=2^{1-2/p}-\frac6\pi\Gamma(1+\frac1p)^3/\Gamma(1+\frac3p)$ (the equation of \citet{oleszkiewicz2003comparison} in another form; see \citep[(4)]{brazitikos2026dimension} and \citep[Lemma~2.3]{koenig2025maximal}), and in ball arithmetic $\omega(4)<\numSecThreeGfour<0<\numSecThreeGcut<\omega(26.3)$, so that $p_0\in(4,26.3)$. Moreover, $\mathcal E(p)<0$ for $p\ge26.3$: by the theorem of \citet{meyer1988sections}, $V_p(d)/\vol_2(B_p^2)$ is nondecreasing in $p$, so it is at most its limit $\vol_2(B_\infty^3\cap d^\perp)/\vol_2(B_\infty^2)=3\sqrt3/4$ (the section of the cube $[-1,1]^3$ is a regular hexagon with side $\sqrt2$), while $V_p(e_{12})/\vol_2(B_p^2)=2^{1/2-1/p}\ge2^{1/2-1/26.3}>3\sqrt3/4+\numSecThreeMP$.
+
+--- [sec-secthree.tex]
+Below $\frac52$ and above $26.3$ the general results suffice, and the work is the range $[\frac52,26.3]$, which contains $p'(3)$. Numerically, $d$ is a strict local maximum of $V_p$ on the sphere for every $p$ in this range, while $e_{12}$ is one only from $p\approx4.3$ on, and near $p'(3)$ both are, with almost equal values. As in \cref{sec:three}, we treat neighborhoods of $d$ and $e_{12}$ by a local argument (\cref{sec:secthree-local}) and cover the rest of $F$ by boxes on which a linear lower bound suffices (\cref{sec:secthree-box}); both rest on a planar formula for $V_p$ (\cref{sec:secthree-planar}).
+
+--- [sec-sections.tex]
+In this section we prove \cref{thm:near2}(iii). The argument is that of \cref{sec:uniform}, with Ball's function in place of Haagerup's, and we describe the changes. As in \cref{sec:first}, $r$ denotes the exponent of the ball, the $p$ of \cref{thm:near2}(iii). Let $2<r\le\frac52$,
+\[
+  \alpha=\tfrac1r\in[\tfrac25,\tfrac12),\qquad\eta=\tfrac12-\alpha\in(0,\tfrac1{10}],
+\]
+let $\tilde\psi=\tilde\psi(\cdot\,;\alpha)$ be the characteristic function of $\tilde Z$ (\cref{sec:first}), $E(v)=e^{-v^2/2}$, $D=\tilde\psi-E$ and $D_j=\partial_v^jD$, and let $\mathcal N_1$, $\mathcal N_2$ be defined by \eqref{eq:N12} with $\tilde\psi$ in place of $\psi$. With $\Delta_n$ and $x_d$ as in \cref{sec:uniform}, let
+\[
+  \tilde\Phi(x)=\int_0^\infty\tilde P_x(u)\dd u,\qquad\tilde P_x(u)=\prod_{j=1}^n\tilde\psi\big(\sqrt{x_j}\,u\big)\qquad(x\in\Delta_n).
+\]
+By \eqref{eq:secvol} and \eqref{eq:Nsfourier}, the normalized volume of $B_r^n\cap a^\perp$ is $\tilde\Phi(x)/(\pi f_{\tilde Z}(0))$ for a unit vector $a$ and $x=(a_1^2,\dots,a_n^2)$. So \cref{thm:near2}(iii) is the statement that for every $n\ge3$ and every $\alpha\in[\frac25,\frac12)$,
+\begin{equation}
+  \tilde\Phi(x)<\tilde\Phi(x_d)\qquad\text{for every }x\in\Delta_n\setminus\{x_d\}.
+  \label{eq:unifsec}
+\end{equation}
+Ball's function of $\tilde Z$ is
+\[
+  G(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v=\int_0^\infty\abs{\tilde\psi(t/\sqrt s)}^s\dd t\qquad(s\ge1),
+\]
+which is finite because $\abs{\tilde\psi(v)}\le C\min\{1,v^{-2}\}$ by \cref{lem:regs}. At $\alpha=\frac12$, $G$ and $\tilde\Phi$ are constant, equal to $\sqrt{\pi/2}$. By \cref{prop:firstsec} and the value $1$ of the logarithmic derivative in $\alpha$ of $f_{\tilde Z}(0)$ at $\alpha=\frac12$, for even $n$
+\[
+  G(n)=\tilde\Phi(x_d)=\sqrt{\frac\pi2}\,\Big(1+\eta\Big((n-1)\log\frac n{n-1}-1\Big)\Big)+O(\eta^2).
+\]
+The coefficient of $\eta$, as a function of a real variable $s\ge1$ in place of $n$, is concave, with second derivative $-\sqrt{\pi/2}\,s^{-2}(s-1)^{-1}$. The two properties of $G$ that we prove, uniformly in $\alpha$, are concavity on $[2,\infty)$, and, on $[\frac54,2]$, that $G$ lies below its tangent line at $s=3$; near $s=1$ the margin of the latter becomes very small as $r$ approaches $\frac52$ (numerically, it fails for $r\ge2.55$), and vectors with a coordinate $a_j^2\ge\frac45$ are treated with a bound of Barthe instead. Numerically, this route reaches up to about $r=2.9$, where the concavity of $G$ at $s=2$ is lost.
+
+--- [sec-sections.tex]
+\begin{proof}
+  As for \cref{lem:Fder}, from $G(s)=\int_0^\infty e^{s\ell(t/\sqrt s)}\dd t$ with $\ell=\log\abs{\tilde\psi}$ and $\dd t=\sqrt s\dd v$. Domination: by \cref{lem:regs}, $\abs{\tilde\psi^{(k)}(v)}\le C\min\{1,v^{-2}\}$ for $k\le2$, so $\mathcal N_1=O(v^{-2})$, $\mathcal N_2=O(v^{-1})$, $\mathcal N_2^2=O(v^{-2})$ and $\abs{\tilde\psi}^s\abs{\log\abs{\tilde\psi}}\le C\abs{\tilde\psi}^{3/4}=O(v^{-3/2})$ for $s\ge1$, while near $v=0$, $\mathcal N_1$ and $\mathcal N_2$ are $O(v^4)$. Boundedness: there are $\kappa>0$, $v_0>0$ and $\rho<1$ with $\abs{\tilde\psi(v)}\le e^{-\kappa v^2}$ for $v\le v_0$ and $\abs{\tilde\psi(v)}\le\rho$ for $v\ge v_0$, since $\tilde Z$ has a density and variance $1$; so $G(s)\le\sqrt{\pi/(4\kappa)}+\sqrt s\,\rho^{s-1}\int_0^\infty\abs{\tilde\psi}\dd v$.
+\end{proof}
+
+--- [sec-sections.tex]
+\begin{proof}
+  This is \cref{lem:tangent} for the function $-G$, which by \cref{prop:cvxsec} and \cref{lem:Gder} is strictly convex and bounded on $[2,\infty)$: its derivative is nonpositive and tends to $0$, so $G'(s)=\int_s^\infty(-G'')$ is positive. For (ii) and $s\le3$, $\tilde\ell_n(3)\ge G(3)$ and $G'(n)\le G'(3)$ give $\tilde\ell_n(s)\ge G(3)+G'(3)(s-3)$.
+\end{proof}
+
+--- [sec-sections.tex]
+For $x\in\Delta_n$ with $x_j<\frac45$ for every $j$, let $k(x)$ and $w=x-x_d$ be as in \cref{sec:uniform}. The function $\tilde{\mathcal G}(x)=\sum_{x_j>0}x_j\,{(\tilde\ell_n-G)(s_j)}$ is nonnegative because every $s_j>\frac54$. As in \eqref{eq:key}, \cref{lem:ballsec,lem:tangentsec} give
+\begin{equation}
+  \tilde\Phi(x_d)-\tilde\Phi(x)\ge G'(n)\big(n-k(x)\big)+\tilde{\mathcal G}(x)-\tilde\delta_n,
+  \label{eq:keysec}
+\end{equation}
+and if $k(x)=n$, every $x_j\le\frac12$ and $-t^3G''(t)\ge c\eta$ for $t$ between $n$ and every $s_j$, then $\tilde{\mathcal G}(x)\ge\frac{c\eta}2\abs w^2$. For even $n$, where $\tilde\delta_n=0$, \eqref{eq:unifsec} follows: if $x_j\ge\frac45$ for some $j$, from \cref{lem:largecoord}, and otherwise exactly as in \cref{sec:uniform}, from \eqref{eq:keysec} and \cref{lem:tangentsec}.
+
+--- [sec-sections.tex]
+For odd $n$, $\tilde\Phi$ is three times continuously differentiable in the relative interior of $\Delta_n$, with derivatives computed under the integral sign: by \cref{lem:regs}, the $k$-th derivative of $\tilde\psi(\sqrt{x_j}\,u)$ in $x_j$ is at most $C(1+u)^k\min\{1,u^{-2}\}$, locally uniformly in $x_j>0$, so each derivative of order at most three of $\tilde P_x(u)$ in $x$ is at most $C(1+u)^3\min\{1,u^{-2n}\}=O(\min\{1,u^{-3}\})$, locally uniformly in $x$. The proofs of \cref{lem:hess,lem:third} apply verbatim, with the measure $\dd u=\sqrt n\dd v$, and give $\mathrm D\tilde\Phi(x_d)[w]=0$ and $\mathrm D^2\tilde\Phi(x_d)[w,w]=-\tilde\lambda_n\abs w^2$ for $\sum_jw_j=0$, where
+\[
+  \tilde\lambda_n=\frac{n^{5/2}}4\int_0^\infty\tilde\psi^{n-2}\mathcal N_1\dd v\ge n^{7/2}\tilde{\mathcal Q}(n)-\frac{n^{5/2}}2\,\tilde C_n,\qquad\tilde C_n=\int_{\{\tilde\psi<0\}}\abs{\tilde\psi}^{n-2}\abs{\mathcal N_1}\dd v,
+\]
+and, with $T_1$ and $T_2$ as in \cref{sec:uniform} for $D=\tilde\psi-E$, a direct expansion gives $\mathcal N_1=4(T_1^2-\tilde\psi T_2)$ (the formulas for $T_1$ and $T_2$ give $0$ when $D$ is replaced by $E$, so they may be applied to $\tilde\psi$ instead of $D$); hence also
+\[
+  \tilde\lambda_3=9\sqrt3\int_0^\infty\big(T_1^2\tilde\psi-T_2\tilde\psi^2\big)\dd v.
+\]
+With $f_B$ and $f_S$ as in \cref{sec:uniform} but with bounds over $\alpha\in[\frac25,\frac12]$, $\partial_\eta=-\partial_\alpha$ in place of $\partial_\alpha$ and $\frac1{10}$ in place of $\eta_2$,
+\[
+  \abs{\mathrm D^3\tilde\Phi(z)[w,w,w]}\le\eta\,\tilde c_3(n,\varepsilon)\abs w^3,\qquad\tilde c_3(n,\varepsilon)=\sqrt n\int_0^\infty\min\{f_B(t),f_S(t)\}\dd t,
+\]
+for $z$ with $\abs{nz_m-1}\le\varepsilon$; again $\tilde c_3(n,\varepsilon)$ is nondecreasing in $\varepsilon$.
+
+--- [sec-sections.tex]
+\emph{Proof of \eqref{eq:unifsec} for odd $n$.} If $x_j\ge\frac45$ for some $j$, \eqref{eq:unifsec} follows from \cref{lem:largecoord} and (C1). Otherwise, this is the proof in \cref{sec:uniform}, with $\Phi(x)-\Phi(x_d)$, $F-\ell_n$, $\abs{F'(n)}$, $\delta_n$ and $\lambda_n$ replaced by $\tilde\Phi(x_d)-\tilde\Phi(x)$, $\tilde\ell_n-G$, $G'(n)$, $\tilde\delta_n$ and $\tilde\lambda_n$, and \eqref{eq:keysec}, \cref{lem:tangentsec,prop:oddsec} in place of \eqref{eq:key}, \cref{lem:tangent,prop:odd}. In the last step, for $0<\abs w\le \rho_n$,
+\[
+  \tilde\Phi(x_d)-\tilde\Phi(x)=\frac{\tilde\lambda_n}2\abs w^2-\frac16\mathrm D^3\tilde\Phi(z)[w,w,w]\ge\frac{\abs w^2}6\big(3\tilde\lambda_n-\eta\,\tilde c_3(n,\varepsilon_n)\,\rho_n\big)>0.\qquad\qed
+\]
+
+--- [sec-sections.tex]
+The programs are \texttt{cvx\_sec.py}, \texttt{tangent\_sec.py} and \texttt{oddn\_sec.py}, which follow those of \cref{sec:unifcomp}; we list the differences.
+
+--- [sec-sections.tex]
+\emph{The characteristic function.} The moment series is
+\[
+  \tilde\psi(v)=\sum_{k\ge0}(-1)^k\frac{\tilde\mu_{2k}v^{2k}}{(2k)!},\qquad\tilde\mu_{2k}=\E\tilde Z^{2k}=\frac{\Gamma((2k+1)\alpha)}{\Gamma(\alpha)\tilde m_2^k},
+\]
+and the Taylor coefficients in $\eta$ of the terms with $k>40$ are bounded with Cauchy's estimates on the disk of radius $\frac1{10}$ around $\eta$. The density of $\abs{\tilde Z}$ is $Ae^{-Bx^r}$ with $A=\sqrt{\tilde m_2}/\Gamma(1+\alpha)$ and $B=\tilde m_2^{r/2}$. For $j\ge0$ and $v>0$, one integration by parts gives
+\[
+  \tilde\psi^{(j)}(v)=\mathrm{Re}\,\frac{i^{j+1}}v\int_0^\infty e^{ivx}h_j(x)\dd x,\qquad h_j(x)=\big(jx^{j-1}-rBx^{j+r-1}\big)Ae^{-Bx^r},
+\]
+and, as in \cref{lem:contour}, the path can be moved to the ray $\arg x=\omega=\frac\pi6$, since $r\omega\le\frac{5\pi}{12}<\frac\pi2$. The integral over $[10^{-10},14]$ is computed with the integrator of \citet{johansson2018numerical}, and the two tails are bounded as in \cref{lem:tails}, whose proof applies to each of the two terms of $h_j$ with the following changes. A term has the form $\hat Ax^\gamma e^{-Bx^r}$, with $(\hat A,\gamma)=(jA,\,j-1)$, present only for $j\ge1$, or $(\hat A,\gamma)=(rBA,\,j+r-1)$. So $r$ takes the place of $p$, the exponent $\gamma\ge0$ that of $p-2$, and $\log\hat A$ that of $\log A$; the Taylor coefficients of $\gamma$ replace the $p_i$ where it comes from the power $x^{p-2}$, that is, in the terms $\abs{p_i}\omega/\ell_0+\abs{p_i}$ of $\hat c_i$ and $\abs{p_i}$ of $G_i$. For $t\le t_0$ the proof uses only $t^\gamma\le1$ and $t^r\le t^2$, which hold because $\gamma\ge0$ and $r\ge2$. For $t\ge T$ it uses $t^\gamma\le t^{\gamma_M}$ and the bound $t^{r_M+i}G_i$ for the modulus of the $i$-th Taylor coefficient of the logarithm of the integrand, and we use $t^r\ge t^{r_m}$ instead of $t^p\ge t^2$, where $\gamma_M$ and $r_M$ are the largest values of $\gamma$ and $r$ on the interval of exponents and $r_m\ge2$ is the smallest value of $r$. The bound for the tail beyond $T$ is therefore that of \cref{lem:tails} with $\sup\hat A$ in place of $A_M$, with $M_k=\gamma_M+k(r_M+1)$ and $b=B_m\cos(r_M\omega)$, and with $\int_T^\infty t^{M_k}e^{-bt^{r_m}}\dd t=\Gamma\big(\frac{M_k+1}{r_m},bT^{r_m}\big)/\big(r_mb^{(M_k+1)/r_m}\big)$ as its last factor. As in \cref{lem:farj}, for $\lambda=v/2\ge3$ and $\alpha\in[\frac25,\frac12]$,
+\[
+  \abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le\frac1v\Big(\frac{U_0}{\lambda^j}+\frac{W_0+W_1\log\lambda}{\lambda^{j+2}}+\frac{X_0+X_1\log\lambda}{\lambda^{j+4}}\Big)
+\]
+with the constants of \cref{tab:farsec}. Hence $\abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le c_jv^{-\sigma_j}\log v$ for $v\ge400$, where $\sigma_0=3$, $\sigma_1=2$, $\sigma_2=3$, $\sigma_3=4$, and the constants $c_j$ are also given in \cref{tab:farsec}. Near $v=0$, $\abs{\log(\tilde\psi/E)}\le\numSecNearCr\,\eta$ on the complex disk $\abs v\le0.8$, and $\log\tilde\psi=-v^2/2-\tilde\theta v^4/8+O(v^6)$ with $\tilde\theta=1-\tilde\mu_4/3$ and $\tilde\theta/\eta\in[\numSecThetaLo,\numSecThetaHi]$.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:cvxsec}(a).} The range of $\eta$ is split into \numSecBoxes{} boxes: $[0,1/1024]$, where all bounds are proportional to $\eta$, followed by intervals whose endpoints grow by the factor $5/4$, up to $1/10$, those wider than $1/256$ being cut into the fewest equal parts of width at most $1/256$. The scheme of \cref{prop:cvx}(a) applies with the measure $\dd v$ in place of $v^{-2}\dd v$, and with one refinement: the coefficient of order $0$ in $\eta$ of the integrand, and that of its derivative in $s$, are enclosed on each cell by a centered form in $v$ (their value at the center plus the half-length of the cell times a bound for their $v$-derivative). The enclosure over the whole cell overestimates by an amount that is not small compared with $\eta$, and does not decrease with the width of the box. Since our bounds for the integrand now decay only like $v^{-2}\log^2v$ (for $s$ close to $2$), the bounds $L_j$ for $\abs{\partial_\eta D_j}$ on the cells of $[12,400]$ are taken over eight subintervals of $[0,\frac1{10}]$, and beyond $400$ we use the decay $c_jv^{-\sigma_j}\log v$ and $\int_V^\infty v^{-\sigma}\log^kv\dd v=\Gamma(k+1,(\sigma-1)\log V)/(\sigma-1)^{k+1}$. For $s\ge4096$ we use the substitution $t=v\sqrt s$, which gives $s^{7/2}\tilde{\mathcal Q}(s)\ge\numSecCvxLarge\,\eta$. The smallest lower bound for $s^{7/2}\tilde{\mathcal Q}/\eta$ is \numSecCvxMin{}, for $\eta$ close to $\frac1{10}$ and $s$ between $300$ and $500$, where the cruder bounds on $[12,400]$ matter most; on the cell $[2,2.08]$ the smallest lower bound is \numSecCvxTwo{}.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:cvxsec}(b).} By \cref{lem:Gder}, and since $G$ is constant at $\alpha=\frac12$,
+\begin{gather*}
+  G(3)+G'(3)(s-3)-G(s)=\int_0^\infty\big(\tilde g_s(\abs{\tilde\psi})-\tilde g_s(E)\big)\dd v,\\
+  \tilde g_s(y)=-\sqrt s\,y^s+\frac{\sqrt3\,(3+s)}6\,y^3-\sqrt3\,(3-s)\,y^3\log y,
+\end{gather*}
+and the scheme is that of \cref{prop:cvx}(b), with $24$ cells of width $\frac1{32}$ in $s$. The smallest certified margin is \numSecTanMin{}. Near $s=1$ the margin is much smaller (numerically about $0.013\,\eta$ at $s=1$ for $r=\frac52$, and negative for $r\ge2.55$), because $\tilde\psi(v)$ decays only like $v^{-r-1}$ (the density of $\tilde Z$ has the singularity $\abs z^r$ at $0$), so that for $s$ close to $1$ the tail of $\abs{\tilde\psi}^s$ costs a large part of the margin; this is why vectors with a large coordinate are treated with \cref{lem:largecoord}.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:oddsec}.} For the last inequality of (C1) we use $\pi f(0)\ge\numSecPif$ for $\alpha\in[\frac25,\frac12]$. Otherwise we proceed as for \cref{prop:odd}, with $\tilde\delta_n$ and $\tilde C_n$ bounded on the cells of $[0,400]$ and with the decay of the far bounds beyond. The bounds for $\abs{\partial_\eta D_j}$, $\abs{\partial_\eta T_k}$ and $\abs{\partial_\eta D_{[k]}}$ are taken over $40$ subintervals of $[0,\frac1{10}]$ on the cells of $[0,\frac32]$, where the moment series is used, over $64$ on those of $[\frac32,6]$, and over $8$ beyond: with eight subintervals the bound for $\abs{\partial_\eta T_3}$ is more than $20$ times larger near $v=\frac32$, and $6$ times larger near $v=2$, because the remainder of the expansion in $\eta$ at the midpoint, the only part evaluated over the whole interval, is large there. For $n=3$ and $\eta\ge\frac1{16}$ we also bound $\tilde\lambda_3$ from below directly, by its formula in terms of $T_1$ and $T_2$. With $g=T_2\tilde\psi^2-T_1^2\tilde\psi$, the integral of $g$ over each cell of $[0,6]$ is enclosed by its value at the center times the length, plus or minus $h^2\sup\abs{g'}$ ($h$ the half-length); beyond $6$ we use $g=\tilde\psi_{[2]}\tilde\psi^2-\tilde\psi_{[1]}^2\tilde\psi$ (the same function, written with the $\tilde\psi_{[k]}$ of \cref{sec:uniform}) and $\abs g\le b_2M^2+b_1^2M$. This gives $\tilde\lambda_3\ge\numSecLamThree\,\eta$, while the lower bound for $\tilde\lambda_3$ in terms of $\tilde{\mathcal Q}(3)$ and $\tilde C_3$, with $\tilde C_3$ estimated as for \cref{prop:odd}, is about four times smaller near $\eta=\frac1{10}$. The integral defining $\tilde c_3$ is taken over cells in $t$ up to $400$; for $t\ge400$ every $v_m$ is at least $300$, and there every factor in $f_B$ is at most a constant times $v^{-1}\log v$ (the far bounds at $V=300$), so that $f_B(t)$ is at most a constant times $(\log(\sqrt{1-\varepsilon}\,t)/(\sqrt{1-\varepsilon}\,t))^3$. For instance $\tilde c_3(3,0.05)\le\numSecCthreeA$. For $n\ge17$, $\tilde c_3(n,0.05)\le\numSecOddKu\,n^6$, and since now $\tilde\delta_{n+2}/\sqrt{n+2}\le\mu^2\tilde\delta_n/\sqrt n$, the three inequalities for the monotonicity in $n$ become
+\[
+  \Big(1+\frac2{17}\Big)^{5/2}\mu^2<1,\qquad\Big(1+\frac2{17}\Big)^{25/4}\mu<1,\qquad\Big(1+\frac2{17}\Big)^{5/2}(\eta\sup L_0)^2<1,
+\]
+with $\mu\le\numSecOddMu$; the smallest margin at $n=17$ is a factor of \numSecOddTail{}.
+
+--- [sec-threshold.tex]
+\begin{remark}
+  \label{rem:sections-threshold}
+  The argument for the last claim of (ii) applies to sections as well. For $n\ge3$ let $p'(n)$ be the smallest $r>2$ such that the section of $B_p^n$ by Ball's hyperplane $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$. It exists: the set $R$ of such $r$ contains $p_0$, by Theorem~1(A) of \citet{brazitikos2026dimension}; it contains no $r\le\frac52$, because for $2<p\le\frac52$ Ball's hyperplane is not maximal, by \cref{thm:near2}(iii), as $e_1+e_2$ is not a multiple of a vector $(\pm1,\dots,\pm1)$ when $n\ge3$; and $R$ is closed, because the volume of each section, and hence the maximal volume, depends continuously on $p$. So $\frac52<p'(n)\le p_0$. By Theorem~1.1(a) of \citet{koenig2024hyperplane}, for $5\le p<p_0$ and $n\ge650/(p_0-p)$ the diagonal section of $B_p^n$ is larger than the section by $(e_1+e_2)^\perp$. For $n\ge31$ the exponent $p_1=p_0-650/n$ satisfies $p_1\ge5$, because $650/31<21.2<p_0-5$, so Ball's hyperplane is not maximal at $p_1$, and $p'(n)>p_1$. Hence $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$.
+\end{remark}
+
+--- [sec-threshold.tex]
+The thresholds $q_0(n)$ and $p'(n)$ are the only candidates for the thresholds of \cref{conj:ent,conj:sec}. The following lemma shows that it suffices to compare the two candidate hyperplanes on $[\frac43,2)$, respectively on $(2,26.3]$, to prove that these thresholds are unique.
+
+--- [sec-threshold.tex]
+\begin{lemma}[Uniqueness of the thresholds]
+  \label{lem:unique}
+  Let $n\ge3$.
+  \begin{enumerate}[label=(\roman*)]
+    \item Suppose that for some $q_*\in(\frac43,2)$ the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_*$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_*\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_*$. Then $q_*=q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}.
+    \item Suppose that for some $p_*\in(2,26.3)$ the section of $B_p^n$ by $(e_1+\dots+e_n)^\perp$ has maximal volume for $2<p\le p_*$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p_*$, and for $2<p\le26.3$ these two sections have the same volume only at $p=p_*$. Then $p_*=p'(n)$, and no other number has the property required of the threshold in \cref{conj:sec}.
+  \end{enumerate}
+\end{lemma}
+
+--- [sec-threshold.tex]
+\begin{proof}
+  Two projections that both have minimal volume at the same exponent have the same volume, and so do two sections that both have maximal volume.
+
+--- [sec-threshold.tex]
+  (i) Let $t\ne q_*$ be a real number such that the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $q\in(t,2]$ and the projection onto $(e_1+e_2)^\perp$ for every $q\in[1,2]$ with $q\le t$. If $t<q_*$, both projections have minimal volume for every $q$ in the interval $(\max\{t,\frac43\},q_*)$, which is not empty because $q_*>\frac43$. If $t>q_*$, both have minimal volume for every $q$ in the nonempty interval $(q_*,\min\{t,2\})$. In both cases the two volumes agree at some $q\in[\frac43,2)$ other than $q_*$, which contradicts the hypothesis. Moreover, the projection onto $(e_1+e_2)^\perp$ has minimal volume on $[1,q_*]$, so $q_0(n)\ge q_*$; and it does not have minimal volume at any $q\in(q_*,2)$, since there the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume and a different volume. So $q_0(n)=q_*$.
+
+--- [sec-threshold.tex]
+  (ii) Let $t\ne p_*$ be a real number such that the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $p\in(2,t]$ and the section by $(e_1+e_2)^\perp$ for every $p>2$ with $p\ge t$. If $t<p_*$, both sections have maximal volume for every $p$ in the nonempty interval $(\max\{t,2\},p_*)$. If $t>p_*$, both have maximal volume for every $p$ in the interval $(p_*,\min\{t,26.3\})$, which is not empty because $p_*<26.3$. In both cases the two volumes agree at some $p\in(2,26.3]$ other than $p_*$, a contradiction. Moreover, the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge p_*$, so $p'(n)\le p_*$; and it does not have maximal volume at any $p\in(2,p_*)$, since there the section by $(e_1+\dots+e_n)^\perp$ has maximal volume and a different volume. So $p'(n)=p_*$.
+\end{proof}
+
+--- [sec-threshold.tex]
+\subsection{The section thresholds for large \texorpdfstring{$n$}{n}}
+\label{sec:sections-rate}
+
+--- [sec-threshold.tex]
+The rate in \cref{thm:threshold}(iii) has a counterpart for sections, with $p_0$ in place of $\frac43$ and Ball's function in place of Haagerup's. In this subsection $p>2$ is the exponent of the ball, $\alpha=1/p$, and $\tilde Z$, $\tilde\psi$ and $\tilde N$ are as in \cref{sec:first}; by \eqref{eq:secvol} and \eqref{eq:Nsfourier}, $\tilde N(a,\alpha)$ is the normalized volume $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})$ of the section by $a^\perp$ for a unit vector $a$. Let $d_n=(e_1+\dots+e_n)/\sqrt n$ and
+\[
+  \tilde g(\alpha)=\frac1{\sqrt{2\pi}\,f_{\tilde Z}(0)}=2\Gamma(1+\alpha)\Big(\frac{\Gamma(\alpha)}{2\pi\Gamma(3\alpha)}\Big)^{1/2},\qquad\kappa_4(\alpha)=\E\tilde Z^4-3=\frac{\Gamma(5\alpha)\Gamma(\alpha)}{\Gamma(3\alpha)^2}-3,
+\]
+the limit of the normalized diagonal sections (\cref{lem:secdiag} below) and the fourth cumulant (excess kurtosis) of $\tilde Z$. Ball's section, by the hyperplane orthogonal to $e_{12}=(e_1+e_2)/\sqrt2$, has normalized volume $\tilde N(e_{12},\alpha)=2^{1/2-\alpha}$, and the equation of \citet{oleszkiewicz2003comparison} for $p_0$ is $\Delta(p_0)=0$, where
+\[
+  \Delta(p)=\tilde g(1/p)-2^{1/2-1/p}
+\]
+(squared, it is the equation $\omega(p)=0$ in the proof of \cref{thm:secthree}, since $\Gamma(\alpha)/\Gamma(3\alpha)=3\Gamma(1+\nobreak\alpha)/\Gamma(1+\nobreak3\alpha)$). So $p_0$ is the only zero of $\Delta$ in $(2,\infty)$ \citep[(4)]{brazitikos2026dimension}, \citep[Lemma~2.3]{koenig2025maximal}, and $\Delta>0$ on $(2,p_0)$, as $\omega(4)<0$. Up to the factor $2^{1/2-1/p_0}$, $\Delta'(p_0)$ is the derivative at $p_0$ of the limit of the ratio of the diagonal sections to Ball's section, which \citet[Remark~(a) after Theorem~1.1]{koenig2024hyperplane} gives as about $-1/1316$.
+
+--- [sec-threshold.tex]
+By \cref{thm:secthree,thm:secfour,thm:secall}, for every $n\ge3$ the two sections have the same volume at exactly one exponent in $(2,26.3]$, which is $p'(n)$; so $p_\times(n)$ exists for every $n\ge3$ and $p'(n)=p_\times(n)$, so that $n(p_0-p'(n))\to L_s$. In floating point, which is not used in any proof, the crossings $p_\times(n)$ give $n(p_0-p_\times(n))$ about $64$ for $n=3$ and $183$ for $n=100$ (\cref{sec:secthree}), increasing toward $L_s=195.0\ldots$; these approximate crossings, for eleven values of $n$ from $3$ to $100$, are listed in \file{results/explore_secn.txt}. For projections, the corresponding constant is $L=0.457\ldots$ in the variable $q$ (\cref{thm:threshold}(iii)), where the threshold is approached from above rather than from below.
+
+
+==============================================================================================================
+NEW OR CHANGED BLOCKS OF PART I
+==============================================================================================================
+--- [main.tex]
+\title{Minimal hyperplane projections of \texorpdfstring{$\ell_{\!p}$}{l\_p} balls}
+\runningtitle{Minimal projections of $\ell_{\!p}$ balls}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Preprint}}
+
+--- [main.tex]
+\begin{abstract}
+  We determine, in every dimension $n\ge3$, a hyperplane projection of least volume of the unit ball $B_q^n$ of $\ell_{\!q}^n$ for every $1<q<2$. This proves a conjecture of Eskenazis, Nayar and Tkocz: in each dimension there is a unique threshold $q_0(n)$ at which the minimal projection switches from the projection onto $(e_1+e_2)^\perp$ to the projection onto the hyperplane orthogonal to the main diagonal. With earlier results of Barthe and Naor, hyperplane projections of minimal and of maximal volume are now known for every $1<q<\infty$ in every dimension. The thresholds satisfy $q_0(n)=4/3+L/n+o(1/n)$ with an explicit constant $L\approx0.457$, and we locate them in low dimensions, for instance $q_0(3)=1.59919298\ldots$ Hence the diagonal hyperplane gives a minimal projection in every dimension exactly for $q_0(3)\le q<2$. We also prove the sharp $L_1$--$L_2$ Khinchin inequality for the variables $\varepsilon Y^{1-1/q}$, $Y\sim\mathrm{Gamma}(1/q)$, whose dimension-free threshold is exactly $4/3$; it gives the minimal projections for $q\le4/3$ in all dimensions at once, and was obtained independently in recent preprints of Eriksson. We show that for $1.9\le q<2$ the diagonal hyperplanes are the only ones that give a minimal projection, in every dimension. The proofs combine the Fourier-analytic method of Haagerup and Ball with an induction on the dimension and the monotonicity theorem of Barthe and Naor. They are computer-assisted: explicit inequalities are verified on covers of compact parameter sets, mostly in interval arithmetic and partly in floating-point arithmetic with bounds on the rounding errors. A companion paper treats the hyperplane sections of largest volume.
+\end{abstract}
+
+--- [main.tex]
+{\small\noindent\textit{2020 Mathematics Subject Classification.} 52A40 (primary); 52A20, 52A38, 60E15, 65G30 (secondary).\par\noindent\textit{Keywords.} Hyperplane projections, $\ell_{\!p}$ balls, Khinchin inequality, computer-assisted proof, interval arithmetic.\par}
+
+--- [main.tex]
+\input{sec-intro}
+\input{sec-prelim}
+\input{sec-proof}
+\input{sec-one}
+\input{sec-middle}
+\input{sec-two}
+\input{sec-first}
+\input{sec-uniform}
+\input{sec-threshold}
+\input{sec-three}
+\input{sec-four}
+\input{sec-five}
+\input{sec-large}
+\input{sec-mid}
+\input{sec-computation}
+
+--- [main.tex]
+% This heading stays on the page where the last section ends (as in the author's other papers).
+\gdef\sectionpage{\gdef\sectionpage{\clearpage}}
+\section*{Use of AI}
+
+--- [main.tex]
+This work was carried out by the AI systems Claude Opus~5.5 and Claude Fable~5.2 (Anthropic), which produced the mathematical arguments, the programs and the writing under the direction of the author.
+
+--- [sec-computation.tex]
+The inequalities that the proof leaves to the computer are verified in ball arithmetic with the Arb module of FLINT \citep{johansson2017arb}, except for the bounds listed in \cref{sec:double}, which are evaluated in double precision with bounds on the rounding errors. In ball arithmetic every real number is represented by a midpoint and a radius, and every operation returns a ball that contains all possible exact results. Integrals of analytic functions are computed with Arb's rigorous integrator \citep{johansson2018numerical}. Exponents and the other parameters that define what is certified are read as exact rationals and, where a program needs them as floating-point numbers, rounded outward. Bounds that one program passes to another are printed as decimals: a decimal with $17$ significant digits is read back as the double it was printed from, which recovers that double exactly, and a decimal with fewer digits is moved outward by one unit in its last place.
+
+--- [sec-computation.tex]
+\begin{table}[p]
+  \centering
+  \caption{The computer-assisted parts of the proof. Times are wall-clock times on the laptop described in \cref{sec:repro}; the runs were made at low priority, in part beside other computations, so on an idle machine they are shorter. Here $\bar a<2^{-1/2}$ is the rational number of the proof of \cref{lem:rad1}.}
+  \label{tab:runs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Statement & Program & Range & Time \\
+    \midrule
+    \cref{prop:rad}, $a_1\le\bar a$; \cref{lem:Z} & \texttt{q1\_checks.py} & $q=1$; $q\le100/99$ & \numTimeQone{} \\
+    \cref{prop:rad}, $a_1>\bar a$ & \texttt{rII} & $q=1$ & \numTimeRad \\
+    \cref{prop:ext} & \texttt{ext}, \texttt{sweep\_ext.py} & $[1.01,1.37]$ & \numTimeExt \\
+    \cref{prop:rI} & \texttt{rI}, \texttt{sweep\_rI.py} & $[1.03,1.95]$ & \numTimeRI \\
+    \cref{prop:rII} & \texttt{rII}, \texttt{sweep\_rII.py} & $[1.03,1.95]$ & \numTimeRII \\
+    \cref{prop:ng}, \cref{lem:theta,lem:far,lem:tails} & \texttt{ng.py} & $[1.95,2)$ & \numTimeNg{} \\
+    \cref{prop:cvx}(a) & \texttt{cvx.py} & $[1.9,2)$ & \numTimeCvx{} \\
+    \cref{prop:cvx}(b) & \texttt{tangent.py} & $[1.9,2)$ & \numTimeTan{} \\
+    \cref{prop:odd} & \texttt{oddn.py} & $[1.9,2)$ & \numTimeOdd{} \\
+    \cref{lem:farj}; constants of \cref{sec:unifcomp} & \texttt{consts\_unif.py} & $[1.9,2)$ & \numTimeConsts{} \\
+    \cref{prop:thr}(a), $a_2\ge0.64$ & \texttt{ext}, \texttt{sweep\_ext.py} & $[4/3,1.34]$ & \numTimeThrExt{} \\
+    \cref{prop:thr}(a), $a_2<0.64$ & \texttt{rII} & $q=4/3$ & \numTimeThrRII{} \\
+    \cref{prop:thr}(b) & \texttt{rIw} & $q=4/3$ & \numTimeThrRIw{} \\
+    \cref{thm:threshold}(ii), $n\le99$ & \texttt{rdiag}, \texttt{sweep\_diag.py} & $[1.6,1.95]$ & \numTimeDiag{} \\
+    \cref{prop:three-min}, $a_2\ge a_*$ & \texttt{ext3}, \texttt{sweep\_ext3.py} & $[1.34,1.9]$ & \numTimeThreeExt{} \\
+    \cref{prop:three-min}, near $d$ & \texttt{dball.py} & $[512/331,512/269]$ & \numTimeThreeBall{} \\
+    \cref{prop:three-min}, caps & \texttt{n3p}, \texttt{sweep\_caps.py} & $[1.34,1.9]$ & \numTimeThreeCaps{} \\
+    \cref{prop:three-cross} & \texttt{n3p}, \texttt{sweep\_cross3.py} & $[1.34,1.6]$ & \numTimeThreeChain{} \\
+    \cref{prop:three-cross}, $\mathcal D'$ & \texttt{crossing.py} & $[1.599192,1.599193]$ & \numTimeThreeCross{} \\
+    \cref{prop:four-min}, $a_2\ge a_*$ & \texttt{ext4}, \texttt{sweep\_ext4.py} & $[1.338,1.9]$ & \numTimeFourExt{} \\
+    \cref{prop:four-min}, near $d$ & \texttt{dball4.py} & $[512/364,512/269]$ & \numTimeFourBall{} \\
+    \cref{prop:four-min}, tetrahedra & \texttt{n4p}, \texttt{sweep\_tet4.py} & $[1.338,1.9]$ & \numTimeFourTets{} \\
+    \cref{prop:four-cross} & \texttt{n4p}, \texttt{sweep\_cross4.py} & $[1.09,1.6]$ & \numTimeFourChain{} \\
+    \cref{prop:four-cross}, $\mathcal D'$ & \texttt{crossing4.py} & $[1.463491,1.463492]$ & \numTimeFourCross{} \\
+    \cref{prop:five-min}, $a_2\ge a_*$ & \texttt{ext}, \texttt{sweep\_ext5.py} & $[1.336,1.9]$ & \numTimeFiveExt{} \\
+    \cref{prop:five-min}, near $d$ & \texttt{dball5.py} & $[512/364,512/269]$ & \numTimeFiveBall{} \\
+    \cref{prop:five-min}, simplices & \texttt{n5p}, \texttt{sweep\_simp5.py} & $[1.336,1.6015625]$ & \numTimeFiveSimp{} \\
+    \cref{prop:five-min}, $a_1>\hat a$ & \texttt{rII}, \texttt{sweep\_rII5.py} & $[1.6015625,1.9]$ & \numTimeFiveRII{} \\
+    \cref{prop:five-min}, $a_1\le\hat a$ & \texttt{route5}, \texttt{n5p}, \texttt{sweep\_route5.py} & $[1.6015625,1.9]$ & \numTimeFiveRoute{} \\
+    \cref{prop:five-cross} & \texttt{n5p}, \texttt{sweep\_cross5.py} & $[1.32,1.6]$ & \numTimeFiveChain{} \\
+    \cref{prop:five-cross}, $\mathcal D'$ & \texttt{crossing5.py} & $[1.455041,1.455042]$ & \numTimeFiveCross{} \\
+    \cref{prop:large-F}(b) & \texttt{rS}, \texttt{sweep\_rS.py} & $[4/3,1.9]$ & \numTimeLargeS{} \\
+    \cref{prop:large-F}(a), \labelcref{prop:large-odd,prop:large-cross} & \texttt{largeN.py}, \texttt{rD} & $[4/3,1.9]$ & \numTimeLargeN{} \\
+    \cref{prop:large-far} & \texttt{ext}, \texttt{rII}, \texttt{sweep\_large.py} & $[4/3,1.9]$ & \numTimeLargeFar{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}\le A$ & \texttt{rT}, \texttt{sweep\_rT.py} & $[683/512,1.9]$ & \numTimeMidT{} \\
+    \cref{prop:mid-min}, $\max_j\abs{a_j}>A$ & \texttt{ext}, \texttt{rII}, \texttt{sweep\_far.py} & $[683/512,1.9]$ & \numTimeMidFar{} \\
+    \cref{prop:mid-min}, odd gaps & \texttt{sweep\_odd.py} & \numMidOddRange{} & \numTimeMidOdd{} \\
+    \cref{prop:mid-cross} & \texttt{rdiag}, \texttt{crossingN.py}, \texttt{sweep\_crossmid.py} & $[1.3341,1.6]$ & \numTimeMidCross{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+--- [sec-computation.tex]
+Double-precision arithmetic is used in two ways. First, where its outcome does not affect validity: the choice of grids, cells, truncation points and expansion points, and the numerical search for the certificates of \cref{sec:ext}, which are then checked rigorously. Second, for bounds evaluated in long loops: the error terms of the interpolation in the exponent (\cref{sec:rI,sec:large-comp}), the sums over cells in Region~II and in the lower bounds for $k_V$ and for the densities of $\abs V$ and $R_\chi$, and the cell bounds of \cref{sec:mid}. These bounds are rigorous, for the following reasons.
+
+--- [sec-computation.tex]
+Let $u=2^{-53}$. The IEEE~754 standard \citep{ieee754} requires that each of the operations $+$, $-$, $\times$, $/$ and the square root returns the double nearest to the exact result, so the computed result is the exact one times $1+\delta$ with $\abs\delta\le u$, unless the operation overflows, underflows or is invalid. This presupposes the default environment of the standard, rounding to nearest with gradual underflow; each program verifies, when it starts and at the checks described below, that the processor is in this mode. The programs are compiled so that every operation is evaluated as written, without contraction to fused operations and without evaluation at compile time. They do not call the elementary functions of the C library, which the standard does not require to be correctly rounded: $\exp$, $\mathrm{expm1}$, $\log$, $\sin$, $\cos$, $\tan$, $\arctan$, $\arcsin$, $\cosh$, $\log\Gamma$ and powers are evaluated by MPFR \citep{fousse2007mpfr} at precision $53$ with rounding to nearest, which guarantees the same bound $\abs\delta\le u$. Each program clears the exception flags of the processor when it starts and checks, before it reports a result and again when it ends, that none of the flags for underflow, overflow, invalid operation and division by zero has been raised; otherwise the run is rejected. So in an accepted run every operation in double precision had relative error at most $u$. Quantities that may be too small for this, such as high powers of small numbers, are replaced beforehand by a fixed small positive number ($10^{-250}$, or $10^{-60}$ in the program of \cref{sec:mid}) where an upper bound is needed and by $0$ where a lower bound is needed. The Python programs that drive the C programs make every comparison that enters a proof in exact rational arithmetic or in ball arithmetic, on the exact values of the doubles involved.
+
+--- [sec-computation.tex]
+The programs \texttt{q1\_checks.py}, \texttt{ng.py}, \texttt{dball.py}, \texttt{dball4.py}, \texttt{dball5.py}, \texttt{crossing.py}, \texttt{crossing4.py}, \texttt{crossing5.py}, \texttt{largeN.py}, \texttt{cvxL.py} and those of \cref{sec:unifcomp} are written in Python with python-flint, the Python interface to FLINT, using Arb's power series (Taylor arithmetic) for the expansions in $\alpha$ and its integrator for \cref{lem:contour}; the other programs are written in C (\texttt{n4p} and \texttt{n5p} are \texttt{n3p} compiled for dimensions four and five), and are run by Python scripts that split the work into boxes and collect the results. The series arithmetic of python-flint cuts every power series at a fixed number of terms without notice; this number is set to $16$, the longest series requested has $10$ terms, and a request for more terms than a series holds stops the program.
+
+--- [sec-computation.tex]
+Every statement is needed for a continuum of exponents. We use five mechanisms: interpolation in $\alpha$ between exact endpoints (Region~I, \cref{prop:large-F}(b), the bounds for $\abs\varphi$ used in \cref{sec:large-comp}, and the integrals of \cref{sec:mid-flat}), Barthe--Naor monotonicity (\cref{cor:transfer}; Region~II, \cref{prop:rad}, \cref{prop:thr}(a), \cref{thm:threshold}(i) and~(ii), the caps and chains of \cref{sec:three}, the tetrahedra and chains of \cref{sec:four}, the simplices, the zone $a_1>\hat a$, the exponents of Haagerup's bound and the chains of \cref{sec:five}, \cref{prop:large-far}, and the windows and chains of \cref{prop:mid-min,prop:mid-cross}), interval arithmetic with the exponent as a ball (\cref{prop:ext}, \cref{sec:three-ext,sec:four-ext,sec:five-ext}, and the zone $a_2\ge a_*$ of \cref{prop:large-far}), centered forms or Taylor models in the exponent (\cref{lem:theta}, the bound $K$ in the proof of \cref{prop:ng}, \cref{sec:three-ball,sec:three-cross,sec:four-ball,sec:four-cross,sec:five-ball,sec:five-cross}, the moment coefficients $c_k$ in \cref{sec:large-comp}, the tables of \cref{sec:mid-lcc}, and the monotonicity in \cref{sec:mid-cross}), and perturbation arguments that are uniform by construction (\cref{prop:z,prop:ng,prop:cvx,prop:odd}). Plain interval arithmetic in $q$ is avoided where the exponent enters through $\varphi$ itself, because Arb's enclosures of the Gamma function and its relatives on wide balls are pessimistic by a large factor; a centered form evaluates at the center of each subinterval and adds the half-width times a bound for the next derivative.
+
+--- [sec-computation.tex]
+The code and the output of all runs are in the public repository
+\[
+  \text{\coderepo}
+\]
+which is shared with the companion paper \citep{hernanz2026sections}. The programs and results described here are those of its commit \codecommit; the commits that add the sources and the PDF files of the two papers come after it. \Cref{tab:runs} lists the programs. The C programs need FLINT~3 (we used FLINT~3.6.0) and the Python programs python-flint (we used version~0.9.0). All runs were done on a laptop with an Apple M4 processor, with at most four worker processes (the log of each parallel run records their number), by one script (\texttt{run\_all.sh}) that runs the programs in an order in which each finds the logs it reads. Each log records hashes of the source files and the compiled programs that produced it and of the files that it read, so that it can be compared with the code.
+
+--- [sec-first.tex]
+In this section we prove part (i) of \cref{thm:near2}; part (ii) is proved in \cref{sec:uniform}. The definitions of $Y$, $X=\varepsilon Y^{1-\alpha}$ and $Z=X/\sqrt{m_2}$ in \cref{sec:prelim}, and \cref{lem:X}, make sense for every $\alpha\in(0,1)$, and we use them in this generality. We write $N(a,\alpha)=N_{1/\alpha}(a)=\Gamma(\alpha)\E\abs{\sum_ja_jX_j}$ for $a\in\R^n$, so that
+\begin{equation}
+  N(a,\alpha)=\nu(\alpha)\,\E\Big|\sum_{j=1}^na_jZ_j\Big|,\qquad\nu(\alpha)=\Gamma(\alpha)\sqrt{m_2}=\big(\Gamma(\alpha)\Gamma(2-\alpha)\big)^{1/2}.
+  \label{eq:Nnu}
+\end{equation}
+At $\alpha=\frac12$, $Z$ is a standard Gaussian variable $G$, $\nu(\frac12)=\sqrt{\pi/2}$ and $N(a,\frac12)=\abs a$. As in \cref{app:profile}, let $\gamma$ be Euler's constant and
+\[
+  \Lambda(g)=2\log\abs g+\log2+\gamma,\qquad\text{so that }\E\Lambda(G)=0\text{ and }\E\big[G^2\Lambda(G)\big]=2.
+\]
+\subsection{The derivative at the Gaussian}
+
+--- [sec-first.tex]
+\begin{lemma}
+  \label{lem:dgauss}
+  Let $f\colon\R\to\R$ be continuously differentiable with $f'$ bounded. Then $\alpha\mapsto\E f(Z)$ is continuously differentiable on $(0,1)$, and
+  \[
+    \frac{\dd}{\dd\alpha}\E f(Z)\Big|_{\alpha=\frac12}=\E\big[f(G)\Lambda(G)\big]+\E\big[f'(G)\,G\,\big(1-\Lambda(G)\big)\big].
+  \]
+\end{lemma}
+
+--- [sec-first.tex]
+\begin{proof}
+  Let $\bar f(z)=\frac12(f(z)+f(-z))$. Then
+  \[
+    \E f(Z)=\frac1{\Gamma(\alpha)}\int_0^\infty\bar f(z)\,y^{\alpha-1}e^{-y}\dd y,\qquad z=\frac{y^{1-\alpha}}{\sqrt{m_2(\alpha)}},
+  \]
+  and $\partial_\alpha z=-z(\log y+c(\alpha))$ with $c$ as in \cref{app:profile}. The $\alpha$-derivative of the integrand is
+  \[
+    \Big(\bar f(z)\big(\log y-\Psi(\alpha)\big)-\bar f'(z)\,z\,\big(\log y+c(\alpha)\big)\Big)\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}.
+  \]
+  For $\alpha$ in a compact interval $[\alpha',\alpha'']\subset(0,1)$ we have $z\le C(1+y)$ and $\abs{\bar f(z)}\le\abs{f(0)}+z\sup\abs{f'}$, so this is at most $C(1+y)(1+\abs{\log y})(1+y^{\alpha'-1})e^{-y}$, which is integrable. Hence we may differentiate under the integral sign, and the derivative, $\E[f(Z)\Xi]-\E[f'(Z)Z(\log Y+c(\alpha))]$ with $\Xi={\log Y-\Psi(\alpha)}$, is continuous in $\alpha$. At $\alpha=\frac12$, $Z$ has the law of $G$, $\Xi=\Lambda(Z)$ and $\log Y+c(\frac12)=\Lambda(Z)-1$, by the identities of \cref{app:profile}.
+\end{proof}
+
+--- [sec-first.tex]
+Part (i) follows from \cref{prop:first}, as explained after it. Combined with bounds on the second derivatives in the exponent, it identifies the extremal hyperplanes in each fixed dimension for exponents close to $2$, but only in a range that may shrink with the dimension, since the gap $H(d_n)-H(a)$ between the diagonal and a nearby unit vector $a$ is of order $\abs{a-d_n}^2/n$. \Cref{sec:uniform} reaches a range of exponents independent of $n$ through the bound of Haagerup and the convexity of the corresponding one-variable function.
+
+--- [sec-intro.tex]
+The twin question for sections asks for the maximal hyperplane sections of $B_p^n$, $p>2$ (when we discuss sections, $p$ is the exponent of the ball, not the conjugate exponent of $q$). There, Ball's hyperplane $(e_1+e_2)^\perp$ is maximal for $p\ge10^{15}$ \citep{eskenazis2024resilience}, and \citet{brazitikos2026dimension} recently found the sharp dimension-free threshold: for $p\ge p_0\approx26.265$ Ball's hyperplane is maximal in every dimension, while for $2<p<p_0$ the normalized volume of every section is at most the limit of the normalized volumes of the diagonal sections. The maximality of Ball's hyperplane for $p\ge p_0$ in every dimension is also contained in two recent preprints of Eriksson, for $p\ge100$ and for $p_0\le p\le100$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. \Citet[Conjecture~2]{eskenazis2024resilience} conjectured that in each dimension $n\ge3$ the maximal section switches once from the diagonal hyperplane to Ball's, at a threshold that tends to $p_0$ as $n\to\infty$. The companion paper \citep{hernanz2026sections} proves this conjecture; it builds on the present paper.
+
+--- [sec-intro.tex]
+\paragraph{Near the Euclidean ball.} All hyperplane projections of $B_2^n$ have the same volume, so for exponents close to $2$ their comparison is decided, to first order, by the derivative of the normalized volume at $2$. We find it in closed form (\cref{sec:first}). We then go beyond first order, and determine the minimal projections for all $q\in[1.9,2)$, in every dimension at once.
+
+--- [sec-intro.tex]
+\begin{theorem}
+  \label{thm:near2}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item For every $n$ and every unit vector $a\in\R^n$, as $r\to2$,
+    \[
+      \frac{\vol\big(\Proj_{a^\perp}B_r^n\big)}{\vol\big(B_r^{n-1}\big)}=1+\frac{r-2}4\,H(a)+o(r-2),
+    \]
+    where $H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2)$, with $0\log0=0$.
+    \item For every $n\ge3$ and every $q\in[1.9,2)$, the projections of $B_q^n$ of minimal volume are exactly the projections onto the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+  \end{enumerate}
+\end{theorem}
+
+--- [sec-intro.tex]
+The function $h(x)=-(1-x)\log(1-x)$ is strictly concave on $[0,1]$ and vanishes at $0$ and $1$, so among unit vectors $H(a)=\sum_jh(a_j^2)$ vanishes exactly at $\pm e_j$ and is largest exactly at the vectors $(\pm1,\dots,\pm1)/\sqrt n$, where it equals $-(n-1)\log(1-\frac1n)$. By (i), the ratio of the normalized volumes at $(e_1+\dots+e_n)/\sqrt n$ and at $(e_1+e_2)/\sqrt2$ has the derivative $\frac14\big(-(n-1)\log(1-\frac1n)-\log2\big)$ at the exponent $2$, which tends to $\frac14(1-\log2)$ as $n\to\infty$; this agrees with the derivative at $2$ of the limit of that ratio, which \citet[Remark after Theorem~1.2]{koenig2024hyperplane} computed. Thus (i) predicts the extremal hyperplanes near the exponent $2$: the coordinate hyperplanes give the largest projection and the diagonal ones the smallest below $2$, and the other way around above $2$. Of these four statements (coordinate or diagonal hyperplanes, exponents below or above $2$), three are known for all exponents on the relevant side of $2$ and in every dimension: all but the minimality of the diagonal projections for $q<2$ are due to \citet{barthe2002hyperplane}. The remaining one is the part near $2$ of \cref{conj:ent}, and part (ii) proves it on a range of exponents independent of the dimension. With \cref{thm:main}(A), the minimal projections of $B_q^n$ are thus determined by arguments that do not depend on the dimension for every $q\in[1,\frac43]\cup[1.9,2)$; the range $\frac43<q<1.9$, which contains the thresholds $q_0(n)$, is treated in each dimension separately (\cref{thm:three,thm:four,thm:five,thm:mid,thm:large} below). The same expansion holds for the hyperplane sections of $B_p^n$, and the maximal sections are determined for $2<p\le\frac52$ in every dimension at once, and then for every $p>2$, in the companion paper \citep{hernanz2026sections}. Since $H((e_1+e_2)/\sqrt2)=\log2$ is smaller than $-(n-1)\log(1-\frac1n)$ for $n\ge3$, with a gap of at least $\log\frac98$, part (i) also explains why $(e_1+e_2)^\perp$ is not minimal near $q=2$; that it is not minimal for any $q\in[1.6,2)$, in any dimension, is \cref{thm:threshold}(ii).
+
+--- [sec-intro.tex]
+For (ii) we use Haagerup's bound $\E\abs{\sum_ja_jX_j}\ge\sum_ja_j^2F_q(a_j^{-2})$ for unit vectors $a$ (with $F_q$ as in \eqref{eq:F} below), which is an equality at the diagonal vectors when $n$ is even, and two properties of $F_q$ that we prove for all $q\in[1.9,2)$ at once: $F_q$ is convex on $[2,\infty)$, with an explicit lower bound for $s^3F_q''(s)$, and on $[1,2]$ it lies above its tangent line at $s=3$. Convexity fails near $s=1$, which is why the tangent line is needed there. For odd $n$, Haagerup's bound misses the value at the diagonal by an amount of order $(C(2-q))^n$, and we compensate for it by an expansion to third order at the diagonal (\cref{sec:uniform}).
+
+--- [sec-intro.tex]
+\begin{proof}[Proof of \cref{thm:conj}, given \cref{thm:threshold,thm:three,thm:four,thm:five,thm:large,thm:mid}]
+  Let $n\ge3$. One of \cref{thm:three,thm:four,thm:five} (for $n=3,4,5$), \cref{thm:mid} (for $6\le n\le25$) and \cref{thm:large} (for $n\ge26$) gives a number in $(\frac43,2)$ such that the projection onto $(e_1+e_2)^\perp$ has minimal volume up to it, the diagonal projection has minimal volume from it on, and for $\frac43\le q<2$ the two projections have the same volume only there. By \cref{lem:unique} this number is $q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}; so the conjecture holds in dimension $n$. The bound $q_0(n)<1.6$ is \cref{thm:threshold}(ii). The strict inequality $q_0(n)>\frac43+\frac1{50n}$ is part of \cref{thm:large} for $n\ge26$, and for $n\le25$ it follows from the values of $q_0(n)$ in \cref{thm:three,thm:four,thm:five} and \cref{tab:q0}, all of which exceed $1.35$. The limit is \cref{thm:threshold}(iii).
+\end{proof}
+
+--- [sec-intro.tex]
+\paragraph{A dimension-free statement.} The range of exponents in which the diagonal projection is minimal is the smallest in dimension three, where $q_0(n)$ is largest, which gives the following dimension-free statement.
+
+--- [sec-intro.tex]
+\begin{corollary}
+  \label{cor:dimfree}
+  Let $1\le q<2$. The projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\le\frac43$, and the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $n\ge3$ if and only if $q\ge q_0(3)=1.59919298\ldots$
+\end{corollary}
+
+--- [sec-intro.tex]
+\begin{proof}
+  The first claim for $q\le\frac43$ is \cref{thm:main}(A); for $\frac43<q<2$ we have $q_0(n)<q$ for large $n$ by \cref{thm:threshold}(iii), and then the diagonal projection is smaller by \cref{thm:conj}. For the second claim, $q_0(n)<q_0(3)$ for every $n\ge4$: by \cref{thm:four,thm:five} and \cref{tab:q0} for $n\le25$, and by \cref{thm:threshold}(ii) for $n\ge26$, as $\frac43+\frac{32}{15\cdot26-216}<1.52$. So for $q\ge q_0(3)$ the diagonal projection is minimal in every dimension by \cref{thm:conj}; for $1<q<q_0(3)$ it is larger than the projection onto $(e_1+e_2)^\perp$ in dimension three by \cref{thm:three}, and so it is for $q=1$, where the normalized volumes are $\E\abs{\varepsilon_1+\varepsilon_2+\varepsilon_3}/\sqrt3=\sqrt3/2$ and $\E\abs{\varepsilon_1+\varepsilon_2}/\sqrt2=1/\sqrt2$.
+\end{proof}
+
+--- [sec-intro.tex]
+Of the two dimension-free thresholds, $\frac43$ is attained only as $n\to\infty$, and $q_0(3)$ in dimension three.
+
+--- [sec-intro.tex]
+\paragraph{Sections.} The companion paper \citep{hernanz2026sections} proves Conjecture~2 of \citet{eskenazis2024resilience} in every dimension $n\ge3$: there is a unique threshold $p'(n)$ such that the section of $B_p^n$ by the diagonal hyperplane has maximal volume for $2<p\le p'(n)$ and the section by $(e_1+e_2)^\perp$ for $p\ge p'(n)$, and $p'(n)\to p_0$ as $n\to\infty$. Near the exponent $2$, and for $n\ge5$, it follows the route of \cref{sec:uniform}, with Ball's bound for sections in place of Haagerup's, and it uses several lemmas of the present paper. With \cref{thm:conj} and the results of \citet{barthe2002hyperplane}, \citet{meyer1988sections} and \citet{koldobsky1998application} (see the survey of \citet{nayar2023extremal}), this completes the answer to the question of extremal hyperplanes for $B_p^n$, $1<p<\infty$, $p\ne2$, in every dimension $n\ge3$: in each of the eight cases (projections or sections, minimal or maximal volume, $p<2$ or $p>2$) a hyperplane of extremal volume is now known.
+
+--- [sec-intro.tex]
+\paragraph{Organization.} \Cref{sec:prelim} collects the facts about $X$, the lower bounds for $\E\abs S$ that we use, and the envelope lemma. \Cref{sec:proof} proves \cref{thm:khinchin}, and hence \cref{thm:main}, assuming six propositions that cover the different ranges of $q$ and of $a$. They are proved in \cref{sec:one} ($q$ close to $1$), \cref{sec:middle} (the bulk of the range) and \cref{sec:two} ($q$ close to $2$). \Cref{sec:first} proves part (i) of \cref{thm:near2}, and \cref{sec:uniform} part (ii); \cref{sec:threshold} proves \cref{thm:threshold}, \cref{sec:three,sec:four,sec:five,sec:large,sec:mid} prove \cref{thm:three,thm:four,thm:five,thm:large,thm:mid}, from which \cref{thm:conj} follows as shown above, and \cref{sec:computation} explains how the numerical inequalities are certified.
+
+--- [sec-large.tex]
+  Now we identify the minimal projections. For $1\le q\le q_n^-$ the projection onto $(e_1+e_2)^\perp$ has minimal volume, by \cref{thm:threshold}(i) (for $q\le\frac43$ by \cref{thm:main}(A)). For $q_n^-\le q\le1.9$, \cref{prop:large-min} and \eqref{eq:bn} show that the minimal normalized volume is $\min\{2^{1/2-1/q},N_q(d_n)\}$, the smaller of the normalized volumes of the projections onto $(e_1+e_2)^\perp$ and $d_n^\perp$; by the sign of $\mathcal D_n$, it is the first for $q\le q_*$ and the second for $q\ge q_*$. For $1.9\le q<2$ the projection onto $d_n^\perp$ is minimal by \cref{thm:near2}(ii), and for $q=2$ all projections have the same volume. So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and the two volumes differ for $q\in[\frac43,2)\setminus\{q_*\}$; since $q_*>q_n^-\ge\frac43$, \cref{lem:unique} shows that $q_*$ is the only threshold and that $q_*=q_0(n)$.
+\end{proof}
+
+--- [sec-mid.tex]
+\begin{proof}[Proof of \cref{thm:mid}]
+  As in the proof of \cref{thm:large}. Since $683/512<4/3+1/1250\le4/3+1/(50n)$, the projection onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le\frac{683}{512}$ by \cref{thm:threshold}(i), and $1.3341\le4/3+1/(50n)$, so the proof of \cref{thm:threshold}(i) gives $\mathcal D_n>0$ on $[\frac43,1.3341]$; by \cref{thm:threshold}(ii), $\mathcal D_n<0$ on $[1.6,2)$. With \cref{prop:mid-cross}, $\mathcal D_n$ has exactly one zero $q_*$ in $[\frac43,2)$, it lies in the interval of \cref{tab:q0}, and $\mathcal D_n>0$ on $[\frac43,q_*)$, $\mathcal D_n<0$ on $(q_*,2)$. For $\frac{683}{512}\le q\le\nobreak1.9$, \cref{prop:mid-min} and \eqref{eq:bn} show that the minimal normalized volume is $T_n(q)$, attained by $(e_1+e_2)^\perp$ for $q\le q_*$ and by $d^\perp$ for $q\ge q_*$; for $1.9\le q<2$ the projection onto $d^\perp$ is minimal by \cref{thm:near2}(ii). So \cref{conj:ent} holds in dimension $n$ with the threshold $q_*$, and since $q_*>1.3341>\frac43$, \cref{lem:unique} shows that $q_*$ is the only threshold and that $q_*$ is the number $q_0(n)$ defined after \cref{conj:ent}.
+\end{proof}
+
+--- [sec-mid.tex]
+On a window $Q$ we verify the hypotheses of (i) (\emph{mode A}; for odd $n$ see below) or of (ii) with $F(n)-\tau\ge c_2$ (\emph{mode B}, which gives $N_q(a)\ge2^{1/2-1/q}$ and is used below $q_0(n)$), for all $q\in Q$ at once, with $A(n,Q)$ from the list $0.50,0.52,0.54,0.55,0.56,\dots,0.64,0.66,0.68,0.70$: mode B, if it succeeds, with the largest value for which it succeeds, and otherwise mode A with the largest value for which that succeeds. (Mode B gives $N_q(d_n)\ge2^{1/2-1/q}$, as $1/\sqrt n<A$, so it can succeed only on windows below $q_0(n)$.) In terms of
+\[
+  G(s)=\frac\pi2\sqrt s\,F(s)=\int_0^\infty\big(1-\abs\varphi^s\big)\frac{\dd u}{u^2},\qquad I_k(s)=\int_0^\infty\abs\varphi^s\log^k\abs\varphi\,\frac{\dd u}{u^2},
+\]
+we have $G'=-I_1$, $G''=-I_2$, $I_k'=I_{k+1}$, and
+\begin{gather*}
+  \widehat{\mathcal Q}(s)=\frac\pi2s^{5/2}F''(s)=\frac34G(s)+sI_1(s)-s^2I_2(s),\\
+  \widehat{\mathcal Q}'=\frac14I_1-sI_2-s^2I_3,\qquad\widehat{\mathcal Q}''=-\frac34I_2-3sI_3-s^2I_4;
+\end{gather*}
+$I_k$ has the sign $(-1)^k$ and $\abs{I_k}$ is nonincreasing in $s$. All these integrals are computed at the two ends of $Q$ and interpolated in $\alpha$ with \eqref{eq:interp}, with the bounds for $\partial_\alpha^2$ of \cref{sec:rI} (for $y^s\abs{\log y}^k$ in place of $y^s$), on $[0,30]$; beyond, $\abs\varphi\le D/u$ (\cref{lem:decay}) and $y^s\abs{\log y}^k\le(k/e)^ky^{s-1}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Convexity.} On cells $[s_a,s_a+\frac14]$ covering $[\max\{3,n-3\},36]$ we bound $\widehat{\mathcal Q}$ from below by the larger of the two Taylor bounds from the ends of the cell, $\widehat{\mathcal Q}(s_a)+\widehat{\mathcal Q}'(s_a)h-\frac12Q_2h^2$ and the analogous one from $s_a+\frac14$, where $Q_2=\frac34\abs{I_2(s_a)}+3s_b\abs{I_3(s_a)}+s_b^2\abs{I_4(s_a)}\ge\abs{\widehat{\mathcal Q}''}$ on the cell; both are concave in $h$, so their minima over each of $32$ subintervals are attained at the ends. This gives lower bounds $f_i$ for $F''$ on the cells.
+  \item \emph{Mode A.} On the largest union $[s^\flat,s^\sharp]$ of consecutive cells around $n$ with $f_i>0$, $F\ge\ell_n$ by convexity (we require that it contain $[n-\eta,n+\eta]$, with $\eta=1$ for $n\le8$, $\eta=2$ for $9\le n\le16$ and $\eta=3$ for $n\ge17$). For $n\ge20$ we also use that $F-\ell_n\ge\frac{c_L}2(s-n)^2/(n^2s)\ge0$ on $[20,\infty)$, where $c_L$ is a lower bound for the constant $c(q)$ of \cref{prop:large-F}(a): the proof of \cref{lem:large-tangent}(ii) needs only $s^3F''\ge c$ on $[s_1,\infty)$, $s_1=20$, and $n,s\ge s_1$. The secants $S_\pm$ through $n,n\pm1$ satisfy $S_--\ell_n\ge\kappa_-(n-s)$ for $s\le n$ and $S_+-\ell_n\ge\kappa_+(s-n)$ for $s\ge n$, with $\kappa_\pm$ half the minimum of $f_i$ on $[n,n\pm1]$. On a grid of $s$ outside $[s^\flat,s^\sharp]$, up to $s=60$, we bound $F-S_\pm$ from below at the grid points and in between with the concavity of $G$, as in the proof of \cref{prop:large-F}(b). Beyond $s=60$, $F\ge g$, because $F$ is convex on $[20,\infty)$ by \cref{prop:large-F}(a), bounded, and tends to $g$ (as in \cref{sec:five}), and $\ell_n(s)\le F(n)+\sigma_R(s-n)$ with $\sigma_R=F(n+1)-F(n)<0$, so that $F-\ell_n\ge g-F(n)+\abs{\sigma_R}(s-n)$, which is nondecreasing.
+  \item \emph{Mode B.} The same with $L_0(s)=F(n)+\sigma_C(s-n)$, $\sigma_C=\frac12(F(n+1)-F(n-1))<0$, in place of $\ell_n$ and the secants, and without convexity; $\tau$ is the largest deficit of $F-L_0$ on $[A^{-2},\infty)$.
+\end{enumerate}
+
+--- [sec-threshold.tex]
+The threshold $q_0(n)$ is the only candidate for the threshold of \cref{conj:ent}. The following lemma shows that it suffices to compare the two candidate hyperplanes on $[\frac43,2)$ to prove that this threshold is unique.
+
+--- [sec-threshold.tex]
+\begin{lemma}[Uniqueness of the threshold]
+  \label{lem:unique}
+  Let $n\ge3$. Suppose that for some $q_*\in(\frac43,2)$ the projection of $B_q^n$ onto $(e_1+e_2)^\perp$ has minimal volume for $1\le q\le q_*$, the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for $q_*\le q\le2$, and for $\frac43\le q<2$ these two projections have the same volume only at $q=q_*$. Then $q_*=q_0(n)$, and no other number has the property required of the threshold in \cref{conj:ent}.
+\end{lemma}
+
+--- [sec-threshold.tex]
+\begin{proof}
+  Two projections that both have minimal volume at the same exponent have the same volume. Let $t\ne q_*$ be a real number such that the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume for every $q\in(t,2]$ and the projection onto $(e_1+e_2)^\perp$ for every $q\in[1,2]$ with $q\le t$. If $t<q_*$, both projections have minimal volume for every $q$ in the interval $(\max\{t,\frac43\},q_*)$, which is not empty because $q_*>\frac43$. If $t>q_*$, both have minimal volume for every $q$ in the nonempty interval $(q_*,\min\{t,2\})$. In both cases the two volumes agree at some $q\in[\frac43,2)$ other than $q_*$, which contradicts the hypothesis. Moreover, the projection onto $(e_1+e_2)^\perp$ has minimal volume on $[1,q_*]$, so $q_0(n)\ge q_*$; and it does not have minimal volume at any $q\in(q_*,2)$, since there the projection onto $(e_1+\dots+e_n)^\perp$ has minimal volume and a different volume. So $q_0(n)=q_*$.
+\end{proof}
+
+
+==============================================================================================================
+NEW OR CHANGED BLOCKS OF PART II
+==============================================================================================================
+--- [main.tex]
+% Build: latexmk (settings in .latexmkrc; the PDF is build/main.pdf). Appearance is in preamble.tex.
+% Figures: code/figures/make_figures.py writes figures/*.pdf.
+% Numbers: code/paper_numbers.py writes numbers.tex from the logs in results/rig.
+\documentclass[11pt, a4paper]{article}
+\input{preamble}
+\input{numbers}
+\input{partone-refs}
+
+--- [main.tex]
+\title{Maximal hyperplane sections of \texorpdfstring{$\ell_{\!p}$}{l\_p} balls}
+\runningtitle{Maximal sections of $\ell_{\!p}$ balls}
+\author{Marcos Hernanz}
+\contact{marcos@hernanz.io}
+\headnote{\textbf{Preprint}}
+
+--- [main.tex]
+\begin{abstract}
+  We determine, in every dimension $n\ge3$, a hyperplane section of largest volume of the unit ball $B_p^n$ of $\ell_{\!p}^n$ for every $2<p<\infty$. This proves a conjecture of Eskenazis, Nayar and Tkocz: in each dimension there is a unique threshold $p'(n)$ at which the maximal section switches from the section by the hyperplane orthogonal to the main diagonal to the section by $(e_1+e_2)^\perp$. With the theorem of Brazitikos and Eskenazis for $p\ge p_0$, where $p_0\approx26.265$ is the dimension-free threshold, and earlier results of Meyer and Pajor and of Koldobsky, hyperplane sections of minimal and of maximal volume are now known for every $1<p<\infty$ in every dimension. The thresholds satisfy $p'(n)=p_0-L_s/n+o(1/n)$, where $L_s\approx195.0$ is explicit, and we locate them in low dimensions, for instance $p'(3)=4.99821559\ldots$ Hence the diagonal hyperplane gives a maximal section in every dimension exactly for $2<p\le p'(3)$. We also show that for $2<p\le5/2$ the diagonal hyperplanes are the only ones that give a maximal section, in every dimension. The proofs combine the Fourier-analytic method of Ball with Busemann's theorem and with Taylor models in the exponent for the characteristic function of the density proportional to $e^{-\abs{t}^p}$. They are computer-assisted: explicit inequalities are verified on covers of compact parameter sets, mostly in interval arithmetic and partly in floating-point arithmetic with bounds on the rounding errors. This is the second of two papers; the first treats the hyperplane projections of least volume of $B_q^n$, $1<q<2$.
+\end{abstract}
+
+--- [main.tex]
+{\small\noindent\textit{2020 Mathematics Subject Classification.} 52A40 (primary); 52A20, 52A38, 65G30 (secondary).\par\noindent\textit{Keywords.} Hyperplane sections, $\ell_{\!p}$ balls, computer-assisted proof, interval arithmetic.\par}
+
+--- [main.tex]
+\input{sec-intro}
+\input{sec-first}
+\input{sec-sections}
+\input{sec-thresholds}
+\input{sec-secthree}
+\input{sec-secfour}
+\input{sec-secn}
+\input{sec-computation}
+
+--- [main.tex]
+% This heading stays on the page where the last section ends (as in the author's other papers).
+\gdef\sectionpage{\gdef\sectionpage{\clearpage}}
+\section*{Use of AI}
+
+--- [main.tex]
+This work was carried out by the AI systems Claude Opus~5.5 and Claude Fable~5.2 (Anthropic), which produced the mathematical arguments, the programs and the writing under the direction of the author.
+
+--- [sec-computation.tex]
+\begin{table}[!ht]
+  \centering
+  \caption{The computer-assisted parts of the proof. Times are wall-clock times on the laptop described in \cref{sec:repro}; the runs were made at low priority, in part beside other computations, so on an idle machine they are shorter.}
+  \label{tab:runs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Statement & Program & Range & Time \\
+    \midrule
+    \cref{prop:cvxsec}(a) & \texttt{cvx\_sec.py} & $p\in(2,5/2]$ & \numTimeCvxSec{} \\
+    \cref{prop:cvxsec}(b) & \texttt{tangent\_sec.py} & $p\in(2,5/2]$ & \numTimeTanSec{} \\
+    \cref{prop:oddsec} & \texttt{oddn\_sec.py} & $p\in(2,5/2]$ & \numTimeOddSec{} \\
+    \cref{tab:farsec}; constants of \cref{sec:seccomp} & \texttt{consts\_sec.py} & $p\in(2,5/2]$ & \numTimeConstsSec{} \\
+    \cref{prop:sections-rate} & \texttt{sec\_rate.py} & $p=p_0$ & \numTimeSecRate{} \\
+    \cref{prop:secthree-max} & \texttt{sec3\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecThree{} \\
+    \cref{prop:secthree-cross}; \cref{thm:secthree} & \texttt{sec3\_cross.py} & $p\in[5/2,26.3]$ & \numTimeSecThreeCross{} \\
+    \cref{prop:secfour-max} & \texttt{sec4\_sweep.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFour{} \\
+    \cref{prop:secfour-cross}; \cref{thm:secfour} & \texttt{sec4\_cross.py}, \texttt{s4} & $p\in[5/2,26.3]$ & \numTimeSecFourCross{} \\
+    \cref{prop:secn-max} & \texttt{bg}, \texttt{secn.py}, \texttt{secn\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecN{} \\
+    \cref{prop:secn-cross}; \cref{thm:secall} & \texttt{cross}, \texttt{cross\_sweep.py} & $p\in[5/2,26.3]$ & \numTimeSecNCross{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+--- [sec-computation.tex]
+Double-precision arithmetic is used in two ways. First, where its outcome does not affect validity: the choice of grids, cells, truncation points and expansion points. Second, for bounds evaluated in long loops: the bounds $\tau$ and $K$ and the final inequality of \cref{lem:secfour-local}, and the odd checks, box bounds and cell inequalities of \cref{sec:secn}. These bounds are rigorous, for the following reasons, which are those of \Iref{sec:double}; we repeat them to keep the account of the computations complete.
+
+--- [sec-computation.tex]
+Let $u=2^{-53}$. The IEEE~754 standard \citep{ieee754} requires that each of the operations $+$, $-$, $\times$, $/$ and the square root returns the double nearest to the exact result, so the computed result is the exact one times $1+\delta$ with $\abs\delta\le u$, unless the operation overflows, underflows or is invalid. This presupposes the default environment of the standard, rounding to nearest with gradual underflow; each program verifies, when it starts and at the checks described below, that the processor is in this mode. The programs are compiled so that every operation is evaluated as written, without contraction to fused operations and without evaluation at compile time. They do not call the elementary functions of the C library, which the standard does not require to be correctly rounded: $\exp$, $\mathrm{expm1}$, $\log$, $\sin$, $\cos$, $\tan$, $\arctan$, $\arcsin$, $\cosh$, $\log\Gamma$ and powers are evaluated by MPFR \citep{fousse2007mpfr} at precision $53$ with rounding to nearest, which guarantees the same bound $\abs\delta\le u$. Each program clears the exception flags of the processor when it starts and checks, before it reports a result and again when it ends, that none of the flags for underflow, overflow, invalid operation and division by zero has been raised; otherwise the run is rejected. So in an accepted run every operation in double precision had relative error at most $u$. Quantities that may be too small for this, such as high powers of small numbers, are replaced beforehand by a fixed small positive number ($10^{-250}$, or $10^{-25}$ for each factor of a product in the program of \cref{sec:secn}) where an upper bound is needed and by $0$ where a lower bound is needed. The Python programs that drive the C programs make every comparison that enters a proof in exact rational arithmetic or in ball arithmetic, on the exact values of the doubles involved.
+
+--- [sec-computation.tex]
+Every double that enters a certified inequality is a bound, upper or lower as the inequality requires, for the real number it stands for. A result obtained from such bounds by $m$ operations, of nonnegative numbers, is multiplied by a factor $1\pm\varepsilon$ in the direction of the bound, where $\varepsilon\ge(m+1)u/(1-(m+1)u)$ for the double that represents the factor (for instance the double nearest to $1-10^{-15}$ is $1-9u$); this covers the $m$ roundings and that of the multiplication by the factor. The conversion of the end of a ball to a double raises no exception, whatever its result. A conversion whose result is not a number ends the run as an exception does (a maximum or minimum of doubles would drop such a value silently); an infinite result is a valid bound in its direction. A lower bound of a positive quantity that is used as a divisor is checked to be positive and finite, and the run is rejected otherwise. A sum of $N$ nonnegative terms, accumulated in the order of the loop, has relative error at most $(N-1)u/(1-(N-1)u)$ \citep[Section~4.2]{higham2002accuracy} and is treated in the same way. A difference $X-Y$ of nonnegative numbers is bounded from its two parts, each rounded in its own direction; the subtraction is one more rounding, with an error of at most $u\abs{X-Y}\le uX$, and it is counted either in the factor of $X$ or in the factor of a later product in which the difference is a nonnegative factor. The factors range from $1\pm10^{-15}$ for single operations to $1\pm10^{-9}$ for long sums, and each program states next to each bound the count of operations that its factor covers.
+
+--- [sec-computation.tex]
+\subsection{Programs}
+
+--- [sec-computation.tex]
+The programs of \cref{sec:seccomp}, the programs \texttt{sec3*.py} of \cref{sec:secthree} and \texttt{sec\_rate.py} of \cref{sec:sections-rate} are written in Python with python-flint, the Python interface to FLINT, using Arb's power series (Taylor arithmetic) for the expansions in $\alpha$ and its integrator for the contour integrals of \cref{sec:seccomp} and the planar integrals of \cref{sec:secthree-planar}; the other programs are written in C (\texttt{s4}, for \cref{sec:secfour}, uses the Taylor models in the exponent described there, and so do \texttt{bg} and \texttt{cross}, for \cref{sec:secn}), and are run by Python scripts that split the work into boxes and collect the results. The series arithmetic of python-flint cuts every power series at a fixed number of terms without notice; this number is set to $16$, the longest series requested has $10$ terms, and a request for more terms than a series holds stops the program.
+
+--- [sec-computation.tex]
+Every statement is needed for a continuum of exponents. We use two mechanisms: centered forms or Taylor models in the exponent (\cref{sec:secthree,sec:secfour,sec:secn}), and perturbation arguments that are uniform by construction (\cref{prop:cvxsec,prop:oddsec}). A centered form evaluates at the center of each subinterval and adds the half-width times a bound for the next derivative; it avoids most of the overestimation of plain interval arithmetic in the exponent, which is large because Arb's enclosures of the Gamma function and its relatives on wide balls are pessimistic by a large factor.
+
+--- [sec-computation.tex]
+The code and the output of all runs are in the public repository
+\[
+  \text{\coderepo}
+\]
+which is shared with Part~I. The programs and results described here are those of its commit \codecommit; the commits that add the sources and the PDF files of the two papers come after it. \Cref{tab:runs} lists the programs. The C programs need FLINT~3 (we used FLINT~3.6.0) and the Python programs python-flint (we used version~0.9.0). All runs were done on a laptop with an Apple M4 processor, with at most four worker processes (the log of each parallel run records their number), by one script (\texttt{run\_all.sh}) that runs the programs in an order in which each finds the logs it reads. Each log records hashes of the source files and the compiled programs that produced it and of the files that it read, so that it can be compared with the code.
+
+--- [sec-first.tex]
+In this section we prove part (i) of \cref{thm:near2} and collect the facts about sections that \cref{sec:sections} uses; part (ii) is proved in \cref{sec:sections}. Let $\alpha\in(0,1)$, let $\varepsilon$ be a random sign and $Y$ an independent random variable with the $\mathrm{Gamma}(\alpha)$ distribution, whose density is $y^{\alpha-1}e^{-y}/\Gamma(\alpha)$ on $(0,\infty)$, and let
+\[
+  \tilde Z=\frac{\varepsilon Y^\alpha}{\sqrt{\tilde m_2}},\qquad\tilde m_2(\alpha)=\E Y^{2\alpha}=\frac{\Gamma(3\alpha)}{\Gamma(\alpha)},\qquad\tilde\psi(v;\alpha)=\E\cos(v\tilde Z).
+\]
+At $\alpha=\frac12$, $\tilde Z$ is a standard Gaussian variable; in this section $G$ denotes such a variable. Let $\Psi=\Gamma'/\Gamma$ be the digamma function, $\gamma$ Euler's constant, and
+\[
+  \Lambda(g)=2\log\abs g+\log2+\gamma,\qquad\text{so that }\E\Lambda(G)=0\text{ and }\E\big[G^2\Lambda(G)\big]=2,
+\]
+because $G^2/2$ has the $\mathrm{Gamma}(\frac12)$ distribution, so that $\E\log(G^2/2)=\Psi(\frac12)$ and $\E[G^2\log(G^2/2)]=\Psi(\frac32)$, and because $\Psi(\frac12)=-\gamma-2\log2$ and $\Psi(\frac32)=\Psi(\frac12)+2$. These are the function $\Lambda$ and the identities of Part~I (\Iref{sec:first}), where the variable $Z$ that plays the role of $\tilde Z$ for projections is proportional to $\varepsilon Y^{1-\alpha}$.
+
+--- [sec-first.tex]
+The following lemma is the counterpart of \Iref{lem:dgauss}, with the same proof.
+
+--- [sec-first.tex]
+\begin{lemma}
+  \label{lem:dgauss}
+  Let $f\colon\R\to\R$ be continuously differentiable with $f'$ bounded. Then $\alpha\mapsto\E f(\tilde Z)$ is continuously differentiable on $(0,1)$, and
+  \[
+    \frac{\dd}{\dd\alpha}\E f(\tilde Z)\Big|_{\alpha=\frac12}=\E\big[f(G)\Lambda(G)\big]-\E\big[f'(G)\,G\,\big(3-\Lambda(G)\big)\big].
+  \]
+\end{lemma}
+
+--- [sec-first.tex]
+\begin{proof}
+  Let $\bar f(z)=\frac12(f(z)+f(-z))$. Then
+  \[
+    \E f(\tilde Z)=\frac1{\Gamma(\alpha)}\int_0^\infty\bar f(z)\,y^{\alpha-1}e^{-y}\dd y,\qquad z=\frac{y^\alpha}{\sqrt{\tilde m_2(\alpha)}},
+  \]
+  and $\partial_\alpha z=z(\log y-\tilde c(\alpha))$ with $\tilde c(\alpha)=\frac12\partial_\alpha\log\tilde m_2(\alpha)=\frac12(3\Psi(3\alpha)-\Psi(\alpha))$. The $\alpha$-derivative of the integrand is
+  \[
+    \Big(\bar f(z)\big(\log y-\Psi(\alpha)\big)+\bar f'(z)\,z\,\big(\log y-\tilde c(\alpha)\big)\Big)\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}.
+  \]
+  For $\alpha$ in a compact interval $[\alpha',\alpha'']\subset(0,1)$ we have $z\le C(1+y)$ and $\abs{\bar f(z)}\le\abs{f(0)}+z\sup\abs{f'}$, so this is at most $C(1+y)(1+\abs{\log y})(1+y^{\alpha'-1})e^{-y}$, which is integrable. Hence we may differentiate under the integral sign, and the derivative, $\E[f(\tilde Z)\Xi]+\E[f'(\tilde Z)\tilde Z(\log Y-\tilde c(\alpha))]$ with $\Xi={\log Y-\Psi(\alpha)}$, is continuous in $\alpha$. At $\alpha=\frac12$, $\tilde Z$ has the law of $G$ and $\tilde Z^2=2Y$, so that $\Xi=\log(\tilde Z^2/2)-\Psi(\frac12)=\Lambda(\tilde Z)$; and $\tilde c(\frac12)=\Psi(\frac12)+3$, so that $\log Y-\tilde c(\frac12)=\Xi-3=\Lambda(\tilde Z)-3$.
+\end{proof}
+
+--- [sec-first.tex]
+We need the following bounds for the characteristic function $\tilde\psi$ of $\tilde Z$.
+
+--- [sec-first.tex]
+In this subsection and in \cref{sec:sections} we write $r$ for the exponent of the ball, as in Part~I, where $p$ denotes the conjugate exponent $q/(q-1)$. Let $r>1$, let $\xi_1,\dots,\xi_n$ be independent random variables with density $e^{-\abs x^r}/(2\Gamma(1+1/r))$, and let $a$ be a unit vector. Since $\int_{a^\perp}e^{-\norm x_r^r}\dd x=\int_0^\infty e^{-s}\vol_{n-1}(a^\perp\cap s^{1/r}B_r^n)\dd s$, and the density of $\langle a,\xi\rangle$ at $0$ is $(2\Gamma(1+1/r))^{-n}\int_{a^\perp}e^{-\norm x_r^r}\dd x$, we have
+\[
+  \Gamma\Big(1+\frac{n-1}r\Big)\vol_{n-1}\big(B_r^n\cap a^\perp\big)=\Big(2\Gamma\Big(1+\frac1r\Big)\Big)^nf_{\langle a,\xi\rangle}(0),
+\]
+where $f_V$ denotes the density of a random variable $V$. For $a=e_n$ the left-hand side involves $\vol(B_r^{n-1})$, so
+\begin{equation}
+  \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}=\frac{f_{\langle a,\xi\rangle}(0)}{f_{\xi_1}(0)}.
+  \label{eq:secvol}
+\end{equation}
+With $\alpha=1/r$, $\abs{\xi_1}^r$ has the $\mathrm{Gamma}(\alpha)$ distribution, so $\xi_1$ has the law of $\varepsilon Y^\alpha$ and $\xi_1/\sqrt{\tilde m_2}$ that of $\tilde Z$. The right-hand side of \eqref{eq:secvol} does not change if each $\xi_j$ is divided by $\sqrt{\tilde m_2}$. So, with $\tilde Z_1,\dots,\tilde Z_n$ independent copies of $\tilde Z$, we let, for $a\in\R^n\setminus\{0\}$ and $\alpha\in(0,1)$,
+\begin{equation}
+  \tilde N(a,\alpha)=\frac{f_{\langle a,\tilde Z\rangle}(0)}{f_{\tilde Z}(0)}=\frac1{\pi f_{\tilde Z}(0)}\int_0^\infty\prod_{j=1}^n\tilde\psi(a_jv;\alpha)\dd v,\qquad f_{\tilde Z}(0)=\frac{\sqrt{\tilde m_2(\alpha)}}{2\Gamma(1+\alpha)}.
+  \label{eq:Nsfourier}
+\end{equation}
+The integral converges absolutely by \cref{lem:regs}, and the second expression is the Fourier inversion formula. The function $\tilde N(\cdot,\alpha)$ is positively homogeneous of degree $-1$, and $\tilde N(a,\frac12)=1$ for unit vectors $a$, because at $\alpha=\frac12$ the variable $\langle a,\tilde Z\rangle$ is standard Gaussian.
+
+--- [sec-first.tex]
+With $\alpha=1/r$, for which $\alpha-\frac12=-\frac{r-2}4+o(r-2)$, \cref{prop:firstsec} and \eqref{eq:secvol} give \cref{thm:near2}(i). The same formula holds for projections (\Iref{thm:near2}(i)). That the two formulas agree is consistent with polarity: for $q>1$ the polar body of $\Proj_{a^\perp}B_q^n$ in $a^\perp$ is $B_p^n\cap a^\perp$ with $p=q/(q-1)$; the volume product of a symmetric convex body is largest at ellipsoids, in particular at the Euclidean ball (the Blaschke--Santal\'o inequality), hence stationary there, and $p-2=-(q-2)+O((q-2)^2)$. So the product of the normalized volumes of $\Proj_{a^\perp}B_q^n$ and $B_p^n\cap a^\perp$ should be $1+o(q-2)$ for every $a$, as it is by the two formulas. Our proofs do not use this.
+
+--- [sec-first.tex]
+Part (i) follows from \cref{prop:firstsec}, as explained after it. Combined with bounds on the second derivatives in the exponent, it identifies the extremal hyperplanes in each fixed dimension for exponents close to $2$, but only in a range that may shrink with the dimension, since the gap $H(d_n)-H(a)$ between the diagonal unit vector $d_n=(e_1+\dots+e_n)/\sqrt n$ and a nearby unit vector $a$ is of order $\abs{a-d_n}^2/n$. \Cref{sec:sections} reaches a range of exponents independent of $n$ through the bound of Ball and the concavity of the corresponding one-variable function.
+
+--- [sec-intro.tex]
+For $p\in[1,\infty]$ and $n\in\N$ let $B_p^n=\{x\in\R^n:\norm{x}_p\le1\}$ be the closed unit ball of $\ell_p^n$. This paper is about the hyperplane sections of $B_p^n$ of largest volume for $2<p<\infty$.
+
+--- [sec-intro.tex]
+\medskip
+\noindent\textbf{Question.} For which unit vectors $a\in\R^n$ is the volume of the section $B_p^n\cap a^\perp$ of $B_p^n$ by the hyperplane $a^\perp$ maximal?
+\medskip
+
+--- [sec-intro.tex]
+This is the second of two papers. The first one \citep{hernanz2026projections}, which we call Part~I, answers the dual question for projections: for $1<q<2$ it determines a unit vector $a$ for which the orthogonal projection of $B_q^n$ onto $a^\perp$ has minimal volume, in every dimension. We refer to Part~I with the prefix I: Lemma~I.8.3 is Lemma~8.3 of Part~I, and (I.23) is its equation (23). The theorems of the present paper can be read without Part~I, but the proof of one of them follows a proof of Part~I and is written as a list of changes; the end of this introduction says what is used.
+
+--- [sec-intro.tex]
+Ball's hyperplane $(e_1+e_2)^\perp$ is maximal for $p\ge10^{15}$ \citep{eskenazis2024resilience}. \citet{koenig2025maximal} showed that for $p\ge p_0$ below, if $p$ is not too close to an even integer, it gives the largest section among all hyperplanes except possibly those whose normal vector has its largest coordinate in the short interval $[2^{-1/2},2^{1/p-1/2}]$, and for $20<p<p_0$, again away from the even integers, he bounded the normalized volumes of the sections by the hyperplanes whose normal vectors have all coordinates at most $1/\sqrt2$ in modulus, or one of modulus at least $1/\sqrt2+1/(3p)+1/150$, by the limit of the normalized volumes of the diagonal sections. \citet{brazitikos2026dimension} recently found the sharp dimension-free threshold: for $p\ge p_0\approx26.265$ Ball's hyperplane is maximal in every dimension, while for $2<p<p_0$ the normalized volume of every section is at most that limit. The maximality of Ball's hyperplane for $p\ge p_0$ in every dimension is also contained in two recent preprints of Eriksson, for $p\ge100$ and for $p_0\le p\le100$ respectively \citep{eriksson2026resilience,eriksson2026threshold}. Here $p_0$ is the unique root in $(2,\infty)$ of an equation found by \citet{oleszkiewicz2003comparison} (see \citep[(4)]{brazitikos2026dimension}, and \citep[Lemma~2.3]{koenig2025maximal} for the uniqueness). \Citet{eskenazis2024resilience} also formulated the following conjecture for sections, a more precise version of Conjecture~2 of the survey of \citet{nayar2023extremal}. We write $p'(n)$ for its threshold, which they denote $p_0(n)$, since $p_0$ denotes the dimension-free threshold.
+
+--- [sec-intro.tex]
+For $n\ge3$ we let $p'(n)$ be the smallest $r>2$ such that the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$; it exists by \cref{rem:sections-threshold}, and if \cref{conj:sec} holds in dimension $n$, its threshold is this number. \Citet[end of Section~2]{koenig2025maximal} conjectured that for $2<p<p_0$ a maximal section is always given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in relatively small dimensions, and that for $2<p<4.3$ the diagonal hyperplane gives a maximal section in every dimension.
+
+--- [sec-intro.tex]
+\paragraph{Near the Euclidean ball.} All hyperplane sections of $B_2^n$ have the same volume, so for exponents close to $2$ their comparison is decided, to first order, by the derivative of the normalized volume at $2$. We find it in closed form (\cref{sec:first}); it coincides with the derivative for projections found in Part~I, as polarity suggests. We then go beyond first order, and determine the maximal sections for all $p\in(2,\frac52]$, in every dimension at once.
+
+--- [sec-intro.tex]
+\begin{theorem}
+  \label{thm:near2}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item For every $n$ and every unit vector $a\in\R^n$, as $r\to2$,
+    \[
+      \frac{\vol\big(B_r^n\cap a^\perp\big)}{\vol\big(B_r^{n-1}\big)}=1+\frac{r-2}4\,H(a)+o(r-2),
+    \]
+    where $H(a)=-\sum_{j=1}^n(1-a_j^2)\log(1-a_j^2)$, with $0\log0=0$.
+    \item For every $n\ge3$ and every $p\in(2,\frac52]$, the hyperplane sections of $B_p^n$ of maximal volume are exactly the sections by the hyperplanes orthogonal to the vectors $(\pm1,\dots,\pm1)$.
+  \end{enumerate}
+\end{theorem}
+
+--- [sec-intro.tex]
+The function $h(x)=-(1-x)\log(1-x)$ is strictly concave on $[0,1]$ and vanishes at $0$ and $1$, so among unit vectors $H(a)=\sum_jh(a_j^2)$ vanishes exactly at $\pm e_j$ and is largest exactly at the vectors $(\pm1,\dots,\pm1)/\sqrt n$, where it equals $-(n-1)\log(1-\frac1n)$. By (i), the ratio of the normalized volumes at $(e_1+\dots+e_n)/\sqrt n$ and at $(e_1+e_2)/\sqrt2$ has the derivative $\frac14\big(-(n-1)\log(1-\frac1n)-\log2\big)$ at the exponent $2$, which tends to $\frac14(1-\log2)$ as $n\to\infty$; this agrees with the derivative at $2$ of the limit of that ratio, which \citet[Remarks after Theorem~1.1]{koenig2024hyperplane} computed. Thus (i) predicts the extremal hyperplanes near the exponent $2$: the coordinate hyperplanes give the largest section and the diagonal ones the smallest below $2$, and the other way around above $2$. Of these four statements (coordinate or diagonal hyperplanes, exponents below or above $2$), three are known for all exponents on the relevant side of $2$ and in every dimension: the extremality of the coordinate sections follows from the monotonicity theorem of \citet{meyer1988sections}, and the minimality of the diagonal sections for $p<2$ is due to \citet{koldobsky1998application} (see the survey of \citet{nayar2023extremal}). The remaining one is the part near $2$ of \cref{conj:sec}, and part (ii) proves it on a range of exponents independent of the dimension. With Theorem~1(A) of \citet{brazitikos2026dimension}, a section of $B_p^n$ of maximal volume is thus known in every dimension $n\ge3$ for every $p\in(2,\frac52]\cup[p_0,\infty)$. To our knowledge, for $2<p<p_0$ and $n\ge3$ the maximal sections had so far been identified only in the asymptotic sense of Theorem~1(B) of \citet{brazitikos2026dimension}; we determine a maximal section for every $p>2$ in every dimension $n\ge3$ (\cref{thm:secthree,thm:secfour,thm:secall} below).
+
+--- [sec-intro.tex]
+Part (ii) is proved in the same way as its counterpart for projections, \Iref{thm:near2}(ii), with the bound of Haagerup replaced by the bound for sections that goes back to Ball's proof of the cube slicing theorem (see \citep[Lemma~4]{brazitikos2026dimension}), which implies $\int_0^\infty\prod_j\tilde\psi(a_jv)\dd v\le\sum_{a_j\ne0}a_j^2G_p(a_j^{-2})$, where $\tilde\psi$ is the characteristic function of the density proportional to $e^{-\abs z^p}$, normalized to variance $1$, and $G_p(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v$. We prove that for all $p\in(2,\frac52]$ at once, $G_p$ is concave on $[2,\infty)$ and lies below its tangent line at $s=3$ on $[\frac54,2]$ (\cref{sec:sections}). The vectors with a coordinate $a_j^2\ge\frac45$, for which the tangent condition would be needed near $s=1$, are treated with a bound of \citet{barthe2001extremal}: $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})\le e^{(1/2-1/p)H(a)}$, which by (i) is sharp to first order at every $a$.
+
+--- [sec-intro.tex]
+\paragraph{Sections in every dimension.} By \cref{thm:near2}(ii) and Theorem~1(A) of \citet{brazitikos2026dimension}, only the exponents $\frac52<p<p_0$ remain open in \cref{conj:sec}, in each dimension. The argument for the last claim of \Iref{thm:threshold}(ii), with Theorem~1(A) of \citet{brazitikos2026dimension} and Theorem~1.1 of \citet{koenig2024hyperplane}, shows that $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$ (\cref{rem:sections-threshold}), and the analog of \Iref{thm:threshold}(iii) holds as well: $\limsup_{n\to\infty}n(p_0-p'(n))\le L_s=\numSecRateL\ldots$ (\cref{prop:sections-rate}), where $L_s$ is the ratio of the corresponding first-order quantities for sections at $p_0$. We settle the exponents $\frac52<p<p_0$ in every dimension, first for $n=3$ and $n=4$, and then for all $n\ge5$ at once; in particular $n(p_0-p'(n))\to L_s$.
+
+--- [sec-intro.tex]
+For $n\ge5$ the two candidate sections are compared only for $p\le26.3$; since $p'(n)<p_0<26.3$, this suffices for the uniqueness of the threshold (\cref{lem:unique}). For instance, $\numSecNFiveLo<p'(5)<\numSecNFiveHi$ and $\numSecNTenLo<p'(10)<\numSecNTenHi$. We follow the route of part (ii) of \cref{thm:near2}, now on $[\frac52,26.3]$ and with the dimension entering only through the classes $n=5,\dots,9$ and $n\ge10$ (\cref{sec:secn}). We enclose the characteristic function $\phi_p$ by the same Taylor models in the exponent as for $n=4$. Ball's function $G_p$ is concave on $[s_c,\infty)$ with $s_c\le\numSecNsqMax$, by a bound for its second derivative on cells and, for large $s$, by an expansion of $\log\phi_p$ at the origin. This and tangent lines below $s_c$ give the maximality of the diagonal section among the vectors with all coordinates small; for odd $n$ the loss of negative mass of $\phi_p^n$ away from the diagonal is controlled through the second derivative of $x\mapsto\log\abs{\phi_p(\sqrt x\,v)}$ on the lobes where $\phi_p$ is negative, and compensated by the quadratic growth of the gap between $G_p$ and its tangent lines. The vectors with a large coordinate are treated with Barthe's bound, and the intermediate ones with a bound in which the two largest coordinates enter exactly and the rest only through its total mass; near $(e_1+e_2)/\sqrt2$, where this bound loses its margin, an expansion in that mass shows that Ball's section is a local maximum uniformly in $n$, for $p\ge\numSecNEtwelveFrom$. Finally, the uniqueness of the crossing in every dimension follows from Taylor models of the diagonal sections and their derivatives in $p$ for $n<\numSecNSB$ and, for $n\ge\numSecNSB$, from a bound for the derivative in $p$ that is uniform in $n$.
+
+--- [sec-intro.tex]
+\Cref{fig:secthresholds} shows these thresholds against their limit; as for projections, they approach it slowly. With the minimal projections found in Part~I (\Iref{thm:conj}), the results of \citet{barthe2002hyperplane} on projections, and those of \citet{meyer1988sections} and \citet{koldobsky1998application} recalled after \cref{thm:near2}, \cref{thm:secall} completes the answer to the question of extremal hyperplanes for $B_p^n$, $1<p<\infty$, $p\ne2$, in every dimension $n\ge3$: in each of the eight cases (projections or sections, minimal or maximal volume, $p<2$ or $p>2$) a hyperplane of extremal volume is now known. The range of exponents in which the diagonal section is maximal is the smallest in dimension three, where $p'(n)$ is smallest, which gives the following dimension-free statement.
+
+--- [sec-intro.tex]
+\begin{corollary}
+  \label{cor:dimfree}
+  Let $p>2$. The section of $B_p^n$ by $(e_1+e_2)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\ge p_0=26.265\ldots$, and the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $n\ge3$ if and only if $p\le p'(3)=4.99821559\ldots$
+\end{corollary}
+
+--- [sec-intro.tex]
+\begin{proof}
+  For $p\ge p_0$ the first claim is Theorem~1(A) of \citet{brazitikos2026dimension}; for $2<p<p_0$ we have $p<p'(n)$ for large $n$, as $p'(n)\to p_0$, and then the diagonal section is larger by \cref{thm:secall}. For the second claim, $p'(3)<p'(4)<p'(n)$ for every $n\ge5$, since $p'(n)>\numSecNFiveLo$ for $5\le n\le\numSecNSBm$ and $p'(n)>\numSecNLargeLo$ for $n\ge\numSecNSB$ (\cref{thm:secall,prop:secn-cross}). So for $p\le p'(3)$ the diagonal section is maximal in every dimension, and for $p>p'(3)$ it is smaller than Ball's section in dimension three, by \cref{thm:secthree}.
+\end{proof}
+
+--- [sec-intro.tex]
+Of the two dimension-free thresholds, $p_0$ is attained only as $n\to\infty$, and $p'(3)$ in dimension three. \Cref{thm:secall,cor:dimfree} confirm the two conjectures of \citet{koenig2025maximal} recalled above: for $2<p<p_0$ a maximal section is given by $(e_1+e_2)^\perp$ or by the diagonal hyperplane, the former only in the dimensions $n$ with $p'(n)\le p$, which are finitely many since $p'(n)\to p_0$; and the diagonal hyperplane gives a maximal section in every dimension exactly for $2<p\le p'(3)$, where $p'(3)=4.998\ldots$ takes the place of the constant $4.3$ of the conjecture.
+
+--- [sec-intro.tex]
+\paragraph{Computations.} \Cref{thm:near2}(i) is proved by hand; the other theorems rest, wholly or in part, on computations. What remains after the reductions is a finite list of explicit inequalities between integrals of special functions, with parameters in compact sets, which we check on covers of these sets by many small boxes. Most of them are verified in interval (ball) arithmetic with the Arb library \citep{johansson2017arb}, including rigorous numerical integration \citep{johansson2018numerical}; some bounds are evaluated in floating-point arithmetic with explicit control of the rounding errors (\cref{sec:double}). \Cref{tab:runs} lists the computations with the statements they prove, their programs and their running times, and \cref{sec:computation} describes the arithmetic used for each; the code and the logs of the runs are in a public repository (\cref{sec:repro}).
+
+--- [sec-intro.tex]
+\paragraph{What is used from Part~I.} The proof of \cref{thm:near2}(ii) in \cref{sec:sections} follows that of its counterpart for projections in \Iref{sec:uniform}: it uses the notation of that section, the proofs of Lemmas~\Inum{lem:Fder}, \Inum{lem:tangent}, \Inum{lem:hess} and~\Inum{lem:third}, and the argument for odd dimensions at the end of \Iref{sec:uniform}, with the changes that we state. The computations of \cref{sec:seccomp} follow those of \Iref{sec:unifcomp} and use Lemmas~\Inum{lem:contour} and~\Inum{lem:tails}, on integrals along a rotated ray and their tails, and the argument of \Iref{lem:farj}. \Cref{sec:secn} takes the expressions $\mathcal N_1$ and $\mathcal N_2$ from \Iref{eq:N12}. Nothing else in the proofs depends on Part~I: the other references to Part~I compare the two problems, and \cref{sec:computation} repeats the rules for floating-point arithmetic of \Iref{sec:double}.
+
+--- [sec-intro.tex]
+\paragraph{Organization.} \Cref{sec:first} proves part (i) of \cref{thm:near2} and collects the facts about sections that the later sections use, and \cref{sec:sections} proves part (ii). \Cref{sec:thresholds} shows that the thresholds $p'(n)$ exist, that it suffices to compare the two candidate sections to prove that they are unique, and finds the constant $L_s$. \Cref{sec:secthree,sec:secfour,sec:secn} prove \cref{thm:secthree,thm:secfour,thm:secall}, and \cref{sec:computation} explains how the numerical inequalities are certified.
+
+--- [sec-secfour.tex]
+\begin{proof}[Proof of \cref{thm:secfour}]
+  We argue as in the proof of \cref{thm:secthree}. For $2<p\le\frac52$, by \cref{thm:near2}(ii), the maximal sections are exactly those by the hyperplanes $a^\perp$ with $a\in\{-1,1\}^4$, so $\mathcal E(p)>0$. For $p\ge26.3$ the section by $e_{12}^\perp$ is maximal by Theorem~1(A) of \citet{brazitikos2026dimension}, as $p_0<26.3$ (see the proof of \cref{thm:secthree}), and $\mathcal E(p)<0$: by the theorem of \citet{meyer1988sections}, $V_p(d)/\vol_3(B_p^3)$ is at most its limit $\vol_3(B_\infty^4\cap d^\perp)/\vol_3(B_\infty^3)=\frac43$ (the section of the cube $[-1,1]^4$ by $d^\perp$ has volume $16\cdot\frac23$, where $\frac23$ is the density at $0$ of $\frac12(U_1+\dots+U_4)$ for independent random variables $U_i$ uniform on $[-1,1]$), while $V_p(e_{12})/\vol_3(B_p^3)=2^{1/2-1/p}\ge2^{1/2-1/26.3}>\frac43+\numSecFourMP$. For $\frac52\le p\le26.3$, by symmetry and \cref{prop:secfour-max}, the maximal sections are exactly the images of the section by $d^\perp$ under permutations and changes of sign of the coordinates if $\mathcal E(p)>0$, those of the section by $e_{12}^\perp$ if $\mathcal E(p)<0$, and both if $\mathcal E(p)=0$. With \cref{prop:secfour-cross}, $\mathcal E$ has exactly one zero $p_*$ in $(2,\infty)$, $\mathcal E>0$ on $(2,p_*)$ and $\mathcal E<0$ on $(p_*,\infty)$, and $\numSecFourPflat<p_*<\numSecFourPsharp$. This is \cref{thm:secfour} with $p'(4)=p_*$, and the maximal sections for $p\le26.3$, including $p=p_*$, are those described above.
+\end{proof}
+
+--- [sec-secn.tex]
+\begin{proof}[Proof of \cref{thm:secall}]
+  Let $n\ge5$ and let $p'(n)$ be as in \cref{prop:secn-cross}. For $2<p\le\frac52$ the diagonal sections are maximal by \cref{thm:near2}(ii), and they are the only maximal ones. For $\frac52\le p\le p'(n)$ we have $V_n\ge1$, so $\Phi\le V_n$ on $\Delta_n$ by \cref{prop:secn-max}, and the section by $d_n^\perp$ is maximal; for $p'(n)\le p\le26.3$ we have $V_n\le1$ and $\Phi\le1$, so Ball's section is maximal. If $p\ne p'(n)$, then $V_n\ne1$, and by the strict inequality of \cref{prop:secn-max} the maximum of $\Phi$ is attained only at the permutations of $x_d$ (if $V_n>1$) or of $e$ (if $V_n<1$); as $x=(a_1^2,\dots,a_n^2)$, these are the unit vectors $a$ with all $\abs{a_j}=1/\sqrt n$, or with two coordinates $\pm1/\sqrt2$ and the others $0$. If $p=p'(n)$, then $V_n=1$ and the maximum is attained exactly at the permutations of $x_d$ and of $e$. For $p\ge26.3$ Ball's section is maximal by Theorem~1(A) of \citet{brazitikos2026dimension}, since $p_0<26.3$. On $(2,\frac52]$ the diagonal sections are the only maximal ones, so $V_n>1$ there, and by \cref{prop:secn-cross} the two sections have the same volume for $2<p\le26.3$ only at $p'(n)$. So \cref{conj:sec} holds in dimension $n$ with the threshold of \cref{prop:secn-cross}; since this threshold lies in $(2,26.3)$, \cref{lem:unique} shows that it is the only one and that it is the number $p'(n)$ defined after \cref{conj:sec}. As it holds in every dimension $n\ge3$ (by \cref{thm:secthree,thm:secfour} for $n=3,4$), \cref{prop:sections-rate} gives $n(p_0-p'(n))\to L_s$, and \cref{rem:sections-threshold} gives $p'(n)>p_0-650/n$ for $n\ge31$. Finally, $p'(3)<p'(4)<\numSecNFiveLo<p'(5)$ by \cref{thm:secthree,thm:secfour}, and the remaining claims are those of \cref{prop:secn-cross}.
+\end{proof}
+
+--- [sec-secn.tex]
+By \cref{lem:Gder}, which applies to $\phi$ up to the factor $\kappa_p$ and a change of scale, and for every exponent $p>2$ (its proof uses only \cref{lem:regs}, which holds on compact ranges of exponents),
+\begin{equation}
+  \mathcal Q(s):=-\frac{G''(s)}{\sqrt s}=\kappa_p\int_0^\infty\abs\phi^{s-2}\Big(\frac{\mathcal N_1}{4s}-\mathcal N_2^2\Big)\dd v,
+  \label{eq:secn-Q}
+\end{equation}
+with $\mathcal N_1$ and $\mathcal N_2$ as in \Iref{eq:N12}, for $\phi$. For $s\ge5$ let $\ell_s(t)=G(s)+G'(s)(t-s)$ be the tangent line of $G$ at $s$.
+
+--- [sec-secthree.tex]
+In this section we prove \cref{thm:secthree}. Throughout, $p>2$ is the exponent of the ball, $d=(1,1,1)/\sqrt3$, $e_{12}=(e_1+e_2)/\sqrt2$, $F=\{a\in S^2:a_1\ge a_2\ge a_3\ge0\}$, and
+\[
+  V_p(a)=\vol_2\big(B_p^3\cap a^\perp\big)\quad(a\in S^2),\qquad\mathcal E(p)=V_p(d)-V_p(e_{12}).
+\]
+The section by $e_{12}^\perp$ is the image of $B_p^2$ under a linear map of determinant $2^{1/2-1/p}$, so $V_p(e_{12})=2^{1/2-1/p}\vol_2(B_p^2)$, but $V_p(d)$ has no closed form. In dimension three we do not need the Fourier-analytic machinery of the previous sections: a section is a planar convex body, and its area is a one-dimensional integral of an elementary function, which can be enclosed in ball arithmetic together with its derivatives in the normal vector and in $p$. The proof has two parts.
+
+--- [sec-secthree.tex]
+\begin{proof}[Proof of \cref{thm:secthree}]
+  For $2<p\le\frac52$, \cref{thm:near2}(ii) says that the maximal sections are exactly the sections by the hyperplanes orthogonal to $(\pm1,\pm1,\pm1)$; in particular $\mathcal E(p)>0$. For $\frac52\le p\le26.3$: $V_p$ is invariant under permutations and sign changes of the coordinates, which map every unit vector into $F$, so by \cref{prop:secthree-max} the maximal sections are exactly the images of the section by $d^\perp$ if $\mathcal E(p)>0$, those of the section by $e_{12}^\perp$ if $\mathcal E(p)<0$, and both if $\mathcal E(p)=0$. For $p\ge26.3$, Theorem~1(A) of \citet{brazitikos2026dimension} shows that the section by $e_{12}^\perp$ is maximal, because $p\ge p_0$ for their threshold $p_0$: it is the only zero in $(2,\infty)$ of $\omega(p)=2^{1-2/p}-\frac6\pi\Gamma(1+\frac1p)^3/\Gamma(1+\frac3p)$ (the equation of \citet{oleszkiewicz2003comparison} in another form; see \citep[(4)]{brazitikos2026dimension} and \citep[Lemma~2.3]{koenig2025maximal}), and in ball arithmetic $\omega(4)<\numSecThreeGfour<0<\numSecThreeGcut<\omega(26.3)$, so that $p_0\in(4,26.3)$. Moreover, $\mathcal E(p)<0$ for $p\ge26.3$: by the theorem of \citet{meyer1988sections}, $V_p(d)/\vol_2(B_p^2)$ is nondecreasing in $p$, so it is at most its limit $\vol_2(B_\infty^3\cap d^\perp)/\vol_2(B_\infty^2)=3\sqrt3/4$ (the section of the cube $[-1,1]^3$ is a regular hexagon with side $\sqrt2$), while $V_p(e_{12})/\vol_2(B_p^2)=2^{1/2-1/p}\ge2^{1/2-1/26.3}>3\sqrt3/4+\numSecThreeMP$.
+
+--- [sec-secthree.tex]
+Below $\frac52$ and above $26.3$ the general results suffice, and the work is the range $[\frac52,26.3]$, which contains $p'(3)$. Numerically, $d$ is a strict local maximum of $V_p$ on the sphere for every $p$ in this range, while $e_{12}$ is one only from $p\approx4.3$ on, and near $p'(3)$ both are, with almost equal values. As in \Iref{sec:three}, we treat neighborhoods of $d$ and $e_{12}$ by a local argument (\cref{sec:secthree-local}) and cover the rest of $F$ by boxes on which a linear lower bound suffices (\cref{sec:secthree-box}); both rest on a planar formula for $V_p$ (\cref{sec:secthree-planar}).
+
+--- [sec-sections.tex]
+In this section we prove \cref{thm:near2}(ii). The argument is that of \Iref{sec:uniform}, with Ball's function in place of Haagerup's, and we describe the changes. As in \cref{sec:first}, $r$ denotes the exponent of the ball, the $p$ of \cref{thm:near2}(ii). Let $2<r\le\frac52$,
+\[
+  \alpha=\tfrac1r\in[\tfrac25,\tfrac12),\qquad\eta=\tfrac12-\alpha\in(0,\tfrac1{10}],
+\]
+let $\tilde\psi=\tilde\psi(\cdot\,;\alpha)$ be the characteristic function of $\tilde Z$ (\cref{sec:first}), $E(v)=e^{-v^2/2}$, $D=\tilde\psi-E$ and $D_j=\partial_v^jD$, and let $\mathcal N_1$, $\mathcal N_2$ be defined by \Iref{eq:N12} with $\tilde\psi$ in place of $\psi$. With $\Delta_n$ and $x_d$ as in \Iref{sec:uniform}, let
+\[
+  \tilde\Phi(x)=\int_0^\infty\tilde P_x(u)\dd u,\qquad\tilde P_x(u)=\prod_{j=1}^n\tilde\psi\big(\sqrt{x_j}\,u\big)\qquad(x\in\Delta_n).
+\]
+By \eqref{eq:secvol} and \eqref{eq:Nsfourier}, the normalized volume of $B_r^n\cap a^\perp$ is $\tilde\Phi(x)/(\pi f_{\tilde Z}(0))$ for a unit vector $a$ and $x=(a_1^2,\dots,a_n^2)$. So \cref{thm:near2}(ii) is the statement that for every $n\ge3$ and every $\alpha\in[\frac25,\frac12)$,
+\begin{equation}
+  \tilde\Phi(x)<\tilde\Phi(x_d)\qquad\text{for every }x\in\Delta_n\setminus\{x_d\}.
+  \label{eq:unifsec}
+\end{equation}
+Ball's function of $\tilde Z$ is
+\[
+  G(s)=\sqrt s\int_0^\infty\abs{\tilde\psi(v)}^s\dd v=\int_0^\infty\abs{\tilde\psi(t/\sqrt s)}^s\dd t\qquad(s\ge1),
+\]
+which is finite because $\abs{\tilde\psi(v)}\le C\min\{1,v^{-2}\}$ by \cref{lem:regs}. At $\alpha=\frac12$, $G$ and $\tilde\Phi$ are constant, equal to $\sqrt{\pi/2}$. By \cref{prop:firstsec} and the value $1$ of the logarithmic derivative in $\alpha$ of $f_{\tilde Z}(0)$ at $\alpha=\frac12$, for even $n$
+\[
+  G(n)=\tilde\Phi(x_d)=\sqrt{\frac\pi2}\,\Big(1+\eta\Big((n-1)\log\frac n{n-1}-1\Big)\Big)+O(\eta^2).
+\]
+The coefficient of $\eta$, as a function of a real variable $s\ge1$ in place of $n$, is concave, with second derivative $-\sqrt{\pi/2}\,s^{-2}(s-1)^{-1}$. The two properties of $G$ that we prove, uniformly in $\alpha$, are concavity on $[2,\infty)$, and, on $[\frac54,2]$, that $G$ lies below its tangent line at $s=3$; near $s=1$ the margin of the latter becomes very small as $r$ approaches $\frac52$ (numerically, it fails for $r\ge2.55$), and vectors with a coordinate $a_j^2\ge\frac45$ are treated with a bound of Barthe instead. Numerically, this route reaches up to about $r=2.9$, where the concavity of $G$ at $s=2$ is lost.
+
+--- [sec-sections.tex]
+\begin{proof}
+  As for \Iref{lem:Fder}, from $G(s)=\int_0^\infty e^{s\ell(t/\sqrt s)}\dd t$ with $\ell=\log\abs{\tilde\psi}$ and $\dd t=\sqrt s\dd v$. Domination: by \cref{lem:regs}, $\abs{\tilde\psi^{(k)}(v)}\le C\min\{1,v^{-2}\}$ for $k\le2$, so $\mathcal N_1=O(v^{-2})$, $\mathcal N_2=O(v^{-1})$, $\mathcal N_2^2=O(v^{-2})$ and $\abs{\tilde\psi}^s\abs{\log\abs{\tilde\psi}}\le C\abs{\tilde\psi}^{3/4}=O(v^{-3/2})$ for $s\ge1$, while near $v=0$, $\mathcal N_1$ and $\mathcal N_2$ are $O(v^4)$. Boundedness: there are $\kappa>0$, $v_0>0$ and $\rho<1$ with $\abs{\tilde\psi(v)}\le e^{-\kappa v^2}$ for $v\le v_0$ and $\abs{\tilde\psi(v)}\le\rho$ for $v\ge v_0$, since $\tilde Z$ has a density and variance $1$; so $G(s)\le\sqrt{\pi/(4\kappa)}+\sqrt s\,\rho^{s-1}\int_0^\infty\abs{\tilde\psi}\dd v$.
+\end{proof}
+
+--- [sec-sections.tex]
+\begin{proof}
+  This is \Iref{lem:tangent} for the function $-G$, which by \cref{prop:cvxsec} and \cref{lem:Gder} is strictly convex and bounded on $[2,\infty)$: its derivative is nonpositive and tends to $0$, so $G'(s)=\int_s^\infty(-G'')$ is positive. For (ii) and $s\le3$, $\tilde\ell_n(3)\ge G(3)$ and $G'(n)\le G'(3)$ give $\tilde\ell_n(s)\ge G(3)+G'(3)(s-3)$.
+\end{proof}
+
+--- [sec-sections.tex]
+For $x\in\Delta_n$ with $x_j<\frac45$ for every $j$, let $k(x)$ and $w=x-x_d$ be as in \Iref{sec:uniform}. The function $\tilde{\mathcal G}(x)=\sum_{x_j>0}x_j\,{(\tilde\ell_n-G)(s_j)}$ is nonnegative because every $s_j>\frac54$. As in \Iref{eq:key}, \cref{lem:ballsec,lem:tangentsec} give
+\begin{equation}
+  \tilde\Phi(x_d)-\tilde\Phi(x)\ge G'(n)\big(n-k(x)\big)+\tilde{\mathcal G}(x)-\tilde\delta_n,
+  \label{eq:keysec}
+\end{equation}
+and if $k(x)=n$, every $x_j\le\frac12$ and $-t^3G''(t)\ge c\eta$ for $t$ between $n$ and every $s_j$, then $\tilde{\mathcal G}(x)\ge\frac{c\eta}2\abs w^2$. For even $n$, where $\tilde\delta_n=0$, \eqref{eq:unifsec} follows: if $x_j\ge\frac45$ for some $j$, from \cref{lem:largecoord}, and otherwise exactly as in \Iref{sec:uniform}, from \eqref{eq:keysec} and \cref{lem:tangentsec}.
+
+--- [sec-sections.tex]
+For odd $n$, $\tilde\Phi$ is three times continuously differentiable in the relative interior of $\Delta_n$, with derivatives computed under the integral sign: by \cref{lem:regs}, the $k$-th derivative of $\tilde\psi(\sqrt{x_j}\,u)$ in $x_j$ is at most $C(1+u)^k\min\{1,u^{-2}\}$, locally uniformly in $x_j>0$, so each derivative of order at most three of $\tilde P_x(u)$ in $x$ is at most $C(1+u)^3\min\{1,u^{-2n}\}=O(\min\{1,u^{-3}\})$, locally uniformly in $x$. The proofs of Lemmas~\Inum{lem:hess} and~\Inum{lem:third} apply verbatim, with the measure $\dd u=\sqrt n\dd v$, and give $\mathrm D\tilde\Phi(x_d)[w]=0$ and $\mathrm D^2\tilde\Phi(x_d)[w,w]=-\tilde\lambda_n\abs w^2$ for $\sum_jw_j=0$, where
+\[
+  \tilde\lambda_n=\frac{n^{5/2}}4\int_0^\infty\tilde\psi^{n-2}\mathcal N_1\dd v\ge n^{7/2}\tilde{\mathcal Q}(n)-\frac{n^{5/2}}2\,\tilde C_n,\qquad\tilde C_n=\int_{\{\tilde\psi<0\}}\abs{\tilde\psi}^{n-2}\abs{\mathcal N_1}\dd v,
+\]
+and, with $T_1$ and $T_2$ as in \Iref{sec:uniform} for $D=\tilde\psi-E$, a direct expansion gives $\mathcal N_1=4(T_1^2-\tilde\psi T_2)$ (the formulas for $T_1$ and $T_2$ give $0$ when $D$ is replaced by $E$, so they may be applied to $\tilde\psi$ instead of $D$); hence also
+\[
+  \tilde\lambda_3=9\sqrt3\int_0^\infty\big(T_1^2\tilde\psi-T_2\tilde\psi^2\big)\dd v.
+\]
+With $f_B$ and $f_S$ as in \Iref{sec:uniform} but with bounds over $\alpha\in[\frac25,\frac12]$, $\partial_\eta=-\partial_\alpha$ in place of $\partial_\alpha$ and $\frac1{10}$ in place of $\eta_2$,
+\[
+  \abs{\mathrm D^3\tilde\Phi(z)[w,w,w]}\le\eta\,\tilde c_3(n,\varepsilon)\abs w^3,\qquad\tilde c_3(n,\varepsilon)=\sqrt n\int_0^\infty\min\{f_B(t),f_S(t)\}\dd t,
+\]
+for $z$ with $\abs{nz_m-1}\le\varepsilon$; again $\tilde c_3(n,\varepsilon)$ is nondecreasing in $\varepsilon$.
+
+--- [sec-sections.tex]
+\emph{Proof of \eqref{eq:unifsec} for odd $n$.} If $x_j\ge\frac45$ for some $j$, \eqref{eq:unifsec} follows from \cref{lem:largecoord} and (C1). Otherwise, this is the proof in \Iref{sec:uniform}, with $\Phi(x)-\Phi(x_d)$, $F-\ell_n$, $\abs{F'(n)}$, $\delta_n$ and $\lambda_n$ replaced by $\tilde\Phi(x_d)-\tilde\Phi(x)$, $\tilde\ell_n-G$, $G'(n)$, $\tilde\delta_n$ and $\tilde\lambda_n$, and \eqref{eq:keysec}, \cref{lem:tangentsec,prop:oddsec} in place of \Iref{eq:key}, \Iref{lem:tangent} and \Iref{prop:odd}. In the last step, for $0<\abs w\le \rho_n$,
+\[
+  \tilde\Phi(x_d)-\tilde\Phi(x)=\frac{\tilde\lambda_n}2\abs w^2-\frac16\mathrm D^3\tilde\Phi(z)[w,w,w]\ge\frac{\abs w^2}6\big(3\tilde\lambda_n-\eta\,\tilde c_3(n,\varepsilon_n)\,\rho_n\big)>0.\qquad\qed
+\]
+
+--- [sec-sections.tex]
+The programs \texttt{cvx\_sec.py}, \texttt{tangent\_sec.py} and \texttt{oddn\_sec.py} follow those of \Iref{sec:unifcomp}; we list the differences.
+
+--- [sec-sections.tex]
+\emph{The characteristic function.} The moment series is
+\[
+  \tilde\psi(v)=\sum_{k\ge0}(-1)^k\frac{\tilde\mu_{2k}v^{2k}}{(2k)!},\qquad\tilde\mu_{2k}=\E\tilde Z^{2k}=\frac{\Gamma((2k+1)\alpha)}{\Gamma(\alpha)\tilde m_2^k},
+\]
+and the Taylor coefficients in $\eta$ of the terms with $k>40$ are bounded with Cauchy's estimates on the disk of radius $\frac1{10}$ around $\eta$. The density of $\abs{\tilde Z}$ is $Ae^{-Bx^r}$ with $A=\sqrt{\tilde m_2}/\Gamma(1+\alpha)$ and $B=\tilde m_2^{r/2}$. For $j\ge0$ and $v>0$, one integration by parts gives
+\[
+  \tilde\psi^{(j)}(v)=\mathrm{Re}\,\frac{i^{j+1}}v\int_0^\infty e^{ivx}h_j(x)\dd x,\qquad h_j(x)=\big(jx^{j-1}-rBx^{j+r-1}\big)Ae^{-Bx^r},
+\]
+and, as in \Iref{lem:contour}, the path can be moved to the ray $\arg x=\omega=\frac\pi6$, since $r\omega\le\frac{5\pi}{12}<\frac\pi2$. The integral over $[10^{-10},14]$ is computed with the integrator of \citet{johansson2018numerical}, and the two tails are bounded as in \Iref{lem:tails}, whose proof applies to each of the two terms of $h_j$ with the following changes. A term has the form $\hat Ax^\gamma e^{-Bx^r}$, with $(\hat A,\gamma)=(jA,\,j-1)$, present only for $j\ge1$, or $(\hat A,\gamma)=(rBA,\,j+r-1)$. So $r$ takes the place of $p$, the exponent $\gamma\ge0$ that of $p-2$, and $\log\hat A$ that of $\log A$; the Taylor coefficients of $\gamma$ replace the $p_i$ where it comes from the power $x^{p-2}$, that is, in the terms $\abs{p_i}\omega/\ell_0+\abs{p_i}$ of $\hat c_i$ and $\abs{p_i}$ of $G_i$. For $t\le t_0$ the proof uses only $t^\gamma\le1$ and $t^r\le t^2$, which hold because $\gamma\ge0$ and $r\ge2$. For $t\ge T$ it uses $t^\gamma\le t^{\gamma_M}$ and the bound $t^{r_M+i}G_i$ for the modulus of the $i$-th Taylor coefficient of the logarithm of the integrand, and we use $t^r\ge t^{r_m}$ instead of $t^p\ge t^2$, where $\gamma_M$ and $r_M$ are the largest values of $\gamma$ and $r$ on the interval of exponents and $r_m\ge2$ is the smallest value of $r$. The bound for the tail beyond $T$ is therefore that of \Iref{lem:tails} with $\sup\hat A$ in place of $A_M$, with $M_k=\gamma_M+k(r_M+1)$ and $b=B_m\cos(r_M\omega)$, and with $\int_T^\infty t^{M_k}e^{-bt^{r_m}}\dd t=\Gamma\big(\frac{M_k+1}{r_m},bT^{r_m}\big)/\big(r_mb^{(M_k+1)/r_m}\big)$ as its last factor. As in \Iref{lem:farj}, for $\lambda=v/2\ge3$ and $\alpha\in[\frac25,\frac12]$,
+\[
+  \abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le\frac1v\Big(\frac{U_0}{\lambda^j}+\frac{W_0+W_1\log\lambda}{\lambda^{j+2}}+\frac{X_0+X_1\log\lambda}{\lambda^{j+4}}\Big)
+\]
+with the constants of \cref{tab:farsec}. Hence $\abs{\partial_\alpha\tilde\psi^{(j)}(v)}\le c_jv^{-\sigma_j}\log v$ for $v\ge400$, where $\sigma_0=3$, $\sigma_1=2$, $\sigma_2=3$, $\sigma_3=4$, and the constants $c_j$ are also given in \cref{tab:farsec}. Near $v=0$, $\abs{\log(\tilde\psi/E)}\le\numSecNearCr\,\eta$ on the complex disk $\abs v\le0.8$, and $\log\tilde\psi=-v^2/2-\tilde\theta v^4/8+O(v^6)$ with $\tilde\theta=1-\tilde\mu_4/3$ and $\tilde\theta/\eta\in[\numSecThetaLo,\numSecThetaHi]$.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:cvxsec}(a).} The range of $\eta$ is split into \numSecBoxes{} boxes: $[0,1/1024]$, where all bounds are proportional to $\eta$, followed by intervals whose endpoints grow by the factor $5/4$, up to $1/10$, those wider than $1/256$ being cut into the fewest equal parts of width at most $1/256$. The scheme of \Iref{prop:cvx}(a) applies with the measure $\dd v$ in place of $v^{-2}\dd v$, and with one refinement: the coefficient of order $0$ in $\eta$ of the integrand, and that of its derivative in $s$, are enclosed on each cell by a centered form in $v$ (their value at the center plus the half-length of the cell times a bound for their $v$-derivative). The enclosure over the whole cell overestimates by an amount that is not small compared with $\eta$, and does not decrease with the width of the box. Since our bounds for the integrand now decay only like $v^{-2}\log^2v$ (for $s$ close to $2$), the bounds $L_j$ for $\abs{\partial_\eta D_j}$ on the cells of $[12,400]$ are taken over eight subintervals of $[0,\frac1{10}]$, and beyond $400$ we use the decay $c_jv^{-\sigma_j}\log v$ and $\int_V^\infty v^{-\sigma}\log^kv\dd v=\Gamma(k+1,(\sigma-1)\log V)/(\sigma-1)^{k+1}$. For $s\ge4096$ we use the substitution $t=v\sqrt s$, which gives $s^{7/2}\tilde{\mathcal Q}(s)\ge\numSecCvxLarge\,\eta$. The smallest lower bound for $s^{7/2}\tilde{\mathcal Q}/\eta$ is \numSecCvxMin{}, for $\eta$ close to $\frac1{10}$ and $s$ between $300$ and $500$, where the cruder bounds on $[12,400]$ matter most; on the cell $[2,2.08]$ the smallest lower bound is \numSecCvxTwo{}.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:cvxsec}(b).} By \cref{lem:Gder}, and since $G$ is constant at $\alpha=\frac12$,
+\begin{gather*}
+  G(3)+G'(3)(s-3)-G(s)=\int_0^\infty\big(\tilde g_s(\abs{\tilde\psi})-\tilde g_s(E)\big)\dd v,\\
+  \tilde g_s(y)=-\sqrt s\,y^s+\frac{\sqrt3\,(3+s)}6\,y^3-\sqrt3\,(3-s)\,y^3\log y,
+\end{gather*}
+and the scheme is that of \Iref{prop:cvx}(b), with $24$ cells of width $\frac1{32}$ in $s$. The smallest certified margin is \numSecTanMin{}. Near $s=1$ the margin is much smaller (numerically about $0.013\,\eta$ at $s=1$ for $r=\frac52$, and negative for $r\ge2.55$), because $\tilde\psi(v)$ decays only like $v^{-r-1}$ (the density of $\tilde Z$ has the singularity $\abs z^r$ at $0$), so that for $s$ close to $1$ the tail of $\abs{\tilde\psi}^s$ costs a large part of the margin; this is why vectors with a large coordinate are treated with \cref{lem:largecoord}.
+
+--- [sec-sections.tex]
+\emph{\Cref{prop:oddsec}.} For the last inequality of (C1) we use $\pi f(0)\ge\numSecPif$ for $\alpha\in[\frac25,\frac12]$. Otherwise we proceed as for \Iref{prop:odd}, with $\tilde\delta_n$ and $\tilde C_n$ bounded on the cells of $[0,400]$ and with the decay of the far bounds beyond. The bounds for $\abs{\partial_\eta D_j}$, $\abs{\partial_\eta T_k}$ and $\abs{\partial_\eta D_{[k]}}$ are taken over $40$ subintervals of $[0,\frac1{10}]$ on the cells of $[0,\frac32]$, where the moment series is used, over $64$ on those of $[\frac32,6]$, and over $8$ beyond: with eight subintervals the bound for $\abs{\partial_\eta T_3}$ is more than $20$ times larger near $v=\frac32$, and $6$ times larger near $v=2$, because the remainder of the expansion in $\eta$ at the midpoint, the only part evaluated over the whole interval, is large there. For $n=3$ and $\eta\ge\frac1{16}$ we also bound $\tilde\lambda_3$ from below directly, by its formula in terms of $T_1$ and $T_2$. With $g=T_2\tilde\psi^2-T_1^2\tilde\psi$, the integral of $g$ over each cell of $[0,6]$ is enclosed by its value at the center times the length, plus or minus $h^2\sup\abs{g'}$ ($h$ the half-length); beyond $6$ we use $g=\tilde\psi_{[2]}\tilde\psi^2-\tilde\psi_{[1]}^2\tilde\psi$ (the same function, written with the $\tilde\psi_{[k]}$ of \Iref{sec:uniform}) and $\abs g\le b_2M^2+b_1^2M$. This gives $\tilde\lambda_3\ge\numSecLamThree\,\eta$, while the lower bound for $\tilde\lambda_3$ in terms of $\tilde{\mathcal Q}(3)$ and $\tilde C_3$, with $\tilde C_3$ estimated as for \Iref{prop:odd}, is about four times smaller near $\eta=\frac1{10}$. The integral defining $\tilde c_3$ is taken over cells in $t$ up to $400$; for $t\ge400$ every $v_m$ is at least $300$, and there every factor in $f_B$ is at most a constant times $v^{-1}\log v$ (the far bounds at $V=300$), so that $f_B(t)$ is at most a constant times $(\log(\sqrt{1-\varepsilon}\,t)/(\sqrt{1-\varepsilon}\,t))^3$. For instance $\tilde c_3(3,0.05)\le\numSecCthreeA$. For $n\ge17$, $\tilde c_3(n,0.05)\le\numSecOddKu\,n^6$, and since now $\tilde\delta_{n+2}/\sqrt{n+2}\le\mu^2\tilde\delta_n/\sqrt n$, the three inequalities for the monotonicity in $n$ become
+\[
+  \Big(1+\frac2{17}\Big)^{5/2}\mu^2<1,\qquad\Big(1+\frac2{17}\Big)^{25/4}\mu<1,\qquad\Big(1+\frac2{17}\Big)^{5/2}(\eta\sup L_0)^2<1,
+\]
+with $\mu\le\numSecOddMu$; the smallest margin at $n=17$ is a factor of \numSecOddTail{}.
+
+--- [sec-thresholds.tex]
+\section{The thresholds}
+\label{sec:thresholds}
+
+--- [sec-thresholds.tex]
+In this section we show that the threshold $p'(n)$ defined after \cref{conj:sec} exists, that it is the only candidate for the threshold of that conjecture, and that the exponent at which the two candidate sections have the same volume approaches $p_0$ at the rate $L_s/n$.
+
+--- [sec-thresholds.tex]
+\subsection{Existence and uniqueness}
+
+--- [sec-thresholds.tex]
+\begin{remark}
+  \label{rem:sections-threshold}
+  The argument for the last claim of \Iref{thm:threshold}(ii) applies to sections as well. For $n\ge3$ let $p'(n)$ be the smallest $r>2$ such that the section of $B_p^n$ by Ball's hyperplane $(e_1+e_2)^\perp$ has maximal volume for every $p\ge r$. It exists: the set $R$ of such $r$ contains $p_0$, by Theorem~1(A) of \citet{brazitikos2026dimension}; it contains no $r\le\frac52$, because for $2<p\le\frac52$ Ball's hyperplane is not maximal, by \cref{thm:near2}(ii), as $e_1+e_2$ is not a multiple of a vector $(\pm1,\dots,\pm1)$ when $n\ge3$; and $R$ is closed, because the volume of each section, and hence the maximal volume, depends continuously on $p$. So $\frac52<p'(n)\le p_0$. By Theorem~1.1(a) of \citet{koenig2024hyperplane}, for $5\le p<p_0$ and $n\ge650/(p_0-p)$ the diagonal section of $B_p^n$ is larger than the section by $(e_1+e_2)^\perp$. For $n\ge31$ the exponent $p_1=p_0-650/n$ satisfies $p_1\ge5$, because $650/31<21.2<p_0-5$, so Ball's hyperplane is not maximal at $p_1$, and $p'(n)>p_1$. Hence $p'(n)\in(p_0-650/n,p_0]$ for $n\ge31$.
+\end{remark}
+
+--- [sec-thresholds.tex]
+The threshold $p'(n)$ is the only candidate for the threshold of \cref{conj:sec}. The following lemma shows that it suffices to compare the two candidate hyperplanes on $(2,26.3]$ to prove that this threshold is unique.
+
+--- [sec-thresholds.tex]
+\begin{lemma}[Uniqueness of the threshold]
+  \label{lem:unique}
+  Let $n\ge3$. Suppose that for some $p_*\in(2,26.3)$ the section of $B_p^n$ by $(e_1+\dots+e_n)^\perp$ has maximal volume for $2<p\le p_*$, the section by $(e_1+e_2)^\perp$ has maximal volume for $p\ge p_*$, and for $2<p\le26.3$ these two sections have the same volume only at $p=p_*$. Then $p_*=p'(n)$, and no other number has the property required of the threshold in \cref{conj:sec}.
+\end{lemma}
+
+--- [sec-thresholds.tex]
+\begin{proof}
+  Two sections that both have maximal volume at the same exponent have the same volume. Let $t\ne p_*$ be a real number such that the section by $(e_1+\dots+e_n)^\perp$ has maximal volume for every $p\in(2,t]$ and the section by $(e_1+e_2)^\perp$ for every $p>2$ with $p\ge t$. If $t<p_*$, both sections have maximal volume for every $p$ in the nonempty interval $(\max\{t,2\},p_*)$. If $t>p_*$, both have maximal volume for every $p$ in the interval $(p_*,\min\{t,26.3\})$, which is not empty because $p_*<26.3$. In both cases the two volumes agree at some $p\in(2,26.3]$ other than $p_*$, a contradiction. Moreover, the section by $(e_1+e_2)^\perp$ has maximal volume for every $p\ge p_*$, so $p'(n)\le p_*$; and it does not have maximal volume at any $p\in(2,p_*)$, since there the section by $(e_1+\dots+e_n)^\perp$ has maximal volume and a different volume. So $p'(n)=p_*$.
+\end{proof}
+
+--- [sec-thresholds.tex]
+\subsection{The thresholds for large \texorpdfstring{$n$}{n}}
+\label{sec:sections-rate}
+
+--- [sec-thresholds.tex]
+The rate of the thresholds of the projections (\Iref{thm:threshold}(iii)) has a counterpart for sections, with $p_0$ in place of $\frac43$ and Ball's function in place of Haagerup's. In this subsection $p>2$ is the exponent of the ball, $\alpha=1/p$, and $\tilde Z$, $\tilde\psi$ and $\tilde N$ are as in \cref{sec:first}; by \eqref{eq:secvol} and \eqref{eq:Nsfourier}, $\tilde N(a,\alpha)$ is the normalized volume $\vol(B_p^n\cap a^\perp)/\vol(B_p^{n-1})$ of the section by $a^\perp$ for a unit vector $a$. Let $d_n=(e_1+\dots+e_n)/\sqrt n$ and
+\[
+  \tilde g(\alpha)=\frac1{\sqrt{2\pi}\,f_{\tilde Z}(0)}=2\Gamma(1+\alpha)\Big(\frac{\Gamma(\alpha)}{2\pi\Gamma(3\alpha)}\Big)^{1/2},\qquad\kappa_4(\alpha)=\E\tilde Z^4-3=\frac{\Gamma(5\alpha)\Gamma(\alpha)}{\Gamma(3\alpha)^2}-3,
+\]
+the limit of the normalized diagonal sections (\cref{lem:secdiag} below) and the fourth cumulant (excess kurtosis) of $\tilde Z$. Ball's section, by the hyperplane orthogonal to $e_{12}=(e_1+e_2)/\sqrt2$, has normalized volume $\tilde N(e_{12},\alpha)=2^{1/2-\alpha}$, and the equation of \citet{oleszkiewicz2003comparison} for $p_0$ is $\Delta(p_0)=0$, where
+\[
+  \Delta(p)=\tilde g(1/p)-2^{1/2-1/p}
+\]
+(squared, it is the equation $\omega(p)=0$ in the proof of \cref{thm:secthree}, since $\Gamma(\alpha)/\Gamma(3\alpha)=3\Gamma(1+\nobreak\alpha)/\Gamma(1+\nobreak3\alpha)$). So $p_0$ is the only zero of $\Delta$ in $(2,\infty)$ \citep[(4)]{brazitikos2026dimension}, \citep[Lemma~2.3]{koenig2025maximal}, and $\Delta>0$ on $(2,p_0)$, as $\omega(4)<0$. Up to the factor $2^{1/2-1/p_0}$, $\Delta'(p_0)$ is the derivative at $p_0$ of the limit of the ratio of the diagonal sections to Ball's section, which \citet[Remark~(a) after Theorem~1.1]{koenig2024hyperplane} gives as about $-1/1316$.
+
+--- [sec-thresholds.tex]
+By \cref{thm:secthree,thm:secfour,thm:secall}, for every $n\ge3$ the two sections have the same volume at exactly one exponent in $(2,26.3]$, which is $p'(n)$; so $p_\times(n)$ exists for every $n\ge3$ and $p'(n)=p_\times(n)$, so that $n(p_0-p'(n))\to L_s$. In floating point, which is not used in any proof, the crossings $p_\times(n)$ give $n(p_0-p_\times(n))$ about $64$ for $n=3$ and $183$ for $n=100$ (\cref{sec:secthree}), increasing toward $L_s=195.0\ldots$; these approximate crossings, for eleven values of $n$ from $3$ to $100$, are listed in \file{results/explore_secn.txt}. For projections, the corresponding constant is $L=0.457\ldots$ in the variable $q$ (\Iref{thm:threshold}(iii)), where the threshold is approached from above rather than from below.
+

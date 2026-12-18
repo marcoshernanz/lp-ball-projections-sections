@@ -1,0 +1,144 @@
+\section{Exponents close to one}
+\label{sec:one}
+
+In this section $\beta=1-\frac1q$ is small. For $q\le\frac43$ we have $\cs=c_2$ and $T(q)=2^{\beta-1/2}$.
+
+\subsection{Szarek's induction and transfer}
+
+Let $\varepsilon_1,\varepsilon_2,\dots$ be independent random signs, and for a unit vector $a$ with $a_1\ge a_2\ge\dots$ put
+\[
+  m(a)=\frac{a_1+a_2}2+\frac12\max\Big\{a_1-a_2,\frac\rho{\sqrt2}\Big\}-\frac1{\sqrt2}.
+\]
+
+\begin{lemma}
+  \label{lem:szarek}
+  $\E\abs{\sum_ja_j\varepsilon_j}\ge\frac1{\sqrt2}+m(a)$.
+\end{lemma}
+
+\begin{proof}
+  Let $U=a_1\varepsilon_1+a_2\varepsilon_2$ and $W=\sum_{j\ge3}a_j\varepsilon_j$. As in \cref{lem:two}, $\E\abs{U+W}=\E\max\{\abs U,\abs W\}$, and $\abs U$ equals $a_1+a_2$ or $a_1-a_2$ with probability $\frac12$ each. By Jensen's inequality in $W$ and Szarek's inequality $\E\abs W\ge\rho/\sqrt2$,
+  \[
+    \begin{aligned}
+      \E\abs{U+W}&\ge\tfrac12\max\{a_1+a_2,\E\abs W\}+\tfrac12\max\{a_1-a_2,\E\abs W\}\\
+      &\ge\tfrac12(a_1+a_2)+\tfrac12\max\{a_1-a_2,\rho/\sqrt2\}.
+    \end{aligned}\qedhere
+  \]
+\end{proof}
+
+\begin{corollary}
+  \label{cor:szarek}
+  Let $1<q\le\frac43$ and $\tau(\beta)=2^{-1/2}(2^\beta-1)$. If $m(a)\ge\tau(\beta)$, then $\E\abs{S_q(a)}\ge\cs(q)$.
+\end{corollary}
+
+\begin{proof}
+  $N_1(a)=\E\abs{\sum a_j\varepsilon_j}\ge2^{-1/2}+\tau(\beta)=2^{\beta-1/2}=T(q)$; apply \cref{cor:transfer} on the interval~$[1,q]$.
+\end{proof}
+
+\subsection{The extremal zone}
+
+The set where $m(a)<\tau(\beta)$ contains $(e_1+e_2)/\sqrt2$ and shrinks to it as $\beta\to0$.
+
+\begin{lemma}
+  \label{lem:zone}
+  Let $0<\beta\le0.01$ and let $a$ be a unit vector with $a_1\ge a_2\ge0.64$ and $m(a)<\tau(\beta)$. Then, with $d=a_1-a_2$,
+  \[
+    d\le1.0122\,\beta,\qquad\rho\le1.4315\,\beta,\qquad\log\frac{a_1}{a_2}\le1.4317\,\beta,\qquad a_2\ge0.7019.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $\bar\tau=2\tau(\beta)=\sqrt2(2^\beta-1)$, $\sigma=a_1+a_2$ and $M=\max\{d,\rho/\sqrt2\}$. The assumption reads $\sigma+M<\sqrt2+\bar\tau$. Since
+  \[
+    \sigma^2+d^2=2r^2=2-2\rho^2\qquad\text{and}\qquad2\rho^2+d^2\le5M^2,
+  \]
+  we get $\sqrt{2-5M^2}<\sqrt2+\bar\tau-M$. The right-hand side is positive, since $M\le M_0<0.301$, where
+  \[
+    M_0=\max\Big\{\sqrt{1-0.64^2}-0.64,\ \sqrt{(1-2\cdot0.64^2)/2}\Big\},
+  \]
+  so squaring gives
+  \[
+    6M^2-2\sqrt2M+c>2\bar\tau M\ge0,\qquad c=2\sqrt2\bar\tau+\bar\tau^2.
+  \]
+  So $M$ lies outside the interval between the roots $\mu_\pm=(2\sqrt2\pm\sqrt{8-24c})/12$ of $6M^2-2\sqrt2M+c$. For $\beta\le0.01$ the larger root exceeds $0.46>M_0$, so $M<\mu_-$, and then $M(2\sqrt2-6M)<c$ gives $M<c/(2\sqrt2-6\mu_-)$. All of $\bar\tau$, $c$ and $\mu_-$ increase with $\beta$, and $\bar\tau\le2^{\beta+1/2}\beta\log2$ by the mean value theorem, so
+  \[
+    M\le K_0\beta,\qquad K_0=\frac{(2\sqrt2+\bar\tau_*)\,2^{0.51}\log2}{2\sqrt2-6\mu_{-,*}},
+  \]
+  where the starred quantities are evaluated at $\beta=0.01$. This gives $d\le K_0\beta$ and $\rho\le\sqrt2K_0\beta$. Then $\sigma=\sqrt{2-2\rho^2-d^2}\ge\sigma_*=\sqrt{2-5(0.01K_0)^2}$, $a_2=(\sigma-d)/2\ge(\sigma_*-0.01K_0)/2$, and with $x=d/\sigma\le K_0\beta/\sigma_*$, $\log(a_1/a_2)=2\operatorname{artanh}x\le2x/(1-x^2)$. The numerical values of these bounds, computed in interval arithmetic, are $K_0\le1.0122$ and those stated, rounded outward; they are computed from the enclosure of $K_0$, not from its rounded value.
+\end{proof}
+
+The next lemma is where $q>1$ is used: the variable $\abs X=Y^\beta$ has a density, and the density of $a_1\abs{X_1}-a_2\abs{X_2}$ near $0$ is of order $1/\beta$.
+
+\begin{lemma}
+  \label{lem:Z}
+  Let $0<\beta\le0.01$ and let $a$ be as in \cref{lem:zone}. If the induction hypothesis holds at $q=1/(1-\beta)$ for $n$, then $\E\abs S\ge c_2(q)$.
+\end{lemma}
+
+\begin{proof}
+  Write $\alpha=1-\beta$, $c_2=c_2(q)$, $U=a_1X_1+a_2X_2$ and $W=\sum_{j\ge3}a_jX_j$. By \cref{lem:two} and the induction hypothesis $\E\abs W\ge\rho c_2$,
+  \[
+    \E\abs S\ge m_1\norm{(a_1,a_2)}_p+k_U(\rho c_2)\ge rc_2+k_U(\rho c_2),
+  \]
+  because $\norm x_p\ge2^{1/p-1/2}\norm x_2$ in $\R^2$ and $m_12^{1/p-1/2}=c_2$. With $R_i=\abs{X_i}=Y_i^\beta$, $\abs U$ equals $\abs{a_1R_1-a_2R_2}$ or $a_1R_1+a_2R_2$ with probability $\frac12$ each, so with $\Delta=a_1R_1-a_2R_2$,
+  \[
+    k_U(z)\ge\tfrac12\E(z-\abs \Delta)_+=\tfrac12\int_0^z\PP(\abs \Delta<t)\dd t.
+  \]
+  Since $c_2-rc_2=c_2\rho^2/(1+r)$, it suffices to show that $\PP(\abs \Delta<t)\ge\lambda t$ for $0\le t\le\rho c_2$, with $\lambda=4/(c_2(1+r))$; indeed then $k_U(\rho c_2)\ge\lambda\rho^2c_2^2/4=c_2\rho^2/(1+r)$.
+
+  Let $\ell_i=\log Y_i$, $\ell=\ell_1-\ell_2$ and $\delta=\beta^{-1}\log(a_1/a_2)\ge0$, so that $\Delta=a_2\big(e^{\beta(\ell_1+\delta)}-e^{\beta \ell_2}\big)$. Fix $\Lambda=2$. On the event $\{\ell_1\le\Lambda,\ell_2\le\Lambda\}$, the mean value theorem gives $\abs \Delta\le a_2\beta e^{\beta(\Lambda+\delta)}\abs{\ell+\delta}$. Hence, with $w=t/(a_2\beta e^{\beta(\Lambda+\delta)})$,
+  \[
+    \PP(\abs \Delta<t)\ge\PP(\abs{\ell+\delta}<w)-\PP(\abs{\ell+\delta}<w,\,\ell_1>\Lambda)-\PP(\abs{\ell+\delta}<w,\,\ell_2>\Lambda).
+  \]
+  The ratio $Y_1/Y_2$ has the beta prime distribution, so $\ell$ has the density
+  \[
+    f_\ell(x)=\frac{\Gamma(2\alpha)}{\Gamma(\alpha)^2}\big(2\cosh(x/2)\big)^{-2\alpha},
+  \]
+  which is even and decreasing in $\abs x$; hence $\PP(\abs{\ell+\delta}<w)\ge2wf_\ell(\delta+w)$. Conditioning on $\ell_1$, the second probability is at most $\PP(\ell_1>\Lambda)\cdot2w\bar f$, where $\bar f=\alpha^{\alpha}e^{-\alpha}/\Gamma(\alpha)\le e^{-0.99}$ is the maximum of the density $e^{\alpha x-e^x}/\Gamma(\alpha)$ of $\ell_2$; the third is bounded in the same way. Since $\Gamma(\alpha)\ge1$ and $y^{\alpha-1}\le1$ for $y\ge1$, $\PP(\ell_1>\Lambda)\le e^{-e^\Lambda}$. Altogether, for $t\le\rho c_2$ (so $w\le w_*=\rho c_2/(a_2\beta)$),
+  \[
+    \PP(\abs \Delta<t)\ge\frac{2t}{a_2\beta e^{\beta(\Lambda+\delta)}}\Big(f_\ell(\delta+w_*)-2e^{-e^\Lambda}e^{-0.99}\Big),
+  \]
+  and the required inequality $\PP(\abs \Delta<t)\ge\lambda t$ follows from
+  \begin{equation}
+    \frac{c_2\big(f_\ell(\delta+w_*)-2e^{-e^\Lambda-0.99}\big)}{2a_2\beta e^{\beta(\Lambda+\delta)}}\ge\frac1{1+r}.
+    \label{eq:Z}
+  \end{equation}
+  We bound every quantity in \eqref{eq:Z} uniformly for $\beta\le0.01$ using \cref{lem:zone}:
+  \begin{gather*}
+    \delta\le1.4317,\qquad w_*\le1.4315\,c_2/0.7019,\qquad c_2=\frac{2^{\beta-1/2}}{\Gamma(1-\beta)}\in\Big[\frac{2^{-1/2}}{\Gamma(0.99)},2^{-1/2+0.01}\Big],\\
+    a_2\le2^{-1/2},\qquad r^2\ge1-0.01432^2,\qquad f_\ell(x)\ge\frac{\Gamma(1.98)}{\Gamma(0.99)^2}\big(2\cosh(x/2)\big)^{-2},
+  \end{gather*}
+  the last because $\Gamma(2\alpha)/\Gamma(\alpha)^2$ is increasing in $\alpha$ (its logarithmic derivative $2\Psi(2\alpha)-2\Psi(\alpha)$ is positive, as $\Psi$ is increasing). With these bounds and $e^{\beta(\Lambda+\delta)}\le e^{0.01(\Lambda+1.4317)}$, the left-hand side of \eqref{eq:Z} is at least $0.02339/\beta\ge2.339$ (interval arithmetic), while the right-hand side is at most $0.5001$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:z}]
+  Let $\beta=1-\frac1q\le0.01$. If $m(a)\ge\tau(\beta)$, apply \cref{cor:szarek}; otherwise $a$ satisfies the assumptions of \cref{lem:zone}, and \cref{lem:Z} applies.
+\end{proof}
+
+\subsection{Vectors away from the extremal at \texorpdfstring{$q=1$}{q = 1}}
+
+\Cref{prop:rad} is a statement about Rademacher sums. For $a_1>2^{-1/2}$ it is proved with the Region~II method of \cref{sec:middle} at the exponent $q=1$, where $\varphi(u)=\cos u$ (see \cref{sec:rII}). For $a_1\le2^{-1/2}$ we combine \cref{lem:szarek} with Haagerup's bound, which at $q=1$ is explicit \citep{haagerup1981best}:
+\[
+  F_1(s)=\frac2{\pi\sqrt s}\int_0^\infty\big(1-\abs{\cos u}^s\big)u^{-2}\dd u=\sqrt{\frac2\pi}\,\frac{\Gamma(\frac{s+1}2)}{\sqrt{s/2}\,\Gamma(\frac s2)}.
+\]
+The function $F_1$ is increasing: with $x=s/2$,
+\[
+  \frac{\dd}{\dd x}\log\frac{\Gamma(x+\frac12)}{\sqrt x\,\Gamma(x)}=\Psi(x+\tfrac12)-\Psi(x)-\frac1{2x}=\int_0^\infty e^{-xt}\Big(\frac1{1+e^{-t/2}}-\frac12\Big)\dd t>0.
+\]
+Moreover $F_1(2)=2^{-1/2}$.
+
+\begin{lemma}
+  \label{lem:rad1}
+  Let $a$ be a unit vector with $a_1\le2^{-1/2}$ and $a_2<0.64$. Then $\E\abs{\sum_ja_j\varepsilon_j}\ge T(1.03)$.
+\end{lemma}
+
+\begin{proof}
+  Let $h=F_1-2^{-1/2}$, which is nonnegative and increasing on $[2,\infty)$. By Haagerup's bound and since $a_j^{-2}\ge a_2^{-2}$ for $j\ge2$,
+  \[
+    \E\Big|\sum_ja_j\varepsilon_j\Big|\ge\frac1{\sqrt2}+\sum_ja_j^2h(a_j^{-2})\ge\frac1{\sqrt2}+\mathcal K(a_1,a_2),\qquad\mathcal K(a_1,a_2)=a_1^2h(a_1^{-2})+(1-a_1^2)h(a_2^{-2}).
+  \]
+  Together with \cref{lem:szarek}, it suffices that $\max\{m(a),\mathcal K(a_1,a_2)\}\ge T(1.03)-2^{-1/2}=0.01442\ldots$ on the region $\{0\le a_2\le\min(a_1,0.64),\ a_1\le2^{-1/2}\}$, where $m(a)$ is a function of $(a_1,a_2)$ alone, as $\rho^2=1-a_1^2-a_2^2$. On a rectangle $[a_1^-,a_1^+]\times[a_2^-,a_2^+]$ we use
+  \begin{gather*}
+    m(a)\ge\frac{a_1^-+a_2^-}2+\frac12\max\Big\{a_1^--a_2^+,\frac{\rho_-}{\sqrt2}\Big\}-\frac1{\sqrt2},\qquad\rho_-^2=1-(a_1^+)^2-(a_2^+)^2,\\
+    \mathcal K(a_1,a_2)\ge(a_1^-)^2h\big((a_1^+)^{-2}\big)+\big(1-(a_1^+)^2\big)h\big((a_2^+)^{-2}\big),
+  \end{gather*}
+  since $h$ is nonnegative and increasing on $[2,\infty)$. An adaptive subdivision into $156$ rectangles, evaluated in interval arithmetic, certifies the inequality with margin at least $0.0122$. (The rectangles cover $a_1\le\bar a$, where $\bar a$ is a rational lower bound for $2^{-1/2}$; the sliver $\bar a<a_1\le2^{-1/2}$ is covered by the Rademacher case of \cref{sec:rII}, which starts at $a_1=0.70710678118654746<\bar a$.)
+\end{proof}
