@@ -1,0 +1,2 @@
+# provenance code=1722d1f115a86a8d4e23134a716290451b44ed8e9e02c4d9e845cb3ff68984cd bin=a69826112800084eba867b1d7b7911574154525c575cab13f1eebde9f2c9d0fc files=Makefile,ext.c,fpsafe.h,provenance.py,sweep_ext.py programs=ext python=3.13.7 flint=0.9.0 start=2026-12-09T20:18:01Z args=1.01 1.37 0.64 ext_1.01_1.37.log 4
+237 initial boxes, 237 certified, 0 failed, contiguous=True, range [1.01, 1.37]

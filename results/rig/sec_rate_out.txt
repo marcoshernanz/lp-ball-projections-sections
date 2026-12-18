@@ -1,0 +1,2 @@
+# provenance code=fda8c2f7ceda305f78e413f72130f7e2bfadf1b2b4a68a252f40e5117f5d54ac bin=none files=provenance.py,sec_rate.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-12T04:20:32Z args=sec_rate.log
+p_0 in [26.265031976605428, 26.265031976605428], gamma_4(p_0) = [-1.185230208032057 +/- 1.70e-16], Delta'(p_0) = [-0.00104638942637502 +/- 4.25e-18], L_s = [195.017297611416 +/- 5.28e-13]

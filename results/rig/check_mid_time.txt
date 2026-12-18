@@ -1,0 +1,1 @@
+  0.25s user 0.05s system 78% cpu 0.382 total

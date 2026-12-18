@@ -1,0 +1,4 @@
+# provenance code=452023b406569d222c1c98dfebfa7a091439294107b43479cc4cb3f324961d7b bin=86df31e3f11cbafbd7a977ff2d16cd9a1fbbf3d22f3fa46838298520194e5e79 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sweep_cross3.py,sweep_cross5.py programs=n5p python=3.13.7 flint=0.9.0 start=2026-12-12T17:13:33Z args=pos 1.32 1.455041 cross5_pos.log
+pos: [1.3200000000, 1.4550410000] covered by 82 boxes
+# provenance code=452023b406569d222c1c98dfebfa7a091439294107b43479cc4cb3f324961d7b bin=86df31e3f11cbafbd7a977ff2d16cd9a1fbbf3d22f3fa46838298520194e5e79 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sweep_cross3.py,sweep_cross5.py programs=n5p python=3.13.7 flint=0.9.0 start=2026-12-12T17:25:28Z args=neg 1.455042 1.6 cross5_neg.log
+neg: [1.4550420000, 1.6000000000] covered by 60 boxes

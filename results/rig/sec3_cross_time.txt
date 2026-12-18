@@ -1,0 +1,1 @@
+  17.65s user 0.04s system 99% cpu 17.694 total

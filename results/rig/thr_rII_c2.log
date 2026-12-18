@@ -1,0 +1,2 @@
+# provenance code=29c4f36ab883e62b852ec6ed96d7258d6e8fce115730272bf944116454d0fe8e bin=46ccb118c8bc1d3a8cacf287533f153303101c2313451c59989d6e6df6a1498f files=Makefile,fpsafe.h,integ.c,integ.h,phi.c,phi.h,provenance.py,rII.c programs=rII python=3.13.7 flint=0.9.0 start=2026-12-10T10:41:42Z args=rII 4/3 1.34 0.64 0 1e-6 c2 0.64
+RESULT q0=4/3 q1=1.34 astar=0.64 target=c2 alo=0.6399999999999999 tau=0.687990 cells=762 fail=0 worst=3.330e-06 OK

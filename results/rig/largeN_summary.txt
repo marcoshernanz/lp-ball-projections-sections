@@ -1,0 +1,5 @@
+# provenance code=b07bb16bce3b6b03b74360bdf2ba405a7609e0cea9b56148b0bd8544cad3099e bin=32035f166976cde6475d800f0e58144c74ac19f03c2e6456446d245177ceeace files=Makefile,cvxL.py,engine.py,fpsafe.h,integ.c,integ.h,largeN.py,phi.c,phi.h,provenance.py,rD.c programs=rD python=3.13.7 flint=0.9.0 start=2026-12-12T09:01:58Z args=rS_26.log largeN_26.json 3
+# input rS_26.log sha256=bec7272183a70f54e376dda4e3cfb39da74d4686e018450600ace6714b4ab48b bytes=26108
+163 windows covering [4/3, 19/10] (contiguous=True); rS failures 0; convexity failures 0; odd-n failures 0; crossing windows 52, failures 0
+min kappa 0.02370; min c 0.01371; max delta_27 1.375e-08; min odd-n margin 5.80; min crossing ratio 3.90
+# output largeN_26.json sha256=465f1f353b52e7260309c5d8dae35187d140a0d718e32aa2a1d259a69662c114 bytes=84203

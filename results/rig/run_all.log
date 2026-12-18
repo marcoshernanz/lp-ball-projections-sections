@@ -1,0 +1,293 @@
+2026-12-09 21:17:58 start q1
+2026-12-09 21:17:58 end q1 status 0
+2026-12-09 21:17:58 start rad
+2026-12-09 21:18:01 end rad status 0
+2026-12-09 21:18:01 start ext
+2026-12-09 21:18:34 end ext status 0
+2026-12-09 21:18:34 start rI
+2026-12-09 21:19:11 end rI status 0
+2026-12-09 21:19:11 start rII
+2026-12-09 21:20:40 end rII status 0
+2026-12-09 21:20:40 start ng
+2026-12-09 21:20:44 end ng status 0
+2026-12-09 21:20:44 start cvx
+2026-12-09 21:31:23 end cvx status 0
+2026-12-09 21:31:23 start tangent
+2026-12-09 21:41:00 end tangent status 0
+2026-12-09 21:41:00 start oddn
+2026-12-09 21:42:33 end oddn status 0
+2026-12-09 21:42:33 start consts_unif
+2026-12-09 21:42:33 end consts_unif status 0
+2026-12-09 21:42:33 start cvx_sec
+2026-12-09 22:06:22 end cvx_sec status 0
+2026-12-09 22:06:22 start tangent_sec
+2026-12-09 22:28:07 end tangent_sec status 0
+2026-12-09 22:28:07 start oddn_sec
+2026-12-09 22:50:12 end oddn_sec status 0
+2026-12-09 22:50:12 start consts_sec
+2026-12-09 22:50:12 end consts_sec status 0
+2026-12-09 22:50:12 start thr_ext
+2026-12-09 22:50:12 end thr_ext status 0
+2026-12-09 22:50:12 start thr_rII
+2026-12-09 22:50:14 end thr_rII status 0
+2026-12-09 22:50:14 start thr_rIw
+2026-12-09 22:50:25 end thr_rIw status 0
+2026-12-09 22:50:25 start sec_rate
+2026-12-09 22:50:25 end sec_rate status 0
+2026-12-09 22:50:25 start diag_3_22
+2026-12-09 22:52:38 end diag_3_22 status 0
+2026-12-09 22:52:38 start diag_23_50
+2026-12-09 22:53:52 end diag_23_50 status 0
+2026-12-09 22:53:52 start diag_51_75
+2026-12-09 22:55:03 end diag_51_75 status 0
+2026-12-09 22:55:03 start diag_76_99
+2026-12-09 22:56:14 end diag_76_99 status 0
+2026-12-09 22:56:14 start rS
+2026-12-09 23:03:26 end rS status 0
+2026-12-09 23:03:26 start largeN
+2026-12-09 23:05:22 end largeN status 0
+2026-12-09 23:05:22 start large
+2026-12-09 23:12:04 end large status 0
+2026-12-09 23:12:04 start rT
+2026-12-10 03:50:36 end rT status 0
+2026-12-10 03:50:36 start far
+2026-12-10 04:25:03 end far status 0
+2026-12-10 04:25:03 start odd
+2026-12-10 11:33:06 end odd status 1
+2026-12-10 11:39:33 start rad
+2026-12-10 11:39:35 end rad status 0
+2026-12-10 11:39:35 start rII
+2026-12-10 11:41:42 end rII status 0
+2026-12-10 11:41:42 start thr_rII
+2026-12-10 11:41:44 end thr_rII status 0
+2026-12-10 11:41:44 start large
+2026-12-10 11:50:35 end large status 0
+2026-12-10 11:50:35 start far
+2026-12-10 12:35:51 end far status 0
+2026-12-10 12:35:51 start odd
+2026-12-10 14:14:27 end odd status 0
+2026-12-10 14:14:27 start crossmid
+2026-12-10 14:26:23 end crossmid status 0
+2026-12-10 14:26:23 start ext3
+2026-12-10 14:55:49 end ext3 status 0
+2026-12-10 14:55:49 start dball
+2026-12-10 15:10:56 end dball status 0
+2026-12-10 15:10:56 start caps_a
+2026-12-10 15:16:58 end caps_a status 0
+2026-12-10 15:16:58 start caps_b
+2026-12-10 15:51:47 end caps_b status 0
+2026-12-10 15:51:47 start caps_dump
+2026-12-10 15:52:41 end caps_dump status 0
+2026-12-10 15:52:41 start cross3
+2026-12-10 16:03:04 end cross3 status 0
+2026-12-10 16:03:04 start crossing
+2026-12-10 16:03:15 end crossing status 0
+2026-12-10 16:03:15 start ext5
+2026-12-10 16:35:58 end ext5 status 0
+2026-12-10 16:35:58 start dball5
+2026-12-10 17:09:40 end dball5 status 0
+2026-12-10 17:09:40 start simp5_a
+2026-12-10 18:20:36 end simp5_a status 0
+2026-12-10 18:20:36 start simp5_b
+2026-12-10 19:25:09 end simp5_b status 0
+2026-12-10 19:25:09 start rII5
+2026-12-10 19:38:59 end rII5 status 0
+2026-12-10 19:38:59 start route5
+2026-12-10 20:04:56 end route5 status 0
+2026-12-10 20:04:56 start cross5
+2026-12-10 20:30:36 end cross5 status 0
+2026-12-10 20:30:36 start crossing5
+2026-12-10 20:30:46 end crossing5 status 0
+2026-12-10 20:30:46 start ext4
+2026-12-10 23:15:11 end ext4 status 0
+2026-12-10 23:15:11 start dball4
+2026-12-10 23:37:16 end dball4 status 0
+2026-12-10 23:37:16 start tet4_a
+2026-12-10 23:54:09 end tet4_a status 0
+2026-12-10 23:54:09 start tet4_b
+2026-12-11 00:05:49 end tet4_b status 0
+2026-12-11 00:05:49 start tet4_c
+2026-12-11 00:14:57 end tet4_c status 0
+2026-12-11 00:14:57 start tet4_d
+2026-12-11 00:23:34 end tet4_d status 0
+2026-12-11 00:23:34 start tet4_e
+2026-12-11 01:47:47 end tet4_e status 0
+2026-12-11 01:47:47 start cross4
+2026-12-11 01:59:22 end cross4 status 0
+2026-12-11 01:59:22 start crossing4
+2026-12-11 01:59:32 end crossing4 status 0
+2026-12-11 01:59:32 start sec3
+2026-12-11 02:30:44 end sec3 status 0
+2026-12-11 02:30:44 start sec3_cross
+2026-12-11 02:31:02 end sec3_cross status 0
+2026-12-11 02:31:02 start sec3_cover
+2026-12-11 02:33:13 end sec3_cover status 0
+2026-12-11 02:33:13 start sec4
+2026-12-11 02:41:42 end sec4 status 0
+2026-12-11 02:41:42 start sec4_cross
+2026-12-11 02:48:11 end sec4_cross status 0
+2026-12-11 02:48:11 start secn
+2026-12-11 03:59:27 end secn status 0
+2026-12-11 03:59:27 start cross_sweep
+2026-12-11 04:03:59 end cross_sweep status 0
+2026-12-11 04:03:59 all stages finished
+2026-12-11 04:10:22 start sec_rate
+2026-12-11 04:10:22 end sec_rate status 0
+2026-12-11 04:10:22 start sec3_cross
+2026-12-11 04:10:40 end sec3_cross status 0
+2026-12-11 04:10:40 start validate_s4
+2026-12-11 04:50:12 end validate_s4 status 0
+2026-12-11 04:50:12 start validate_env
+2026-12-11 04:53:05 end validate_env status 0
+2026-12-11 04:53:05 all stages finished
+2026-12-11 09:38:59 start rS
+2026-12-11 09:50:31 end rS status 0
+2026-12-11 09:50:31 start largeN
+2026-12-11 09:53:37 end largeN status 0
+2026-12-11 09:53:37 start large
+2026-12-11 10:06:53 end large status 0
+2026-12-11 10:06:53 start rT
+2026-12-11 12:21:37 note: programs and text committed as f16eafa (review round 5); crossmid and the batch run from this tree
+2026-12-11 20:54:35 end rT status 0
+2026-12-11 20:54:35 start far
+2026-12-11 22:16:29 end far status 0
+2026-12-11 22:16:29 start odd
+2026-12-12 02:09:53 end odd status 0
+2026-12-12 02:09:53 start crossmid
+2026-12-12 02:10:39 note: crossmid stopped by hand at 02:09:57 (it reruns in the round-6 batch); its partial log, summary and err moved out of the repository
+2026-12-12 02:14:24 note: round-6 batch from 038c901 (39 stages + check_mid + check_all), the earlier results copied out of the repository
+2026-12-12 02:14:37 start rI
+2026-12-12 02:16:07 end rI status 0
+2026-12-12 02:16:07 start ng
+2026-12-12 02:16:16 end ng status 0
+2026-12-12 02:16:16 start cvx
+2026-12-12 02:33:56 end cvx status 0
+2026-12-12 02:33:56 start tangent
+2026-12-12 02:52:58 end tangent status 0
+2026-12-12 02:52:58 start oddn
+2026-12-12 02:56:12 end oddn status 0
+2026-12-12 02:56:12 start consts_unif
+2026-12-12 02:56:12 end consts_unif status 0
+2026-12-12 02:56:12 start cvx_sec
+2026-12-12 03:46:02 end cvx_sec status 0
+2026-12-12 03:46:02 start tangent_sec
+2026-12-12 04:32:27 end tangent_sec status 0
+2026-12-12 04:32:27 start oddn_sec
+2026-12-12 05:20:10 end oddn_sec status 0
+2026-12-12 05:20:10 start consts_sec
+2026-12-12 05:20:10 end consts_sec status 0
+2026-12-12 05:20:10 start thr_rIw
+2026-12-12 05:20:32 end thr_rIw status 0
+2026-12-12 05:20:32 start sec_rate
+2026-12-12 05:20:32 end sec_rate status 0
+2026-12-12 05:20:32 start largeN
+2026-12-12 05:25:23 end largeN status 0
+2026-12-12 05:25:23 start large
+2026-12-12 05:40:42 end large status 0
+2026-12-12 05:40:42 start check_mid
+2026-12-12 05:40:42 end check_mid status 0
+2026-12-12 05:40:42 start crossmid
+2026-12-12 06:08:25 end crossmid status 0
+2026-12-12 06:08:25 start dball
+2026-12-12 06:08:26 end dball status 1
+2026-12-12 06:41:32 start ng
+2026-12-12 06:41:40 end ng status 0
+2026-12-12 06:41:40 start cvx
+2026-12-12 06:58:40 end cvx status 0
+2026-12-12 06:58:40 start tangent
+2026-12-12 07:23:11 end tangent status 0
+2026-12-12 07:23:11 start oddn
+2026-12-12 07:27:56 end oddn status 0
+2026-12-12 07:27:56 start consts_unif
+2026-12-12 07:27:57 end consts_unif status 0
+2026-12-12 07:27:57 start cvx_sec
+2026-12-12 08:20:12 end cvx_sec status 0
+2026-12-12 08:20:12 start tangent_sec
+2026-12-12 09:10:26 end tangent_sec status 0
+2026-12-12 09:10:26 start oddn_sec
+2026-12-12 10:01:57 end oddn_sec status 0
+2026-12-12 10:01:57 start consts_sec
+2026-12-12 10:01:58 end consts_sec status 0
+2026-12-12 10:01:58 start largeN
+2026-12-12 10:07:48 end largeN status 0
+2026-12-12 10:07:48 start crossmid
+2026-12-12 10:45:16 end crossmid status 0
+2026-12-12 10:45:16 start dball
+2026-12-12 11:33:18 end dball status 0
+2026-12-12 11:33:18 start caps_a
+2026-12-12 11:48:42 end caps_a status 0
+2026-12-12 11:48:42 start caps_b
+2026-12-12 12:58:15 end caps_b status 0
+2026-12-12 12:58:15 start caps_dump
+2026-12-12 12:59:25 end caps_dump status 0
+2026-12-12 12:59:25 start cross3
+2026-12-12 13:12:45 end cross3 status 0
+2026-12-12 13:12:45 start crossing
+2026-12-12 13:12:59 end crossing status 0
+2026-12-12 13:12:59 start dball5
+2026-12-12 13:50:07 end dball5 status 0
+2026-12-12 13:50:07 start simp5_a
+2026-12-12 15:07:12 end simp5_a status 0
+2026-12-12 15:07:12 start simp5_b
+2026-12-12 17:08:54 end simp5_b status 0
+2026-12-12 17:08:54 start route5
+2026-12-12 18:13:32 end route5 status 0
+2026-12-12 18:13:32 start cross5
+2026-12-12 18:33:30 end cross5 status 0
+2026-12-12 18:33:30 start crossing5
+2026-12-12 18:33:59 end crossing5 status 0
+2026-12-12 18:33:59 start dball4
+2026-12-12 19:26:58 end dball4 status 0
+2026-12-12 19:26:58 start tet4_a
+2026-12-12 19:56:37 end tet4_a status 0
+2026-12-12 19:56:37 start tet4_b
+2026-12-12 20:16:30 end tet4_b status 0
+2026-12-12 20:16:30 start tet4_c
+2026-12-12 20:36:35 end tet4_c status 0
+2026-12-12 20:36:35 start tet4_d
+2026-12-12 20:49:24 end tet4_d status 0
+2026-12-12 20:49:24 start tet4_e
+2026-12-12 22:10:06 end tet4_e status 0
+2026-12-12 22:10:06 start cross4
+2026-12-12 22:21:33 end cross4 status 0
+2026-12-12 22:21:33 start crossing4
+2026-12-12 22:21:43 end crossing4 status 0
+2026-12-12 22:21:43 start sec4
+2026-12-12 22:31:17 end sec4 status 0
+2026-12-12 22:31:17 start sec4_cross
+2026-12-12 22:37:44 end sec4_cross status 0
+2026-12-12 22:37:44 start secn
+2026-12-13 00:01:49 end secn status 0
+2026-12-13 00:01:49 start cross_sweep
+2026-12-13 00:07:02 end cross_sweep status 0
+2026-12-13 00:07:02 start check_all
+2026-12-13 00:07:02 end check_all status 0
+2026-12-13 00:07:02 all stages finished
+2026-12-16 19:18:31 start cvx_sec
+2026-12-16 19:42:39 end cvx_sec status 0
+2026-12-16 19:42:39 start tangent_sec
+2026-12-16 20:05:08 end tangent_sec status 0
+2026-12-16 20:05:08 start oddn_sec
+2026-12-16 20:27:50 end oddn_sec status 0
+2026-12-16 20:27:50 start consts_sec
+2026-12-16 20:27:50 end consts_sec status 0
+2026-12-16 20:27:50 start check_covers
+2026-12-16 20:27:51 end check_covers status 0
+2026-12-16 20:27:51 start check_all
+2026-12-16 20:27:51 end check_all status 0
+2026-12-16 20:27:51 all stages finished
+2026-12-16 20:28:18 start ng
+2026-12-16 20:28:22 end ng status 0
+2026-12-16 20:28:22 start check_covers
+2026-12-16 20:28:23 end check_covers status 0
+2026-12-16 20:28:23 start check_all
+2026-12-16 20:28:23 end check_all status 0
+2026-12-16 20:28:23 all stages finished
+2026-12-18 13:53:00 note: the docstring of q1_checks.py no longer points to a planning note outside the repository; stages q1, check_covers and check_all run again
+2026-12-18 13:53:05 start q1
+2026-12-18 13:53:05 end q1 status 0
+2026-12-18 13:53:05 start check_covers
+2026-12-18 13:53:06 end check_covers status 0
+2026-12-18 13:53:06 start check_all
+2026-12-18 13:53:06 end check_all status 0
+2026-12-18 13:53:06 all stages finished

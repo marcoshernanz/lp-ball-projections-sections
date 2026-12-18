@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these programs or results, please cite the papers."
+title: "Minimal projections and maximal sections of ℓp balls: programs, results and sources"
+authors:
+  - family-names: Hernanz
+    given-names: Marcos
+repository-code: "https://github.com/marcoshernanz/lp-ball-projections-sections"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Minimal hyperplane projections of ℓp balls"
+  authors:
+    - family-names: Hernanz
+      given-names: Marcos
+  year: 2026
+  notes: "Preprint (Part I)"
+references:
+  - type: unpublished
+    title: "Maximal hyperplane sections of ℓp balls"
+    authors:
+      - family-names: Hernanz
+        given-names: Marcos
+    year: 2026
+    notes: "Preprint (Part II)"

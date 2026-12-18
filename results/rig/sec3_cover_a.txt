@@ -1,0 +1,3 @@
+# provenance code=245f345a44b3f2b115c619364d84444bfe9bf3cd529821218437bcc982daf475 bin=none files=provenance.py,sec3.py,sec3_caps.py,sec3_cover.py,sec3_cross.py,sec3_local.py,sec3_sweep.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-11T01:31:02Z args=39/8 5 sec3_cover_a.json
+p=[39/8,5] dd=1/128 de=1/256 boxes=423 accepted=269 worst=2.36e-09
+# output sec3_cover_a.json sha256=10c9162311ab218c608a310065310dc102d00753d000fa96aea0d02b0a7bd16d bytes=22269

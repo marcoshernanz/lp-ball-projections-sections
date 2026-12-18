@@ -1,0 +1,2 @@
+# provenance code=be27065e94880093541f275dab0c380dff13cf05af1bca72a1e43c29bdcf0c21 bin=d5992a073bff98ce181efaacf652d2456c79cb9ad33ed535d3ae9cae6028fe3b files=Makefile,fpsafe.h,integ.c,integ.h,phi.c,phi.h,provenance.py,rS.c,sweep_rS.py programs=rS python=3.13.7 flint=0.9.0 start=2026-12-11T08:39:00Z args=1.9 26 20 1.3 rS_26.log 3
+146 initial windows, 163 certified windows, 0 failed, contiguous=True, range [4/3, 19/10]

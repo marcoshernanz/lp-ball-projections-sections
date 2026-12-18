@@ -1,0 +1,9 @@
+# provenance code=4d498356a8fc6c95a57dc9c4f789f28d42597b5ed532682da18a8e7c6c9152c5 bin=none files=consts_unif.py,cvx.py,engine.py,provenance.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-12T06:27:56Z args=
+constants for alpha in [1/2, 10/19]
+far lemma: lambda = v sin(omega), sin(omega) = [0.50000 +/- 3e-10], valid for v sin(omega) >= 3
+far j=0: U0 <= 13.16, U1 <= 3.903, W0 <= 20.95, W1 <= 4.905; Lambda_1j(400) <= 0.170
+far j=1: U0 <= 17.99, U1 <= 4.107, W0 <= 78.91, W1 <= 15.81; Lambda_1j(400) <= 0.000994
+far j=2: U0 <= 42.31, U1 <= 8.670, W0 <= 393.5, W1 <= 66.73; Lambda_1j(400) <= 0.0000111
+far j=3: U0 <= 150.4, U1 <= 26.98, W0 <= 2395, W1 <= 348.5; Lambda_1j(400) <= 1.84E-7
+theta'(alpha) in [3.414, 4.024]
+near zero: rho = [0.800 +/- 1e-8], M <= 0.2632, C_r <= 0.3660

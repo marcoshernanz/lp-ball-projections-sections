@@ -1,0 +1,4 @@
+# provenance code=536f5e627bee2973a07638cdd428065c5a64bf02e9811338125d9870c439cb64 bin=86df31e3f11cbafbd7a977ff2d16cd9a1fbbf3d22f3fa46838298520194e5e79 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sphere.py,sweep_simp5.py programs=n5p python=3.13.7 flint=0.9.0 start=2026-12-12T12:50:07Z args=684/512 760/512 simp5_a.log 3
+# input ext5_1.336_1.9.log sha256=b365acd7a7aea329970c5ffa5a10588ccf81a6a4ebb2e7054fec67599a5cbb3e bytes=93649
+# input dball5.log sha256=49ac20d6dbba1ae9a57444310713b3295b852fae1ffc39c953f5d930a5ee4e85 bytes=60703
+76 boxes covering [1.3359375, 1.484375], 76 covered, 0 not covered

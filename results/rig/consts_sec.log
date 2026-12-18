@@ -1,0 +1,13 @@
+# provenance code=7ba02353b68e6d7db5cb0e7287ca2fbf2f145105280890f907237544cc7eb5c2 bin=none files=consts_sec.py,consts_unif.py,cvx.py,cvx_sec.py,engine.py,engine_sec.py,oddn_sec.py,provenance.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-16T19:27:50Z args=
+constants for eta in [0, 1/10]
+far lemma: lambda = v sin(omega), sin(omega) = [0.50000 +/- 3e-10], valid for v sin(omega) >= 3
+far j=0: U0 <= 0, W0 <= 42.40, W1 <= 8.287, X0 <= 474.7, X1 <= 74.81; Lt_1j(400) <= 0.00000540
+far j=1: U0 <= 0.7979, W0 <= 159.7, W1 <= 29.01, X0 <= 2735, X1 <= 374.1; Lt_1j(400) <= 0.0000101
+far j=2: U0 <= 1.596, W0 <= 809.3, W1 <= 130.6, X0 <= 1.864E+4, X1 <= 2245; Lt_1j(400) <= 1.03E-7
+far j=3: U0 <= 4.788, W0 <= 5081, W1 <= 717.9, X0 <= 1.462E+5, X1 <= 1.571E+4; Lt_1j(400) <= 1.57E-9
+decay j=0: sup_eta |d psi^(j)/d eta| <= 61.47 log(v)/v^3 for v >= 400
+decay j=1: sup_eta |d psi^(j)/d eta| <= 0.2692 log(v)/v^2 for v >= 400
+decay j=2: sup_eta |d psi^(j)/d eta| <= 1.092 log(v)/v^3 for v >= 400
+decay j=3: sup_eta |d psi^(j)/d eta| <= 6.706 log(v)/v^4 for v >= 400
+theta/eta in [0.7417, 1.667]
+near zero: rho = [0.800 +/- 1e-8], M <= 0.09018, C_r <= 0.1258

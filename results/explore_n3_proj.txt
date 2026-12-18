@@ -1,0 +1,44 @@
+proj 1.34: diag 0.874698, e12 0.843074 (diag - e12 = +3.16e-02); grid min 0.843074 at x = [0.5 0.5 0. ]; local mins: [0.5 0.5 0. ]:0.843074
+    min gap at distance >= 0.05 from the candidates: +1.417e-03 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +5.627e-03 at x = [0.583 0.417 0.   ]
+    min gap at distance >= 0.2 from the candidates: +1.690e-02 at x = [0.646 0.354 0.   ]
+proj 1.4: diag 0.881994, e12 0.861973 (diag - e12 = +2.00e-02); grid min 0.861973 at x = [0.5 0.5 0. ]; local mins: [0.5 0.5 0. ]:0.861973
+    min gap at distance >= 0.05 from the candidates: +1.121e-03 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +4.464e-03 at x = [0.583 0.417 0.   ]
+    min gap at distance >= 0.2 from the candidates: +1.351e-02 at x = [0.646 0.354 0.   ]
+proj 1.45: diag 0.889486, e12 0.876815 (diag - e12 = +1.27e-02); grid min 0.876815 at x = [0.5 0.5 0. ]; local mins: [0.5 0.5 0. ]:0.876815
+    min gap at distance >= 0.05 from the candidates: +9.295e-04 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +3.708e-03 at x = [0.583 0.417 0.   ]
+    min gap at distance >= 0.2 from the candidates: +1.084e-02 at x = [0.417 0.417 0.167]
+proj 1.55: diag 0.907199, e12 0.904278 (diag - e12 = +2.92e-03); grid min 0.904278 at x = [0.5 0.5 0. ]; local mins: [0.5 0.5 0. ]:0.904278, [0.333 0.333 0.333]:0.907199
+    min gap at distance >= 0.05 from the candidates: +6.422e-04 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +2.507e-03 at x = [0.458 0.458 0.083]
+    min gap at distance >= 0.2 from the candidates: +3.271e-03 at x = [0.417 0.417 0.167]
+proj 1.59: diag 0.914977, e12 0.914509 (diag - e12 = +4.68e-04); grid min 0.914509 at x = [0.5 0.5 0. ]; local mins: [0.5 0.5 0. ]:0.914509, [0.333 0.333 0.333]:0.914977
+    min gap at distance >= 0.05 from the candidates: +5.517e-04 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +7.864e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +1.298e-03 at x = [0.417 0.417 0.167]
+proj 1.61: diag 0.918966, e12 0.919475 (diag - e12 = -5.08e-04); grid min 0.918966 at x = [0.3333 0.3333 0.3333]; local mins: [0.5 0.5 0. ]:0.919475, [0.333 0.333 0.333]:0.918966
+    min gap at distance >= 0.05 from the candidates: +9.982e-05 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +3.505e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +1.003e-03 at x = [0.417 0.417 0.167]
+proj 1.65: diag 0.927097, e12 0.929122 (diag - e12 = -2.03e-03); grid min 0.927097 at x = [0.3333 0.3333 0.3333]; local mins: [0.5 0.5 0. ]:0.929122, [0.333 0.333 0.333]:0.927097
+    min gap at distance >= 0.05 from the candidates: +1.069e-04 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +3.893e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +1.240e-03 at x = [0.417 0.417 0.167]
+proj 1.75: diag 0.947950, e12 0.951695 (diag - e12 = -3.74e-03); grid min 0.947950 at x = [0.3333 0.3333 0.3333]; local mins: [0.333 0.333 0.333]:0.947950
+    min gap at distance >= 0.05 from the candidates: +9.823e-05 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +3.742e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +1.339e-03 at x = [0.417 0.417 0.167]
+proj 1.8: diag 0.958484, e12 0.962224 (diag - e12 = -3.74e-03); grid min 0.958484 at x = [0.3333 0.3333 0.3333]; local mins: [0.333 0.333 0.333]:0.958484
+    min gap at distance >= 0.05 from the candidates: +8.446e-05 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +3.258e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +1.201e-03 at x = [0.417 0.417 0.167]
+proj 1.85: diag 0.969000, e12 0.972291 (diag - e12 = -3.29e-03); grid min 0.969000 at x = [0.3333 0.3333 0.3333]; local mins: [0.333 0.333 0.333]:0.969000
+    min gap at distance >= 0.05 from the candidates: +6.672e-05 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +2.597e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +9.794e-04 at x = [0.417 0.417 0.167]
+proj 1.9: diag 0.979447, e12 0.981925 (diag - e12 = -2.48e-03); grid min 0.979447 at x = [0.3333 0.3333 0.3333]; local mins: [0.333 0.333 0.333]:0.979447
+    min gap at distance >= 0.05 from the candidates: +4.617e-05 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +1.811e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +6.947e-04 at x = [0.417 0.417 0.167]

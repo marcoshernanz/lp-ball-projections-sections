@@ -1,0 +1,49 @@
+PASS  prop:z + prop:rad   q in [1, 100/99] / [1, 1.03]  (10 exact checks)
+        rad: alo = 0.70710678118654746, 1/2 - alo^2 = 8.87e-17; q1_checks covers a_1 <= lower end of 1/sqrt2 at 128 bits, above alo
+PASS  prop:ext   q in [1.01, 1.37], a_2 >= 0.64  (482 exact checks)
+        1 failed attempt(s), each repeated with success on the same box
+PASS  prop:rI   q in [1.03, 1.95], s >= 2  (10 exact checks)
+        50 windows, 3 failed then halved
+PASS  prop:rII   q in [1.03, 1.95], a_1 > 1/sqrt2  (215 exact checks)
+        102 boxes, 9 failed then halved
+PASS  prop:ng   alpha in (1/2, 20/39], v in [sqrt2, 50] and v >= 50  (8 exact checks)
+PASS  prop:cvx (a), (b)   eta = 1/q - 1/2 in (0, 1/38], s >= 1  (246 exact checks)
+        cvx_a.log: 26 eta-boxes x [(105, 1)] (finite, infinite) s-cells
+        tangent_b.log: 29 eta-boxes x [(32, 0)] (finite, infinite) s-cells
+PASS  prop:cvxsec (a), (b)   eta = 1/2 - 1/p in (0, 1/10], s >= 5/4  (339 exact checks)
+        cvx_sec.log: 39 eta-boxes x [(105, 1)] (finite, infinite) s-cells
+        tangent_sec_b.log: 39 eta-boxes x [(24, 0)] (finite, infinite) s-cells
+PASS  prop:odd   odd n >= 3, q in [1.9, 2)  (8 exact checks)
+        oddn.log: 104 eta-sub-boxes, least ratio 3 lam/(eta c3 r) = 2.81; lines mentioning n >= 17: 104
+PASS  prop:oddsec   odd n >= 3, p in (2, 5/2]  (8 exact checks)
+        oddn_sec.log: 156 eta-sub-boxes, least ratio 3 lam/(eta c3 r) = 2.31; lines mentioning n >= 17: 156
+PASS  prop:thr (a)   q in [4/3, 1.34], a_1 >= 0.64, target c2  (14 exact checks)
+PASS  prop:thr (b)   q = 4/3, w(s) >= 0.009 for s >= 0.64^-2  (6 exact checks)
+PASS  thm:threshold(ii)   3 <= n <= 99, q in [1.6, 1.95]  (428 exact checks)
+PASS  prop:three-min   n = 3, q in [1.34, 1.9]  (4819 exact checks)
+        287 boxes, 17 halved, 36837 caps; s0 used [0.0, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13, 0.14, 0.15]
+PASS  prop:three-cross  (514 exact checks)
+PASS  prop:four-min   n = 4, q in [1.338, 1.9]  (4537 exact checks)
+        288 boxes, 0 halved, 654415 tets; s0 used [0.0, 0.07, 0.08, 0.09, 0.1, 0.11, 0.12, 0.13]
+PASS  prop:four-cross  (576 exact checks)
+PASS  prop:five-min   n = 5, q in [1.336, 1.9]  (7328 exact checks)
+        136 boxes, 0 halved, 1955196 simplices; s0 used [0.0, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.11]
+        616 route steps, a-hat in ['0.62', '0.63']
+PASS  prop:five-cross  (384 exact checks)
+PASS  prop:large-F/-odd/-cross, prop:large   n >= 26, q in [4/3, 1.9]  (1353 exact checks)
+        52 crossing windows up to 391/256
+PASS  prop:mid-min   n = 6..25, q in [683/512, 1.9]  (42284 exact checks)
+        far: 319 windows, 270 dimension-free, 51 per-n runs
+        odd: 17 windows, 69 leaves, n = [7]
+PASS  prop:mid-cross   n = 6..25, q in [1.3341, 1.6]  (404 exact checks)
+PASS  prop:sec3-max   n = 3, p in [5/2, 26.3]  (404 exact checks)
+PASS  prop:sec3-cross + p >= 26.3  (20 exact checks)
+PASS  prop:sec4-max   n = 4, p in [5/2, 26.3]  (378 exact checks)
+PASS  prop:sec4-cross  (19 exact checks)
+PASS  prop:secn-max   n >= 5, p in [5/2, 26.3]  (3221 exact checks)
+        85 intervals (0 failed), 225714 boxes, lemma e12 absent on [2.5, 5.0], x_B <= x_F in 125 classes
+PASS  prop:secn-cross   n >= 5, p in [5/2, 26.3]  (2505 exact checks)
+        85 intervals; widest bracket 0.15625; p'(31) in [20.9375, 21.09375], n >= 32: p' >= 17.0
+PASS  prop:sections-rate  (5 exact checks)
+PASS  check_mid.txt and the provenance lines  (159 exact checks)
+TOTAL failures: 0

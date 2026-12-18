@@ -1,0 +1,28 @@
+sec 4.0: diag 1.198140, e12 1.189207 (diag - e12 = +8.93e-03); grid max 1.198140 at x = [0.3333 0.3333 0.3333]; local maxs: [0.333 0.333 0.333]:1.198140
+    min gap at distance >= 0.05 from the candidates: +3.505e-04 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +1.254e-03 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +3.947e-03 at x = [0.417 0.417 0.167]
+sec 4.9: diag 1.228611, e12 1.227666 (diag - e12 = +9.45e-04); grid max 1.228611 at x = [0.3333 0.3333 0.3333]; local maxs: [0.5 0.5 0. ]:1.227666, [0.333 0.333 0.333]:1.228611
+    min gap at distance >= 0.05 from the candidates: +2.926e-04 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +9.754e-04 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +2.520e-03 at x = [0.417 0.417 0.167]
+sec 5.1: diag 1.233512, e12 1.234495 (diag - e12 = -9.83e-04); grid max 1.234495 at x = [0.5 0.5 0. ]; local maxs: [0.5 0.5 0. ]:1.234495, [0.438 0.438 0.125]:1.231120, [0.333 0.333 0.333]:1.233512
+    min gap at distance >= 0.05 from the candidates: +1.260e-03 at x = [0.354 0.354 0.292]
+    min gap at distance >= 0.1 from the candidates: +1.887e-03 at x = [0.375 0.375 0.25 ]
+    min gap at distance >= 0.2 from the candidates: +3.162e-03 at x = [0.417 0.417 0.167]
+sec 8.0: diag 1.270444, e12 1.296840 (diag - e12 = -2.64e-02); grid max 1.296840 at x = [0.5 0.5 0. ]; local maxs: [0.5 0.5 0. ]:1.296840, [0.333 0.333 0.333]:1.270444
+    min gap at distance >= 0.05 from the candidates: +6.608e-03 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +1.811e-02 at x = [0.458 0.458 0.083]
+    min gap at distance >= 0.2 from the candidates: +2.489e-02 at x = [0.417 0.417 0.167]
+sec 12.0: diag 1.285730, e12 1.334840 (diag - e12 = -4.91e-02); grid max 1.334840 at x = [0.5 0.5 0. ]; local maxs: [0.5 0.5 0. ]:1.334840, [0.333 0.333 0.333]:1.285730
+    min gap at distance >= 0.05 from the candidates: +1.105e-02 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +3.424e-02 at x = [0.542 0.417 0.042]
+    min gap at distance >= 0.2 from the candidates: +4.565e-02 at x = [0.417 0.417 0.167]
+sec 20.0: diag 1.294048, e12 1.366040 (diag - e12 = -7.20e-02); grid max 1.366040 at x = [0.5 0.5 0. ]; local maxs: [0.5 0.5 0. ]:1.366040, [0.333 0.333 0.333]:1.294048
+    min gap at distance >= 0.05 from the candidates: +1.897e-02 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +4.998e-02 at x = [0.562 0.417 0.021]
+    min gap at distance >= 0.2 from the candidates: +6.744e-02 at x = [0.417 0.417 0.167]
+sec 26.0: diag 1.296041, e12 1.377009 (diag - e12 = -8.10e-02); grid max 1.377009 at x = [0.5 0.5 0. ]; local maxs: [0.5 0.5 0. ]:1.377009, [0.333 0.333 0.333]:1.296041
+    min gap at distance >= 0.05 from the candidates: +2.391e-02 at x = [0.542 0.458 0.   ]
+    min gap at distance >= 0.1 from the candidates: +5.670e-02 at x = [0.562 0.417 0.021]
+    min gap at distance >= 0.2 from the candidates: +7.616e-02 at x = [0.417 0.417 0.167]

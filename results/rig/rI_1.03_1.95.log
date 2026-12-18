@@ -1,0 +1,54 @@
+# provenance code=c286b9d1baad50dc3998dcded5189746ee76900b6a82366c3b03f20cd24eff88 bin=b31e5355553e2f736c36193a11bf10af08468eceb5c5dbc970014c4ccf00994a files=Makefile,fpsafe.h,integ.c,integ.h,phi.c,phi.h,provenance.py,rI.c,sweep_rI.py programs=rI python=3.13.7 flint=0.9.0 start=2026-12-12T01:14:38Z args=1.03 1.95 0.02 rI_1.03_1.95.log 3
+RESULT q=[1.03,1.05] S=3.75 via T worst=-1.278e-02 FAILED EXIT=2
+RESULT q=[1.05,1.07] S=3.75 via T worst=-4.684e-03 FAILED EXIT=2
+RESULT q=[1.07,1.09] S=3.75 via T worst=-1.386e-03 FAILED EXIT=2
+RESULT q=[1.09,1.11] S=3.75 via T worst=3.896e-04 OK
+RESULT q=[1.11,1.13] S=3.75 via T worst=1.397e-03 OK
+RESULT q=[1.13,1.15] S=3.75 via T worst=1.972e-03 OK
+RESULT q=[1.15,1.17] S=4 via T worst=2.217e-03 OK
+RESULT q=[1.17,1.19] S=4 via T worst=2.261e-03 OK
+RESULT q=[1.19,1.21] S=4.5 via T worst=2.164e-03 OK
+RESULT q=[1.21,1.23] S=4.5 via T worst=1.968e-03 OK
+RESULT q=[1.23,1.25] S=4.5 via T worst=1.702e-03 OK
+RESULT q=[1.25,1.27] S=4.5 via L worst=1.387e-03 OK
+RESULT q=[1.27,1.29] S=3.75 via L worst=1.039e-03 OK
+RESULT q=[1.29,1.31] S=3.25 via L worst=6.692e-04 OK
+RESULT q=[1.31,1.33] S=2.75 via L worst=2.874e-04 OK
+RESULT q=[1.33,4/3] S=2.5 via L worst=2.707e-03 OK
+RESULT q=[4/3,1.35] S=2.5 via L worst=8.989e-04 OK
+RESULT q=[1.35,1.37] S=2.25 via L worst=3.284e-03 OK
+RESULT q=[1.37,1.39] S=2.25 via L worst=6.990e-03 OK
+RESULT q=[1.39,1.41] S=2.25 via L worst=1.019e-02 OK
+RESULT q=[1.41,1.43] S=2.25 via L worst=1.293e-02 OK
+RESULT q=[1.43,1.45] S=2.25 via L worst=1.524e-02 OK
+RESULT q=[1.45,1.47] S=2.25 via L worst=1.714e-02 OK
+RESULT q=[1.47,1.49] S=2.25 via L worst=1.870e-02 OK
+RESULT q=[1.49,1.51] S=2.25 via L worst=1.993e-02 OK
+RESULT q=[1.51,1.53] S=2.25 via L worst=2.087e-02 OK
+RESULT q=[1.53,1.55] S=2.25 via L worst=2.153e-02 OK
+RESULT q=[1.55,1.57] S=2.25 via L worst=2.194e-02 OK
+RESULT q=[1.57,1.59] S=2.25 via L worst=2.201e-02 OK
+RESULT q=[1.59,1.61] S=2.25 via L worst=2.181e-02 OK
+RESULT q=[1.61,1.63] S=2.25 via L worst=2.142e-02 OK
+RESULT q=[1.63,1.65] S=2.25 via L worst=2.089e-02 OK
+RESULT q=[1.65,1.67] S=2.25 via L worst=2.021e-02 OK
+RESULT q=[1.67,1.69] S=2.25 via L worst=1.940e-02 OK
+RESULT q=[1.69,1.71] S=2.25 via L worst=1.847e-02 OK
+RESULT q=[1.71,1.73] S=2.25 via L worst=1.744e-02 OK
+RESULT q=[1.73,1.75] S=2.25 via L worst=1.632e-02 OK
+RESULT q=[1.75,1.77] S=2.25 via L worst=1.511e-02 OK
+RESULT q=[1.77,1.79] S=2.25 via L worst=1.382e-02 OK
+RESULT q=[1.79,1.81] S=2.25 via L worst=1.247e-02 OK
+RESULT q=[1.81,1.83] S=2.25 via L worst=1.106e-02 OK
+RESULT q=[1.83,1.85] S=2.25 via L worst=9.586e-03 OK
+RESULT q=[1.85,1.87] S=2.25 via L worst=8.068e-03 OK
+RESULT q=[1.87,1.89] S=2.25 via L worst=6.507e-03 OK
+RESULT q=[1.89,1.91] S=2.25 via L worst=4.907e-03 OK
+RESULT q=[1.91,1.93] S=2.25 via L worst=3.274e-03 OK
+RESULT q=[1.93,1.95] S=2.25 via L worst=1.611e-03 OK
+RESULT q=[1.03,1.04] S=3.25 via T worst=4.729e-03 OK
+RESULT q=[1.04,1.05] S=3.25 via T worst=8.001e-03 OK
+RESULT q=[1.05,1.06] S=3.25 via T worst=9.301e-03 OK
+RESULT q=[1.06,1.07] S=3.25 via T worst=9.843e-03 OK
+RESULT q=[1.07,1.08] S=3.25 via T worst=1.002e-02 OK
+RESULT q=[1.08,1.09] S=3.25 via T worst=1.001e-02 OK

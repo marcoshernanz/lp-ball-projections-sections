@@ -1,0 +1,9 @@
+== 5/2 41/16
+# provenance code=b491b14ecd4a477962465eda67716c611876400ca206c405557d8ec041963c52 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_env.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:50:12Z args=5/2 41/16
+eta = 0.5753183365, W = [1.430078, 1.245582, 1.195387, 1.269959, 1.488029], worst |phi^(k)| / envelope = 0.884 at (p, k, v) = (2.5, 3, 1)
+== 15/2 31/4
+# provenance code=b491b14ecd4a477962465eda67716c611876400ca206c405557d8ec041963c52 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_env.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:51:03Z args=15/2 31/4
+eta = 0.20129776, W = [1.182155, 0.7600925, 0.5980528, 0.5312798, 0.5078385], worst |phi^(k)| / envelope = 0.936 at (p, k, v) = (7.5, 3, 1.5)
+== 26 263/10
+# provenance code=b491b14ecd4a477962465eda67716c611876400ca206c405557d8ec041963c52 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_env.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:51:57Z args=26 263/10
+eta = 0.05969047546, W = [1.082815, 0.6014711, 0.4361448, 0.3568005, 0.3117033], worst |phi^(k)| / envelope = 0.950 at (p, k, v) = (26.3, 3, 1)

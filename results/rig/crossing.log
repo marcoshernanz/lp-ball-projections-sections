@@ -1,0 +1,3 @@
+# provenance code=c03de09d2d4f0dd56f5eadb3153aa7f81024af78f555523a498100d1c6f17a12 bin=none files=crossing.py,dball.py,engine.py,provenance.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-12T12:12:45Z args=1.599192 1.599193
+q in [1.599192, 1.599193]: M(d) in [0.811458, 0.812657], I0' in [0.186716, 0.369486] (quadrature error of int G <= 3.046e-02, head in [-0.000165, -0.000160], tail <= 4.437e-07), (Gamma sqrt m2)' in [-0.769965, -0.769943]
+h'(alpha) in [0.087242, 0.164027]  (> 0)

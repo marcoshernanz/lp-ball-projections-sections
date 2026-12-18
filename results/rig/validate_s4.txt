@@ -1,0 +1,15 @@
+== 5/2 41/16 9/10 7/10 1/2
+# provenance code=e1a445cd0c756ea8d4ffce465a652327be2242a5b55ba0d0f14dbc02e1f022f4 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_s4.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:10:40Z args=5/2 41/16 9/10 7/10 1/2
+S = 56, worst |model - direct| / allowed = 0.005
+== 41/16 21/8 1 1 15/16
+# provenance code=e1a445cd0c756ea8d4ffce465a652327be2242a5b55ba0d0f14dbc02e1f022f4 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_s4.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:14:48Z args=41/16 21/8 1 1 15/16
+S = 56, worst |model - direct| / allowed = 0.005
+== 15/2 31/4 1 1 1
+# provenance code=e1a445cd0c756ea8d4ffce465a652327be2242a5b55ba0d0f14dbc02e1f022f4 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_s4.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:19:06Z args=15/2 31/4 1 1 1
+S = 152, worst |model - direct| / allowed = 0.011
+== 15/2 31/4 1 0 0
+# provenance code=e1a445cd0c756ea8d4ffce465a652327be2242a5b55ba0d0f14dbc02e1f022f4 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_s4.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:29:41Z args=15/2 31/4 1 0 0
+S = 152, worst |model - direct| / allowed = 0.007
+== 26 263/10 3/4 1/2 1/4
+# provenance code=e1a445cd0c756ea8d4ffce465a652327be2242a5b55ba0d0f14dbc02e1f022f4 bin=0e41817e2feeb398d39c52432a287c61950f136923d58cc7e4560df19c10f756 files=../validate_s4.py,Makefile,fpsafe.h,phis.c,phis.h,provenance.py,s4.c programs=s4 python=3.13.7 flint=0.9.0 start=2026-12-11T03:40:12Z args=26 263/10 3/4 1/2 1/4
+S = 504, worst |model - direct| / allowed = 0.000

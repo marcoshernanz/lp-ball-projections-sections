@@ -1,0 +1,3 @@
+# provenance code=1722d1f115a86a8d4e23134a716290451b44ed8e9e02c4d9e845cb3ff68984cd bin=a69826112800084eba867b1d7b7911574154525c575cab13f1eebde9f2c9d0fc files=Makefile,ext.c,fpsafe.h,provenance.py,sweep_ext.py programs=ext python=3.13.7 flint=0.9.0 start=2026-12-09T21:50:12Z args=4/3 1.34 0.64 thr_ext_c2.log 2 c2
+RESULT q=[1.3333333333333333,1.3383333333333334] astar=0.6399999999999999 target=c2 boxes=78 fail=0 worst=1.334e-03 OK nth=16
+RESULT q=[1.3383333333333332,1.3400000000000001] astar=0.6399999999999999 target=c2 boxes=72 fail=0 worst=3.942e-03 OK nth=16

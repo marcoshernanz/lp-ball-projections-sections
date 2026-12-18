@@ -1,0 +1,8 @@
+q  second derivative of N_q(cos(s) d + sin(s) u) at s = 0 (difference quotient, s = 0.02)
+1.42  -0.06464
+1.44  -0.02802
+1.45  -0.01168
+1.46  +0.00340
+1.47  +0.01729
+1.48  +0.03003
+1.5  +0.05230

@@ -1,0 +1,5 @@
+# provenance code=452023b406569d222c1c98dfebfa7a091439294107b43479cc4cb3f324961d7b bin=86df31e3f11cbafbd7a977ff2d16cd9a1fbbf3d22f3fa46838298520194e5e79 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sweep_cross3.py,sweep_cross5.py programs=n5p python=3.13.7 flint=0.9.0 start=2026-12-12T17:33:08Z args=point 1.455041 1.455041143 1.455041144 1.455042
+h(1.455041) in [+1.1835e-8, +1.1850e-8]: positive
+h(1.455041143) in [+7.1090e-12, +2.0917e-11]: positive
+h(1.455041144) in [-7.5605e-11, -6.1797e-11]: negative
+h(1.455042) in [-7.0879e-8, -7.0864e-8]: negative

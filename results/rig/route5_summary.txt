@@ -1,0 +1,10 @@
+# provenance code=ebd57701ffe0d3331d14fc7bff1fc1150814d2f70bff707bdc0d236d74a19498 bin=512a670855a8bd08e4bf94e27d61761f3e06e9e0af302f82ebfc1f91674dd959 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,route5.c,sweep_route5.py programs=n5p,route5 python=3.13.7 flint=0.9.0 start=2026-12-12T16:08:54Z args=820 973 rII5.log dball5.log route5.log 3
+# input rII5.log sha256=6125353be24ee57b972c079b99b2147b4c562415e3176ad870c24fc5f9bbb66b bytes=48139
+# input dball5.log sha256=49ac20d6dbba1ae9a57444310713b3295b852fae1ffc39c953f5d930a5ee4e85 bytes=60703
+[1.6015625, 1.701171875]: 187 steps, covered
+  smallest margin 6.298e-06
+[1.701171875, 1.80078125]: 141 steps, covered
+  smallest margin 1.223e-05
+[1.80078125, 1.900390625]: 288 steps, covered
+  smallest margin 4.838e-06
+616 route exponents on [1.6015625, 19/10], 3 of 3 parts covered

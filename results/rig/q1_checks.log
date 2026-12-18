@@ -1,0 +1,5 @@
+# provenance code=53941a0ad14cad9d64f064ff80cd5e6dac5ccebab1c973d1dc5093d8dde66a22 bin=none files=provenance.py,q1_checks.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-18T12:53:05Z args=
+Region I at q=1 for q1=[1.0300000000000000000000000000000000000 +/- 1.89e-39]: target T(q1)-1/sqrt2 = 0.014421, cells=156, worst margin >= 0.01222  OK
+zone (beta<=0.01, a_2>=0.64, m<tau): kappa0 = d/beta <= 1.0122, rho <= 1.4315 beta, log(a1/a2) <= 1.4317 beta, a_2 >= 0.7019
+Lemma Z at beta = 0.01: lhs >= 2.3395, rhs <= 0.5001; g >= 0.04916, eps_L <= 4.60e-04, w_z <= 1.4520; Gamma(2a)/Gamma(a)^2 increasing on [0.99,1]: True
+ALL OK

@@ -1,0 +1,4 @@
+# provenance code=92c3fa30b5b8d4236a9ca4c76887546ab9f562d84bb5cc210e90e18c38752ab3 bin=d78b9d6e81b1aa51f87113eec2cd04eec80a47482262479b1510f84107cfbbe8 files=Makefile,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sphere.py,sweep_caps.py programs=n3p python=3.13.7 flint=0.9.0 start=2026-12-12T10:33:19Z args=1.34 1.546875 caps_1.34_1.546875.log 3
+# input ext3_1.34_1.9.log sha256=5c48a22fa18afc938dbad2db7172ee72fed2e05d2b6243d0e379e872a769afc8 bytes=92916
+# input dball.log sha256=88102826c819ed8f488521a3ff94f07aadf3ad57de98024e502c9d3b8993b7c7 bytes=29533
+106 boxes covering [1.33984375, 1.546875], 106 covered, 0 not covered

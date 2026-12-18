@@ -1,0 +1,2 @@
+# provenance code=b3645cf33b69ceac836291501361106aebfd2340e7c73df5ad7838cf7364ce60 bin=none files=check_mid.py,provenance.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-12T04:40:42Z args=
+check_mid: 5931 records of rT, 5807 with a mode in 319 windows (far), 124 open in 17 windows (odd); 0 problems

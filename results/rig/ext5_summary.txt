@@ -1,0 +1,2 @@
+# provenance code=db4711bef41a22c992f2a7c687aaa7c6d7ab508f50e5af0f2219bc49e84c32e9 bin=ee844743d8c6325a69c74ad3412ba48486e93e39391b7149aac5a81db88ca9d5 files=Makefile,ext.c,fpsafe.h,integ.c,integ.h,n3p.c,phi.c,phi.h,provenance.py,sweep_ext5.py programs=ext,n5p python=3.13.7 flint=0.9.0 start=2026-12-10T15:03:15Z args=1.3359375 1.900390625 ext5_1.336_1.9.log 4
+289 boxes covering [1.3359375, 1.900390625], 289 certified, 0 failed

@@ -1,0 +1,8 @@
+LN2LO ok 1  ln2-LN2HI = 1.908e-10
+|ln2-HI-LO| = 1.161e-26
+INVLN2 ok 1
+coefficients ok 1; hi bits: 0x1.62e42feep-1
+exp_ub/e^x - 1 in [9.770e-15, 1.021e-14], below e^x: 0
+exp_ub(-600)=2.650e-261 exp_ub(-601)=1.000e-260 exp_ub(0)=1.00000000000001 cr_exp(1)=2.7182818284590451 cr_pow(2,0.5)=1.4142135623730951
+exp_up(-1e10)=1e-250 exp_dn(-1e10)=0 pow_up(1e-30,20)=1e-250 pow_dn(1e-30,20)=0 exp_up(-1e300)=1e-250 pow_up(0.5,3)=0.125 exp_dn(-2)=0.1353352832366127
+flags before the underflow test: 0 (must be 0); cr_exp(-800)=0 raises 8 (must be 8)

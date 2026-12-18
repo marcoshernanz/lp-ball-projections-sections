@@ -1,0 +1,2 @@
+# provenance code=c286b9d1baad50dc3998dcded5189746ee76900b6a82366c3b03f20cd24eff88 bin=b31e5355553e2f736c36193a11bf10af08468eceb5c5dbc970014c4ccf00994a files=Makefile,fpsafe.h,integ.c,integ.h,phi.c,phi.h,provenance.py,rI.c,sweep_rI.py programs=rI python=3.13.7 flint=0.9.0 start=2026-12-12T01:14:38Z args=1.03 1.95 0.02 rI_1.03_1.95.log 3
+50 windows ok, 0 failed, contiguous=True, range [1.03, 1.95]

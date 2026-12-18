@@ -1,0 +1,2 @@
+# provenance code=245f345a44b3f2b115c619364d84444bfe9bf3cd529821218437bcc982daf475 bin=none files=provenance.py,sec3.py,sec3_caps.py,sec3_cover.py,sec3_cross.py,sec3_local.py,sec3_sweep.py programs=none python=3.13.7 flint=0.9.0 start=2026-12-11T03:10:22Z args=sec3_cross.log
+p_0(3) in [780971187/156250000, 49982155969/10000000000] = [4.9982155968, 4.9982155969]; D' < 0 on J = [2499/500, 4999/1000] (1 pieces, max -0.0366); chains: 12 positive (min 6.83e-06), 27 negative (min 1.71e-05); B-E g(26.3) = 0.000101, g(4) = -0.133; Meyer-Pajor margin 0.0784; 17.6 s

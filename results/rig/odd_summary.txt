@@ -1,0 +1,20 @@
+# provenance code=539b4c4eb1d05044e277cdfe18f81d1da9e29c81802e1a4fea0231a4b7346ae1 bin=8252f518762bcf1801133a6d43e629e426d02ced8cb6f3764b2e19e3e4b54bc1 files=Makefile,ext.c,fpsafe.h,integ.c,integ.h,phi.c,phi.h,provenance.py,rII.c,rT.c,rdiag.c,sweep_far.py,sweep_odd.py programs=ext,rII,rT,rdiag python=3.13.7 flint=0.9.0 start=2026-12-11T21:16:29Z args=rT.log odd.log 3
+# input rT.log sha256=9598043c3632f607691854d62385cef971eabf4876b44ac20356251965a71754 bytes=6206674
+n=7 q=[719/512,45/32] OK records=3 eps=1/2 time=1159s
+n=7 q=[45/32,721/512] OK records=5 eps=51/100 time=1498s
+n=7 q=[721/512,361/256] OK records=7 eps=53/100 time=2202s
+n=7 q=[361/256,723/512] OK records=15 eps=11/20 time=4723s
+n=7 q=[723/512,181/128] OK records=15 eps=57/100 time=4613s
+n=7 q=[181/128,725/512] OK records=15 eps=29/50 time=4401s
+n=7 q=[725/512,363/256] OK records=11 eps=59/100 time=3817s
+n=7 q=[363/256,727/512] OK records=7 eps=61/100 time=2725s
+n=7 q=[727/512,91/64] OK records=7 eps=31/50 time=2189s
+n=7 q=[91/64,729/512] OK records=7 eps=63/100 time=2591s
+n=7 q=[729/512,365/256] OK records=7 eps=63/100 time=2505s
+n=7 q=[365/256,731/512] OK records=7 eps=16/25 time=2353s
+n=7 q=[731/512,183/128] OK records=3 eps=13/20 time=1520s
+n=7 q=[183/128,733/512] OK records=3 eps=33/50 time=1392s
+n=7 q=[733/512,367/256] OK records=3 eps=67/100 time=1388s
+n=7 q=[367/256,735/512] OK records=3 eps=67/100 time=1215s
+n=7 q=[735/512,23/16] OK records=3 eps=17/25 time=1142s
+done: 17 records, 0 not covered
